@@ -1,0 +1,33 @@
+{
+  "id": "hubspot-update-contact",
+  "name": "Update Contact in HubSpot",
+  "description": "Update an existing contact in HubSpot CRM by contact ID, syncing changed properties like email, name, or phone.",
+  "category": "api-integration",
+  "app": "hubspot",
+  "appName": "HubSpot",
+  "icon": "🟠",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "hubspot",
+    "crm",
+    "contact",
+    "update",
+    "api"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Update contact properties",
+    "Sync changes from other systems"
+  ],
+  "requiredCredentials": [
+    "HTTP Header Auth"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://developers.hubspot.com/docs/api/crm/contacts"
+}

@@ -1,0 +1,33 @@
+{
+  "id": "ghl-create-contact-note",
+  "name": "Create Contact Note",
+  "description": "Creates a new note for a contact to track interactions and activities.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "📝",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "contacts",
+    "notes",
+    "crm"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Log contact interactions",
+    "Add follow-up notes",
+    "Document customer conversations"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2 API"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/contacts/create-contact-note"
+}

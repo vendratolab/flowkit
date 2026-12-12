@@ -1,0 +1,214 @@
+{
+  "name": "GHL Lead Nurture Pipeline",
+  "flow": [
+    {
+      "id": 1,
+      "module": "gateway:CustomWebHook",
+      "version": 1,
+      "parameters": {
+        "hook": "{{webhook_id}}",
+        "maxResults": 1
+      },
+      "mapper": {},
+      "metadata": {
+        "designer": {
+          "x": 0,
+          "y": 0
+        },
+        "restore": {},
+        "parameters": [
+          {
+            "name": "hook",
+            "type": "hook:gateway-webhook",
+            "label": "Webhook",
+            "required": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "module": "http:ActionSendData",
+      "version": 3,
+      "parameters": {},
+      "mapper": {
+        "url": "https://services.leadconnectorhq.com/contacts/",
+        "method": "post",
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "Bearer {{ghl_api_key}}"
+          },
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "name": "Version",
+            "value": "2021-07-28"
+          }
+        ],
+        "body": "{\"locationId\":\"{{location_id}}\",\"firstName\":\"{{1.firstName}}\",\"lastName\":\"{{1.lastName}}\",\"email\":\"{{1.email}}\",\"phone\":\"{{1.phone}}\",\"source\":\"Make.com Automation\",\"tags\":[\"lead-nurture\"]}",
+        "contentType": "raw",
+        "serializeUrl": false
+      },
+      "metadata": {
+        "designer": {
+          "x": 300,
+          "y": 0
+        },
+        "restore": {},
+        "expect": [
+          {
+            "name": "contactId",
+            "type": "text"
+          }
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "module": "http:ActionSendData",
+      "version": 3,
+      "parameters": {},
+      "mapper": {
+        "url": "https://services.leadconnectorhq.com/contacts/{{2.data.contact.id}}/campaigns/{{campaign_id}}",
+        "method": "post",
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "Bearer {{ghl_api_key}}"
+          },
+          {
+            "name": "Version",
+            "value": "2021-07-28"
+          }
+        ],
+        "contentType": "raw",
+        "serializeUrl": false
+      },
+      "metadata": {
+        "designer": {
+          "x": 600,
+          "y": 0
+        },
+        "restore": {}
+      }
+    },
+    {
+      "id": 4,
+      "module": "http:ActionSendData",
+      "version": 3,
+      "parameters": {},
+      "mapper": {
+        "url": "https://services.leadconnectorhq.com/conversations/messages",
+        "method": "post",
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "Bearer {{ghl_api_key}}"
+          },
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "name": "Version",
+            "value": "2021-04-15"
+          }
+        ],
+        "body": "{\"type\":\"SMS\",\"contactId\":\"{{2.data.contact.id}}\",\"message\":\"Hi {{1.firstName}}, thanks for your interest! We'll be in touch shortly.\"}",
+        "contentType": "raw",
+        "serializeUrl": false
+      },
+      "metadata": {
+        "designer": {
+          "x": 900,
+          "y": 0
+        },
+        "restore": {}
+      }
+    },
+    {
+      "id": 5,
+      "module": "http:ActionSendData",
+      "version": 3,
+      "parameters": {
+        "handleErrors": false,
+        "useNewZLibDeCompress": true
+      },
+      "mapper": {
+        "ca": "",
+        "qs": [],
+        "url": "https://sheets.googleapis.com/v4/spreadsheets/{{spreadsheet_id}}/values/Sheet1!A:Z:append?valueInputOption=RAW",
+        "data": "{\n  \"values\": [\n    [\n      \"{{1.firstName}}\",\n      \"{{1.lastName}}\",\n      \"{{1.email}}\",\n      \"{{1.phone}}\",\n      \"{{2.data.contact.id}}\",\n      \"{{formatDate(now; \\\"YYYY-MM-DD HH:mm:ss\\\")}}\"\n    ]\n  ]\n}",
+        "gzip": true,
+        "method": "post",
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "name": "Authorization",
+            "value": "Bearer {{google_access_token}}"
+          }
+        ],
+        "timeout": "",
+        "useMtls": false,
+        "bodyType": "raw",
+        "contentType": "application/json",
+        "serializeUrl": false,
+        "shareCookies": false,
+        "parseResponse": true,
+        "followRedirect": true,
+        "useQuerystring": false,
+        "followAllRedirects": false,
+        "rejectUnauthorized": true
+      },
+      "metadata": {
+        "designer": {
+          "x": 1200,
+          "y": 0
+        },
+        "restore": {
+          "expect": {
+            "method": {
+              "mode": "chose",
+              "label": "POST"
+            },
+            "headers": {
+              "mode": "chose",
+              "items": [
+                null,
+                null
+              ]
+            },
+            "bodyType": {
+              "label": "Raw"
+            },
+            "contentType": {
+              "label": "JSON (application/json)"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "metadata": {
+    "version": 1,
+    "scenario": {
+      "roundtrips": 1,
+      "maxErrors": 3,
+      "autoCommit": true,
+      "autoCommitTriggerLast": true,
+      "sequential": false,
+      "confidential": false,
+      "dataloss": false,
+      "dlq": false
+    },
+    "designer": {
+      "orphans": []
+    }
+  }
+}

@@ -1,0 +1,33 @@
+---
+import GuideLayout from '../../layouts/GuideLayout.astro';
+
+export const guide = {
+  title: 'Turn meeting notes into draft tasks',
+  description: 'Try an AI skill on a sample transcript and check which commitments deserve a place in your task list.',
+  topic: 'AI skills',
+  order: 1,
+};
+---
+
+<GuideLayout title={guide.title} description={guide.description} datePublished="2026-12-13">
+  <h2>Read the skill first</h2>
+  <p>Open <a href="/skills/meeting-notes-to-tasks/">Meeting notes to tasks</a>. The instructions ask an agent to trace each commitment back to the words in the meeting. That matters when a suggestion sounds like an assignment.</p>
+
+  <h2>Run a small example</h2>
+  <p>Copy the instructions into an agent conversation, or select the skill if you’ve already installed it. Ask for draft tasks and open questions from this fictional meeting. Keep your task tracker disconnected for this test.</p>
+  <div class="highlight-box">
+    <strong>Monday, 6 July 2026</strong>
+    <p>09:10 — Lina says, “I’ll send the draft menu tomorrow once the kitchen confirms the prices.”</p>
+    <p>09:11 — Alex asks, “Should we also make a version for the window?”</p>
+    <p>09:14 — Lina says, “Correction, I’ll send the menu on Wednesday. The kitchen needs another day.”</p>
+  </div>
+
+  <h2>Check what the agent returned</h2>
+  <p>There’s one task. Lina will send the draft menu on Wednesday, 8 July 2026, after the kitchen confirms the prices. The entry should point to the original commitment and the correction.</p>
+  <p>The window version is still an open question. If the agent assigned it to Alex, ask it to quote the line where Alex accepted the work. Leave it unassigned until someone commits.</p>
+
+  <h2>Try a second pass</h2>
+  <p>Remove the meeting date and repeat the test in a fresh conversation. “Wednesday” should now stay relative. An agent that supplies an exact date without asking for context needs a closer review.</p>
+  <p>When you use your own notes, share only the material you’re allowed to process. Review each owner, date and dependency before creating tasks.</p>
+  <a class="button" href="/skills/meeting-notes-to-tasks/">Open the skill</a>
+</GuideLayout>

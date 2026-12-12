@@ -1,0 +1,34 @@
+{
+  "id": "ghl-get-calendar-notifications",
+  "name": "GoHighLevel - Get Calendar Notifications",
+  "description": "Retrieve calendar notifications with query filters. Access notification settings and configurations for appointment reminders and alerts.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "🔔",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "calendar",
+    "notifications",
+    "reminders",
+    "alerts"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Retrieve notification configurations for calendars",
+    "List appointment reminder settings",
+    "Access notification rules for processing"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/calendars/get-calendar-notifications"
+}

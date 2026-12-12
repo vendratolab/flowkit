@@ -1,0 +1,34 @@
+{
+  "id": "ghl-update-saas-subscription",
+  "name": "Update SaaS Subscription",
+  "description": "Updates SaaS subscription for a specific location and customer.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "🔄",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "saas",
+    "subscription",
+    "billing",
+    "crm"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Update subscription details",
+    "Change billing plans",
+    "Modify customer subscriptions"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2 API (Agency-Access)"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/payments/update-saas-subscription"
+}

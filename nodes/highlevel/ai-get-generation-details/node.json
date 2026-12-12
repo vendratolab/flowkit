@@ -1,0 +1,48 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 📊 Get AI Generation Details\n\n**Usage:**\nRetrieve detailed information about AI responses including system prompt, conversation history, and knowledge sources.\n\n**Required Input:**\n- `generationId`: The generation ID to retrieve details for\n\n**Setup:**\n1. Configure GoHighLevel OAuth2 credentials\n2. Pass generationId in incoming data\n3. Node retrieves generation details\n\n**Output:**\nReturns detailed generation information including:\n- System Prompt used\n- Conversation history\n- Knowledge base chunks referenced\n- Website content chunks used\n- FAQ chunks referenced\n- Rich Text chunks included\n- Token usage and performance metrics\n\n**Credential Setup (HTTP Header Auth):**\n1. In n8n, go to Credentials → Add Credential\n2. Select \"Header Auth\"\n3. Set Name: `Authorization`\n4. Set Value: `Bearer YOUR_ACCESS_TOKEN`\n5. Get your token from GHL Settings → Integrations → Private Integrations",
+        "height": 238,
+        "width": 389,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        96,
+        332
+      ],
+      "typeVersion": 1,
+      "id": "sticky-ghl-ai-get-generation",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "=https://services.leadconnectorhq.com/ai-agents/generations/{{ $json.generationId }}",
+        "authentication": "genericCredentialType",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Version",
+              "value": "2021-07-28"
+            }
+          ]
+        },
+        "options": {},
+        "genericAuthType": "httpHeaderAuth"
+      },
+      "id": "ghl-ai-get-generation-001",
+      "name": "GHL AI Get Generation Details",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        368,
+        400
+      ]
+    }
+  ],
+  "connections": {},
+  "pinData": {}
+}

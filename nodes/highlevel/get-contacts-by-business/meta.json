@@ -1,0 +1,34 @@
+{
+  "id": "ghl-get-contacts-by-business",
+  "name": "GoHighLevel - Get Contacts by Business",
+  "description": "Retrieve all contacts associated with a specific business. Filter contacts by business relationship for B2B CRM workflows.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "🏢",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "crm",
+    "contacts",
+    "business",
+    "filter"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "List all contacts for a specific business",
+    "Filter contacts by business relationship",
+    "Build business-specific contact reports"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/contacts/get-contacts-by-business"
+}

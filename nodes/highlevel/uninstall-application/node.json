@@ -1,0 +1,65 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 🗑️ Uninstall Application\n\n**Usage:**\nUninstalls an application from your company or a specific location. This removes the application's access and stops all its functionalities.\n\n**Required Input:**\n- `companyId` OR `locationId`: Company ID or Location ID\n- `appId`: Application ID to uninstall\n\n**Setup:**\n1. Configure GoHighLevel OAuth2 credentials\n2. Pass companyId/locationId and appId in incoming data\n3. Node returns uninstall confirmation\n\n**Output:**\nSuccess confirmation with uninstall details\n\n**Credential Setup (HTTP Header Auth):**\n1. In n8n, go to Credentials → Add Credential\n2. Select \"Header Auth\"\n3. Set Name: `Authorization`\n4. Set Value: `Bearer YOUR_ACCESS_TOKEN`\n5. Get your token from GHL Settings → Integrations → Private Integrations",
+        "height": 238,
+        "width": 389,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        96,
+        332
+      ],
+      "typeVersion": 1,
+      "id": "sticky-ghl-uninstall-application",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "method": "DELETE",
+        "url": "=https://services.leadconnectorhq.com/apps/{{ $json.appId }}/uninstall",
+        "authentication": "genericCredentialType",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Version",
+              "value": "2021-07-28"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "companyId",
+              "value": "={{ $json.companyId }}"
+            },
+            {
+              "name": "locationId",
+              "value": "={{ $json.locationId }}"
+            }
+          ]
+        },
+        "options": {},
+        "genericAuthType": "httpHeaderAuth"
+      },
+      "id": "ghl-uninstall-application-001",
+      "name": "GHL Uninstall Application",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        368,
+        400
+      ]
+    }
+  ],
+  "connections": {},
+  "pinData": {}
+}

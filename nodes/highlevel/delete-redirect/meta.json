@@ -1,0 +1,34 @@
+{
+  "id": "ghl-delete-redirect",
+  "name": "Delete Redirect",
+  "description": "Delete a URL redirect from the system using its unique identifier. Permanently removes redirect rule.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "🗑️",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "redirects",
+    "urls",
+    "delete",
+    "crm"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Remove redirect rules",
+    "Clean up old redirects",
+    "Delete unused mappings"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2 API"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/links/delete-redirect"
+}

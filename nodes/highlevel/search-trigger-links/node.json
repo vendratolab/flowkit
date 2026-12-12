@@ -1,0 +1,48 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 🔍 Search Trigger Links\n\n**Usage:**\nSearches for trigger links using advanced filters.\n\n**Required Input:**\n- `locationId`: Location ID\n\n**Optional Fields:**\n- `search`: Search term\n- `tags`: Filter by tags\n- `limit`: Results per page\n- `offset`: Pagination offset\n\n**Setup:**\n1. Configure GoHighLevel OAuth2 or HTTP Header Auth\n2. Pass locationId and search criteria\n3. Node returns filtered link list\n\n**Output:**\nReturns array of matching links\n\n**Credential Setup (HTTP Header Auth):**\n1. In n8n, go to Credentials → Add Credential\n2. Select \"Header Auth\"\n3. Set Name: `Authorization`\n4. Set Value: `Bearer YOUR_ACCESS_TOKEN`\n5. Get your token from GHL Settings → Integrations → Private Integrations",
+        "height": 238,
+        "width": 389,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        96,
+        332
+      ],
+      "typeVersion": 1,
+      "id": "sticky-ghl-search-trigger-links",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "=https://services.leadconnectorhq.com/links/search?locationId={{ $json.locationId }}{{ $json.search ? '&search=' + encodeURIComponent($json.search) : '' }}{{ $json.tags ? '&tags=' + encodeURIComponent(JSON.stringify($json.tags)) : '' }}&limit={{ $json.limit || 20 }}&offset={{ $json.offset || 0 }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Version",
+              "value": "2021-07-28"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "ghl-api-search-trigger-links-001",
+      "name": "GHL Search Trigger Links",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        368,
+        400
+      ]
+    }
+  ],
+  "connections": {},
+  "pinData": {}
+}

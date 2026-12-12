@@ -1,0 +1,33 @@
+{
+  "id": "ghl-get-custom-field-by-id",
+  "name": "Get Custom Field / Folder By ID",
+  "description": "Retrieves a custom field or folder by ID. Supports text, numeric, selection, date/time, and signature fields.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "📋",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "custom-fields",
+    "fields",
+    "crm"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Retrieve field definitions",
+    "View custom field properties",
+    "Inspect field configuration"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2 API"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/custom-fields/get-custom-field-by-id"
+}

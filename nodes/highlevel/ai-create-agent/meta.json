@@ -1,0 +1,33 @@
+{
+  "id": "ghl-ai-create-agent",
+  "name": "AI Agents - Create Agent",
+  "description": "Create a new AI agent (employee) with specified configuration including name, role, actions, and behavior settings.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "🤖",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "ai-employees",
+    "agents",
+    "create"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Create new AI agent",
+    "Set up AI employee",
+    "Configure AI assistant"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/conversations/ai-create-agent"
+}

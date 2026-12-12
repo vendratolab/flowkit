@@ -1,0 +1,37 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 💬 List Text Messages\n\n**Usage:**\nRetrieve text messages from Follow Up Boss.\n\n**Optional Input:**\n- `personId`: Filter by person ID\n- `toNumber`: Filter by recipient phone\n- `fromNumber`: Filter by sender phone\n- `limit`, `offset`: Pagination\n\n**Setup:**\n1. Configure HTTP Basic Auth with your API key\n\n**Output:**\nReturns `_metadata` and `textmessages` array with message content, participants, timestamps, and status",
+        "height": 238,
+        "width": 389,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [96, 332],
+      "typeVersion": 1,
+      "id": "sticky-list-text-messages-001",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "https://api.followupboss.com/v1/textMessages",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBasicAuth",
+        "sendHeaders": true,
+        "headerParameters": {"parameters": [{"name": "Content-Type", "value": "application/json"}]},
+        "sendQuery": true,
+        "queryParameters": {"parameters": [{"name": "limit", "value": "={{ $json.limit || 100 }}"}, {"name": "offset", "value": "={{ $json.offset || 0 }}"}]},
+        "options": {}
+      },
+      "id": "node-list-text-messages-001",
+      "name": "List Text Messages",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [368, 400]
+    }
+  ],
+  "connections": {},
+  "pinData": {}
+}

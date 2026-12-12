@@ -1,0 +1,34 @@
+{
+  "id": "ghl-get-task",
+  "name": "GoHighLevel - Get Task",
+  "description": "Retrieve task details by task ID. Access individual task information including assignments, status, and completion data.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "🔍",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "tasks",
+    "project-management",
+    "lookup",
+    "productivity"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Retrieve task details for validation workflows",
+    "Fetch task information for processing",
+    "Access task data for reporting"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/contacts/get-task"
+}

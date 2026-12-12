@@ -1,0 +1,48 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 📊 Get Contact\n\n**Usage:**\nRetrieve complete information for a specific contact from Follow Up Boss.\n\n**Required Input:**\n- `personId`: The ID of the contact to retrieve\n\n**Setup:**\n1. Configure HTTP Basic Auth credentials with your Follow Up Boss API key as username (leave password blank)\n2. Pass the personId in incoming data\n3. Node fetches and returns complete contact details\n\n**Output:**\nReturns the full contact object including:\n- Contact information (name, email, phone)\n- Address details\n- Custom fields\n- Activity history\n- Associated deals and tasks",
+        "height": 238,
+        "width": 389,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        96,
+        332
+      ],
+      "typeVersion": 1,
+      "id": "ffa0e077a41d50da5be2436c2d121c6e",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "=https://api.followupboss.com/v1/people/{{ $json.personId }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBasicAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "de2f5a85f9d4c52bacc88f06261787e4",
+      "name": "Get Contact",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        368,
+        400
+      ]
+    }
+  ],
+  "connections": {},
+  "pinData": {}
+}

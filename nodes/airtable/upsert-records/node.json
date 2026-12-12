@@ -1,0 +1,45 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 🔄 Upsert Records in Airtable\n\n**Usage:**\nCreate or update records based on matching fields. Updates existing records or creates new ones.\n\n**Required Input:**\n- `baseId`: Your Airtable base ID (starts with 'app')\n- `tableIdOrName`: Table ID or name\n- `records`: Array of records with fields\n- `fieldsToMergeOn`: Field(s) to match records on\n\n**Request Body Format:**\n```json\n{\n  \"performUpsert\": {\n    \"fieldsToMergeOn\": [\"Email\"]\n  },\n  \"records\": [\n    { \"fields\": { \"Email\": \"team@example.com\", \"Name\": \"Test\" } }\n  ]\n}\n```\n\n**Merge Fields:**\n- Up to 3 fields\n- Must be: text, number, date, or select\n\n**Setup:**\n1. Create HTTP Header Auth credential\n2. Set Name: `Authorization`\n3. Set Value: `Bearer YOUR_PERSONAL_ACCESS_TOKEN`\n\n**Output:**\nReturns records with createdRecords and updatedRecords arrays",
+        "height": 238,
+        "width": 389,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [96, 332],
+      "typeVersion": 1,
+      "id": "sticky-airtable-upsert",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "method": "PATCH",
+        "url": "=https://api.airtable.com/v0/{{ $json.baseId }}/{{ $json.tableIdOrName }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"performUpsert\": {\n    \"fieldsToMergeOn\": [\"{{ $json.mergeField }}\"]\n  },\n  \"records\": [\n    {\n      \"fields\": {\n        \"{{ $json.mergeField }}\": \"{{ $json.mergeValue }}\",\n        \"Name\": \"{{ $json.name }}\",\n        \"Status\": \"{{ $json.status }}\"\n      }\n    }\n  ],\n  \"typecast\": true\n}",
+        "options": {}
+      },
+      "id": "airtable-upsert-node",
+      "name": "Upsert Airtable Records",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [368, 400]
+    }
+  ],
+  "connections": {},
+  "pinData": {}
+}

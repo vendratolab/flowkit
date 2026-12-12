@@ -1,0 +1,48 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 📅 GET Available Slots\n\n**Usage:**\nGET available slots for booking\n\n**Required Input:**\n- `calendarId`: The unique identifier of the calendar\n- `startDate`: Start date for slot availability\n- `endDate`: End date for slot availability\n\n**Setup:**\n1. Configure credentials\n2. Pass data\n3. Returns output\n\n**Credential Setup (HTTP Header Auth):**\n1. In n8n, go to Credentials → Add Credential\n2. Select \"Header Auth\"\n3. Set Name: `Authorization`\n4. Set Value: `Bearer YOUR_ACCESS_TOKEN`\n5. Get your token from GHL Settings → Integrations → Private Integrations",
+        "height": 238,
+        "width": 389,
+        "color": 4
+      },
+      "id": "sticky-ghl-calendar-slots-001",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        96,
+        332
+      ]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "=https://services.leadconnectorhq.com/calendars/{{ $json.calendarId }}/free-slots?startDate={{ $json.startDate }}&endDate={{ $json.endDate }}{{ $json.timezone ? '&timezone=' + $json.timezone : '' }}{{ $json.userId ? '&userId=' + $json.userId : '' }}",
+        "authentication": "genericCredentialType",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Version",
+              "value": "2021-07-28"
+            }
+          ]
+        },
+        "options": {},
+        "genericAuthType": "httpHeaderAuth"
+      },
+      "id": "ghl-calendar-slots-001",
+      "name": "GHL Get Calendar Slots",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        368,
+        400
+      ]
+    }
+  ],
+  "connections": {},
+  "pinData": {}
+}

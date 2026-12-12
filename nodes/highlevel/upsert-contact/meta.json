@@ -1,0 +1,34 @@
+{
+  "id": "ghl-upsert-contact",
+  "name": "GoHighLevel - Upsert Contact",
+  "description": "Create or update contact based on existence. Upsert operation prevents duplicates by updating existing contacts or creating new ones automatically.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "🔄",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "crm",
+    "contacts",
+    "upsert",
+    "merge"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Sync contacts without creating duplicates",
+    "Import contacts with automatic duplicate handling",
+    "Update or create contacts based on external data"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/contacts/upsert-contact"
+}

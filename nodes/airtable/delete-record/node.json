@@ -1,0 +1,42 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 🗑️ Delete Record from Airtable\n\n**WARNING:** This action permanently deletes the record!\n\n**Usage:**\nDelete a single record from an Airtable table.\n\n**Required Input:**\n- `baseId`: Your Airtable base ID (starts with 'app')\n- `tableIdOrName`: Table ID or name\n- `recordId`: Record ID to delete (starts with 'rec')\n\n**Setup:**\n1. Create HTTP Header Auth credential\n2. Set Name: `Authorization`\n3. Set Value: `Bearer YOUR_PERSONAL_ACCESS_TOKEN`\n4. Get token from airtable.com/create/tokens\n\n**Output:**\nReturns confirmation with deleted record ID:\n```json\n{\n  \"id\": \"recXXX\",\n  \"deleted\": true\n}\n```\n\n**Note:**\nDeleted records cannot be recovered via API. Consider archiving records instead.",
+        "height": 238,
+        "width": 389,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [96, 332],
+      "typeVersion": 1,
+      "id": "sticky-airtable-delete-record",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "method": "DELETE",
+        "url": "=https://api.airtable.com/v0/{{ $json.baseId }}/{{ $json.tableIdOrName }}/{{ $json.recordId }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "airtable-delete-record-node",
+      "name": "Delete Airtable Record",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [368, 400]
+    }
+  ],
+  "connections": {},
+  "pinData": {}
+}

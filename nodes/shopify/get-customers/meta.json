@@ -1,0 +1,33 @@
+{
+  "id": "shopify-get-customers",
+  "name": "Shopify - Get All Customers",
+  "description": "Retrieve a list of customers from your Shopify store with optional filtering by date, status, and tags.",
+  "category": "api-integration",
+  "app": "shopify",
+  "appName": "Shopify",
+  "icon": "🛍️",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "shopify",
+    "ecommerce",
+    "customers",
+    "crm"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Sync customers to CRM",
+    "Export customer list for marketing",
+    "Customer segmentation analysis"
+  ],
+  "requiredCredentials": [
+    "Shopify Private App"
+  ],
+  "documentationUrl": "https://shopify.dev/docs/api/admin-rest/2024-01/resources/customer#get-customers",
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  }
+}

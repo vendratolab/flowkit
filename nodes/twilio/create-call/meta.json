@@ -1,0 +1,36 @@
+{
+  "id": "twilio-create-call",
+  "name": "Create Outbound Call with Twilio",
+  "description": "Initiate an outbound phone call using the Twilio API. Provide a TwiML URL to define call behavior such as text-to-speech or call recording.",
+  "category": "api-integration",
+  "app": "twilio",
+  "appName": "Twilio",
+  "icon": "📞",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "twilio",
+    "call",
+    "voice",
+    "phone",
+    "outbound",
+    "communication"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Trigger outbound phone call",
+    "Automated voice notification",
+    "Call recording workflow",
+    "IVR and robocall automation"
+  ],
+  "requiredCredentials": [
+    "HTTP Header Auth"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://www.twilio.com/docs/voice/api/call-resource#create-a-call-resource"
+}

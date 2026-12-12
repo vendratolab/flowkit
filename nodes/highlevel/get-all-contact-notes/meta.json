@@ -1,0 +1,33 @@
+{
+  "id": "ghl-get-all-contact-notes",
+  "name": "Get All Contact Notes",
+  "description": "Retrieves all notes for a specific contact with pagination support.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "📝",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "contacts",
+    "notes",
+    "crm"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "View all notes for a contact",
+    "Export contact history",
+    "Analyze contact interactions"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2 API"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/contacts/get-all-contact-notes"
+}

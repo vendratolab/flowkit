@@ -1,0 +1,55 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 📒 List Notes\n\n**Usage:**\nRetrieve notes from Follow Up Boss.\n\n**Optional Input:**\n- `personId`: Filter notes by person ID\n- `includeReactions`: Include emoji reactions\n- `includeThreadedReplies`: Include threaded replies\n- `limit`, `offset`: Pagination\n\n**Setup:**\n1. Configure HTTP Basic Auth with your API key\n2. Optionally pass filter parameters\n\n**Output:**\nReturns `_metadata` and `notes` array with:\n- id, subject, body\n- personId, createdBy\n- created, updated timestamps\n- Optional: reactions, replies arrays",
+        "height": 238,
+        "width": 389,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [96, 332],
+      "typeVersion": 1,
+      "id": "sticky-list-notes-001",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "https://api.followupboss.com/v1/notes",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBasicAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "limit",
+              "value": "={{ $json.limit || 100 }}"
+            },
+            {
+              "name": "offset",
+              "value": "={{ $json.offset || 0 }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "node-list-notes-001",
+      "name": "List Notes",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [368, 400]
+    }
+  ],
+  "connections": {},
+  "pinData": {}
+}

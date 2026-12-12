@@ -1,0 +1,34 @@
+{
+  "id": "ghl-create-business",
+  "name": "GoHighLevel - Create Business",
+  "description": "Create new business profiles in HighLevel with contact information and metadata. Manage multi-business CRM setups programmatically.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "🆕",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "business",
+    "create",
+    "crm",
+    "setup"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Auto-create business profiles from external data",
+    "Onboard new businesses to CRM automatically",
+    "Integrate business registration workflows"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/businesses/create-business"
+}

@@ -1,0 +1,26 @@
+{
+  "id": "stripe-create-invoice",
+  "name": "Create Invoice in Stripe",
+  "description": "Create a Stripe invoice for a customer with auto-advance and configurable payment terms.",
+  "category": "api-integration",
+  "app": "stripe",
+  "appName": "Stripe",
+  "icon": "💳",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": ["stripe", "payment", "invoice", "billing", "create"],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Generate invoice for a customer",
+    "Bill for services",
+    "Create monthly invoice"
+  ],
+  "requiredCredentials": ["HTTP Header Auth"],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://stripe.com/docs/api/invoices/create"
+}

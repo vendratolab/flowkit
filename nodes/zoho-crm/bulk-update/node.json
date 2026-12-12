@@ -1,0 +1,51 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 📦 Bulk Update Records in Zoho CRM\n\n**Usage:**\nUpdate multiple records at once (up to 100 records per call).\n\n**Required Input:**\n- `module`: Module API name\n- `records`: Array of record objects with IDs and fields to update\n\n**Example records array:**\n```json\n[\n  {\n    \"id\": \"3652397000009851001\",\n    \"Lead_Status\": \"Qualified\",\n    \"Rating\": \"Hot\"\n  },\n  {\n    \"id\": \"3652397000009851002\",\n    \"Lead_Status\": \"Contacted\"\n  }\n]\n```\n\n**Optional Fields:**\n- `trigger`: Automations to trigger\n\n**Setup:**\n1. Configure Zoho OAuth2 credentials\n2. Prepare array of records with IDs\n\n**Output:**\nReturns update status for each record",
+        "height": 238,
+        "width": 389,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [96, 332],
+      "typeVersion": 1,
+      "id": "sticky-zoho-crm-bulk-update",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "method": "PUT",
+        "url": "=https://www.zohoapis.com/crm/v8/{{ $json.module }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "oAuth2Api",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"data\": {{ JSON.stringify($json.records) }},\n  \"trigger\": {{ JSON.stringify($json.trigger || [\"workflow\"]) }}\n}",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "node-zoho-crm-bulk-update",
+      "name": "Bulk Update Zoho CRM Records",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [368, 400]
+    }
+  ],
+  "connections": {},
+  "pinData": {}
+}

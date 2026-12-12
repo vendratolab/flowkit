@@ -1,0 +1,27 @@
+{
+  "id": "zoho-crm-get-modules",
+  "name": "Get Modules from Zoho CRM",
+  "description": "Retrieve a list of all available modules in your Zoho CRM account",
+  "category": "api-integration",
+  "app": "zoho-crm",
+  "appName": "Zoho CRM",
+  "icon": "📚",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": ["zoho", "crm", "modules", "list", "metadata", "schema"],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Discover available modules",
+    "Build dynamic module selectors",
+    "Get module API names",
+    "Check module permissions"
+  ],
+  "requiredCredentials": ["Zoho OAuth2 API"],
+  "documentationUrl": "https://www.zoho.com/crm/developer/docs/api/v8/modules-api.html",
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  }
+}

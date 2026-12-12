@@ -1,0 +1,25 @@
+{
+  "id": "notion-get-database",
+  "name": "Get Notion Database",
+  "description": "Retrieve a Notion database's schema and properties. Returns database title, properties structure, and metadata.",
+  "category": "api-integration",
+  "app": "notion",
+  "appName": "Notion",
+  "icon": "📝",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": ["notion", "database", "get", "retrieve", "schema"],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Get database schema for dynamic form building",
+    "Retrieve property definitions and types",
+    "Get database title and description",
+    "Inspect select/multi-select options"
+  ],
+  "requiredCredentials": ["Notion API Key"],
+  "documentationUrl": "https://developers.notion.com/reference/retrieve-a-database",
+  "platforms": {
+    "n8n": "./node.json"
+  }
+}

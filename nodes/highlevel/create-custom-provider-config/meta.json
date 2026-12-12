@@ -1,0 +1,34 @@
+{
+  "id": "ghl-create-custom-provider-config",
+  "name": "Create Custom Provider Config",
+  "description": "Creates new payment configuration for a location.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "🔌",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "payments",
+    "custom-provider",
+    "config",
+    "crm"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Configure payment providers",
+    "Set up provider connections",
+    "Define payment settings"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2 API"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/custom-menus/create-custom-provider-config"
+}

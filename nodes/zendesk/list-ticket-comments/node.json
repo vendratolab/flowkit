@@ -1,0 +1,42 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 💬 List Ticket Comments in Zendesk\n\n**Usage:**\nRetrieves all comments for a specific ticket.\n\n**Required Input:**\n- `ticketId`: The ID of the ticket\n\n**Optional Query Parameters:**\n- `sort_order`: asc or desc (default: asc)\n- `include_inline_images`: Include inline image attachments\n\n**Setup:**\n1. Configure HTTP Header Auth credentials\n2. Replace `your-subdomain` with your Zendesk subdomain\n3. Pass ticketId in incoming data\n\n**Output:**\nReturns array of comment objects with id, body, author_id, created_at, public/private flag.",
+        "height": 238,
+        "width": 389,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [96, 332],
+      "typeVersion": 1,
+      "id": "zendesk-list-ticket-comments-sticky",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "=https://your-subdomain.zendesk.com/api/v2/tickets/{{ $json.ticketId }}/comments.json",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "zendesk-list-ticket-comments-node",
+      "name": "List Ticket Comments",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [368, 400]
+    }
+  ],
+  "connections": {},
+  "pinData": {}
+}

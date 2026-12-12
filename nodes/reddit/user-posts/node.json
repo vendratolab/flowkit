@@ -1,0 +1,70 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 📱 GET User's Reddit Posts\n\nFetches posts submitted by any Reddit user.\n\n**Required Parameters:**\n- `username`: Reddit username (without u/ prefix)\n\n**Optional Parameters:**\n- `sort`: Sort by - new, hot, top, controversial (default: new)\n- `time`: Time filter for top/controversial - hour, day, week, month, year, all (default: all)\n- `limit`: Number of posts to fetch (default: 25, max: 100)\n\n**No Authentication Needed:**\nUses Reddit's public JSON API.",
+        "height": 238,
+        "width": 389,
+        "color": 4
+      },
+      "id": "sticky-reddit-userposts-001",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [96, 332]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "=https://www.reddit.com/user/{{ $json.username }}/submitted.json?sort={{ $json.sort || 'new' }}&t={{ $json.time || 'all' }}&limit={{ $json.limit || 25 }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "User-Agent",
+              "value": "n8n-workflow-automation/1.0"
+            }
+          ]
+        },
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "json",
+              "fullResponse": false
+            }
+          }
+        }
+      },
+      "id": "reddit-userposts-001",
+      "name": "Get User Posts",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [368, 400]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "// Extract and format user's posts\nconst posts = $input.item.json.data.children;\n\nconst formatted = posts.map(post => {\n  const data = post.data;\n  return {\n    title: data.title,\n    subreddit: data.subreddit,\n    score: data.score,\n    upvoteRatio: data.upvote_ratio,\n    url: `https://reddit.com${data.permalink}`,\n    created: new Date(data.created_utc * 1000).toISOString(),\n    numComments: data.num_comments,\n    thumbnail: data.thumbnail,\n    selftext: data.selftext || '',\n    flair: data.link_flair_text || 'None',\n    isVideo: data.is_video,\n    awards: data.total_awards_received || 0\n  };\n});\n\nreturn formatted.map(item => ({ json: item }));"
+      },
+      "id": "reddit-userposts-transform-001",
+      "name": "Transform User Posts",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [550, 400]
+    }
+  ],
+  "connections": {
+    "Get User Posts": {
+      "main": [
+        [
+          {
+            "node": "Transform User Posts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {}
+}

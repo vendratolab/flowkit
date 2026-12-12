@@ -1,0 +1,97 @@
+{
+  "name": "Customer Onboarding",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "new-customer",
+        "responseMode": "onReceived"
+      },
+      "id": "webhook-1",
+      "name": "New Customer Form",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1.1,
+      "position": [250, 300]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": { "__rl": true, "mode": "list", "value": "" },
+        "sheetName": { "__rl": true, "mode": "list", "value": "" },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Name": "={{ $json.body.name }}",
+            "Email": "={{ $json.body.email }}",
+            "Company": "={{ $json.body.company }}",
+            "Plan": "={{ $json.body.plan }}",
+            "Signed Up": "={{ $now.toISO() }}"
+          }
+        }
+      },
+      "id": "sheets-1",
+      "name": "Add to CRM Sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.1,
+      "position": [470, 300],
+      "credentials": { "googleSheetsOAuth2Api": { "id": "", "name": "" } }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('New Customer Form').item.json.body.email }}",
+        "subject": "Welcome to {{ $('New Customer Form').item.json.body.company || 'Our Platform' }}! 🎉",
+        "message": "Hi {{ $('New Customer Form').item.json.body.name }},\n\nWelcome aboard! We're thrilled to have you.\n\nHere's what happens next:\n1. Your account is being set up\n2. You'll receive access credentials shortly\n3. Our team will reach out for a quick onboarding call\n\nBest regards,\nThe Team"
+      },
+      "id": "email-1",
+      "name": "Welcome Email",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [690, 200],
+      "credentials": { "smtp": { "id": "", "name": "" } }
+    },
+    {
+      "parameters": {
+        "channel": "#new-customers",
+        "text": "🎉 *New Customer Signed Up!*\n• Name: {{ $('New Customer Form').item.json.body.name }}\n• Email: {{ $('New Customer Form').item.json.body.email }}\n• Company: {{ $('New Customer Form').item.json.body.company }}\n• Plan: {{ $('New Customer Form').item.json.body.plan }}",
+        "otherOptions": {}
+      },
+      "id": "slack-1",
+      "name": "Notify Team on Slack",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.1,
+      "position": [690, 400],
+      "credentials": { "slackOAuth2Api": { "id": "", "name": "" } }
+    },
+    {
+      "parameters": {
+        "amount": 3,
+        "unit": "days"
+      },
+      "id": "wait-1",
+      "name": "Wait 3 Days",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [910, 200]
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('New Customer Form').item.json.body.email }}",
+        "subject": "How's everything going? Quick tips inside",
+        "message": "Hi {{ $('New Customer Form').item.json.body.name }},\n\nIt's been a few days since you joined. Here are some tips to get the most out of your account:\n\n• Tip 1: Set up your first automation\n• Tip 2: Connect your favorite tools\n• Tip 3: Check out our templates library\n\nNeed help? Reply to this email anytime.\n\nBest,\nThe Team"
+      },
+      "id": "email-2",
+      "name": "Follow-up Email",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [1130, 200],
+      "credentials": { "smtp": { "id": "", "name": "" } }
+    }
+  ],
+  "connections": {
+    "New Customer Form": { "main": [[{ "node": "Add to CRM Sheet", "type": "main", "index": 0 }]] },
+    "Add to CRM Sheet": { "main": [[{ "node": "Welcome Email", "type": "main", "index": 0 }, { "node": "Notify Team on Slack", "type": "main", "index": 0 }]] },
+    "Welcome Email": { "main": [[{ "node": "Wait 3 Days", "type": "main", "index": 0 }]] },
+    "Wait 3 Days": { "main": [[{ "node": "Follow-up Email", "type": "main", "index": 0 }]] }
+  },
+  "settings": { "executionOrder": "v1" }
+}

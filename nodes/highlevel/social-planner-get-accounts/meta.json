@@ -1,0 +1,35 @@
+{
+  "id": "ghl-social-planner-get-accounts",
+  "name": "Social Planner - Get Accounts",
+  "description": "Retrieves a list of all connected social media accounts and groups for a location.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "🔗",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "social-planner",
+    "accounts",
+    "list",
+    "social-media",
+    "connections"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "List connected social accounts",
+    "View account information",
+    "Get account IDs for posting"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel Private Token"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/social-media-posting/social-planner-get-accounts"
+}

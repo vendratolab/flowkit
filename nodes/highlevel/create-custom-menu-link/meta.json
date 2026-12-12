@@ -1,0 +1,32 @@
+{
+  "id": "ghl-create-custom-menu-link",
+  "name": "Create Custom Menu Link",
+  "description": "Creates a new custom menu link for a company.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "➕",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "custom-menus",
+    "navigation",
+    "create"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Add navigation items",
+    "Create menu links"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel Private Token"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/custom-menus/create-custom-menu-link"
+}

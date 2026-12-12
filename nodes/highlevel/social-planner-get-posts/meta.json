@@ -1,0 +1,35 @@
+{
+  "id": "ghl-social-planner-get-posts",
+  "name": "Social Planner - Get Posts",
+  "description": "Retrieves a list of social media posts with filtering and pagination options.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "📋",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "social-planner",
+    "post",
+    "list",
+    "social-media",
+    "filter"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "List all social posts",
+    "Filter posts by status",
+    "View scheduled posts"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel Private Token"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/social-media-posting/social-planner-get-posts"
+}

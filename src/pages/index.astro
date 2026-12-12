@@ -1,0 +1,13 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Library from '../components/Library.astro';
+import { repo } from '../lib/library';
+const description = 'Find free AI agent skills, workflow templates and automation nodes for n8n, Make and BuildShip. Preview, copy or download the open-source files from FlowKit by Vendrato.';
+const schema = {
+  '@context': 'https://schema.org', '@type': 'WebSite', name: 'FlowKit', url: Astro.site, description, sameAs: repo,
+  publisher: { '@type': 'Organization', name: 'Vendrato', url: 'https://vendrato.com/' },
+};
+---
+<BaseLayout title="FlowKit by Vendrato | Open-source AI skills & workflow nodes" description={description} schema={schema}>
+  <Library />
+</BaseLayout>

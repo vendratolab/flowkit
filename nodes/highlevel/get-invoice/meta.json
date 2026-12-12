@@ -1,0 +1,33 @@
+{
+  "id": "ghl-get-invoice",
+  "name": "Get Invoice",
+  "description": "Retrieves detailed information about a specific invoice by ID.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "📄",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "invoices",
+    "billing",
+    "crm"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Retrieve invoice details",
+    "View invoice status",
+    "Check payment information"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2 API"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/invoices/get-invoice"
+}

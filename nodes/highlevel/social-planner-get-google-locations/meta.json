@@ -1,0 +1,35 @@
+{
+  "id": "ghl-social-planner-get-google-locations",
+  "name": "Social Planner - Get Google Business Locations",
+  "description": "Retrieves list of Google Business locations connected to the account for social media posting.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "📍",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "social-planner",
+    "google",
+    "google-business",
+    "locations",
+    "listing"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "List available Google Business locations",
+    "View connected posting destinations",
+    "Manage social media accounts"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel Private Token"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/social-media-posting/social-planner-get-google-locations"
+}

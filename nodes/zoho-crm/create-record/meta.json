@@ -1,0 +1,27 @@
+{
+  "id": "zoho-crm-create-record",
+  "name": "Create Record in Zoho CRM",
+  "description": "Create a new record in any Zoho CRM module with support for all field types",
+  "category": "api-integration",
+  "app": "zoho-crm",
+  "appName": "Zoho CRM",
+  "icon": "➕",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": ["zoho", "crm", "record", "create", "insert", "add"],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Create new leads from web forms",
+    "Add contacts from external sources",
+    "Create deals from opportunities",
+    "Add accounts from partner systems"
+  ],
+  "requiredCredentials": ["Zoho OAuth2 API"],
+  "documentationUrl": "https://www.zoho.com/crm/developer/docs/api/v8/insert-records.html",
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  }
+}

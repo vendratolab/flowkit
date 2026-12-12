@@ -1,0 +1,55 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 💬 Create Text2Pay Invoice\n\n**Usage:**\nCreates or updates a text-to-pay invoice that can be sent via SMS.\n\n**Required Input:**\n- `locationId`: Location ID\n- `contactId`: Customer contact ID\n- `amount`: Invoice amount\n\n**Optional Fields:**\n- `description`: Invoice description\n- `items`: Line items array\n- `sendSMS`: Automatically send SMS (boolean)\n- `phoneNumber`: Override contact phone\n\n**Setup:**\n1. Configure GoHighLevel OAuth2 or HTTP Header Auth with \"invoices.write\" permission\n2. Pass invoice data in request body\n3. Node creates text2pay invoice and optionally sends SMS\n\n**Output:**\nReturns created invoice with payment link and SMS status\n\n**Credential Setup (HTTP Header Auth):**\n1. In n8n, go to Credentials → Add Credential\n2. Select \"Header Auth\"\n3. Set Name: `Authorization`\n4. Set Value: `Bearer YOUR_ACCESS_TOKEN`\n5. Get your token from GHL Settings → Integrations → Private Integrations",
+        "height": 238,
+        "width": 389,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        96,
+        332
+      ],
+      "typeVersion": 1,
+      "id": "sticky-ghl-create-text2pay-invoice",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://services.leadconnectorhq.com/invoices/text2pay",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Version",
+              "value": "2021-07-28"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ $json.text2payData || $json }}",
+        "options": {}
+      },
+      "id": "ghl-api-create-text2pay-invoice-001",
+      "name": "GHL Create Text2Pay Invoice",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        368,
+        400
+      ]
+    }
+  ],
+  "connections": {},
+  "pinData": {}
+}

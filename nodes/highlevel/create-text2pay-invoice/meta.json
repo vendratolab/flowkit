@@ -1,0 +1,35 @@
+{
+  "id": "ghl-create-text2pay-invoice",
+  "name": "Create Text2Pay Invoice",
+  "description": "Creates or updates a text-to-pay invoice that can be sent via SMS.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "💬",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "invoices",
+    "text2pay",
+    "sms",
+    "billing",
+    "crm"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Send payment links via SMS",
+    "Create quick payment requests",
+    "Mobile payment collection"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2 API"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/invoices/create-text2pay-invoice"
+}

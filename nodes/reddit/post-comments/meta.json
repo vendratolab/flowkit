@@ -1,0 +1,32 @@
+{
+  "id": "reddit-post-comments",
+  "name": "Reddit - Get Post Comments",
+  "description": "Fetch comments from any Reddit post. Great for sentiment analysis and discussion monitoring. No authentication required.",
+  "category": "data-processing",
+  "app": "reddit",
+  "appName": "Reddit",
+  "icon": "📱",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "reddit",
+    "social-media",
+    "comments",
+    "sentiment",
+    "json-api"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Analyze sentiment on specific posts",
+    "Monitor feedback and discussions",
+    "Extract user opinions for research"
+  ],
+  "requiredCredentials": [],
+  "documentationUrl": "https://www.reddit.com/dev/api/",
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  }
+}

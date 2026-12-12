@@ -1,0 +1,35 @@
+{
+  "id": "ghl-bulk-edit-products-prices",
+  "name": "Bulk Edit Products and Prices",
+  "description": "Bulk edits products and their associated prices (max 30 entities).",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "📦",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "products",
+    "prices",
+    "bulk",
+    "ecommerce",
+    "crm"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Bulk edit products and prices",
+    "Mass update product data",
+    "Sync product information"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2 API"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/products/bulk-edit-products-prices"
+}

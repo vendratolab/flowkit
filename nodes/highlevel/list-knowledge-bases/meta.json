@@ -1,0 +1,33 @@
+{
+  "id": "ghl-list-knowledge-bases",
+  "name": "Knowledge Base - Get All (Paginated)",
+  "description": "Retrieve all knowledge bases for a location with pagination support using limit/offset or cursor.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "📚",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "knowledge-base",
+    "ai",
+    "list"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "List all knowledge bases",
+    "Browse AI training sources",
+    "Manage knowledge bases"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/conversations/list-knowledge-bases"
+}

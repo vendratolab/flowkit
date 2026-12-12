@@ -1,0 +1,34 @@
+{
+  "id": "ghl-social-planner-start-instagram-oauth",
+  "name": "Social Planner - Start Instagram OAuth",
+  "description": "Initiates OAuth flow for connecting an Instagram Professional account to GoHighLevel Social Planner.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "🔐",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "social-planner",
+    "instagram",
+    "oauth",
+    "authentication"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Connect Instagram account",
+    "Initialize OAuth for Instagram",
+    "Set up Instagram integration"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel Private Token"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/social-media-posting/social-planner-start-instagram-oauth"
+}

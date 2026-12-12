@@ -1,0 +1,65 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 📞 List Active Phone Numbers\n\n**Usage:**\nRetrieve a paginated list of active phone numbers for a specific location.\n\n**Required Input:**\n- `locationId`: The location ID to list phone numbers for\n\n**Optional Fields:**\n- `limit`: Number of phone numbers to return per page\n- `offset`: Offset for pagination\n- `excludeNumberPools`: Set to true to exclude number pool assignments (boolean)\n\n**Setup:**\n1. Configure GoHighLevel OAuth2 credentials\n2. Pass locationId in incoming data\n3. Optionally configure pagination and filters\n4. Node returns list of active phone numbers\n\n**Output:**\nReturns array of phone numbers with numbers, status, type, capabilities, and assignment details\n\n**Credential Setup (HTTP Header Auth):**\n1. In n8n, go to Credentials → Add Credential\n2. Select \"Header Auth\"\n3. Set Name: `Authorization`\n4. Set Value: `Bearer YOUR_ACCESS_TOKEN`\n5. Get your token from GHL Settings → Integrations → Private Integrations",
+        "height": 238,
+        "width": 389,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        96,
+        332
+      ],
+      "typeVersion": 1,
+      "id": "sticky-ghl-list-active-numbers",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "=https://services.leadconnectorhq.com/locations/{{ $json.locationId }}/phone-numbers",
+        "authentication": "genericCredentialType",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Version",
+              "value": "2021-07-28"
+            }
+          ]
+        },
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "limit",
+              "value": "={{ $json.limit || '' }}"
+            },
+            {
+              "name": "offset",
+              "value": "={{ $json.offset || '' }}"
+            },
+            {
+              "name": "excludeNumberPools",
+              "value": "={{ $json.excludeNumberPools || '' }}"
+            }
+          ]
+        },
+        "options": {},
+        "genericAuthType": "httpHeaderAuth"
+      },
+      "id": "ghl-list-active-numbers-001",
+      "name": "GHL List Active Phone Numbers",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        368,
+        400
+      ]
+    }
+  ],
+  "connections": {},
+  "pinData": {}
+}

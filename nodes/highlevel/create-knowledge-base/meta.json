@@ -1,0 +1,33 @@
+{
+  "id": "ghl-create-knowledge-base",
+  "name": "Knowledge Base - Create New",
+  "description": "Create a new knowledge base for a location with name, description, and settings (max 15 per location).",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "➕",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "knowledge-base",
+    "ai",
+    "create"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Create new knowledge base",
+    "Set up AI training source",
+    "Initialize knowledge base"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/conversations/create-knowledge-base"
+}

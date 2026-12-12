@@ -1,0 +1,34 @@
+{
+  "id": "ghl-create-calendar-group",
+  "name": "GoHighLevel - Create Calendar Group",
+  "description": "Create a new calendar group to organize multiple calendars together. Perfect for team scheduling and calendar management.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "➕",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "calendar",
+    "groups",
+    "create",
+    "organization"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Organize team calendars into groups",
+    "Create department or location-based calendar groups",
+    "Set up multi-calendar booking workflows"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/calendars/create-calendar-group"
+}

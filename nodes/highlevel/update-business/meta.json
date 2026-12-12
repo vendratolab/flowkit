@@ -1,0 +1,34 @@
+{
+  "id": "ghl-update-business",
+  "name": "GoHighLevel - Update Business",
+  "description": "Update existing business profiles with new contact information and metadata. Modify business details programmatically in your CRM.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "✏️",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "business",
+    "update",
+    "crm",
+    "edit"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Update business contact information automatically",
+    "Sync business data changes from external systems",
+    "Modify business profiles based on workflow triggers"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/businesses/update-business"
+}

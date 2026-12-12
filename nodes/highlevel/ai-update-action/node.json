@@ -1,0 +1,51 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## ✏️ Update AI Action\n\n**Usage:**\nUpdate an existing AI action's configuration, name, triggers, or behavior.\n\n**Required Input:**\n- `actionId`: The action ID to update\n\n**Optional Fields:**\n- `name`: Updated action name\n- `description`: Updated description\n- `triggerConditions`: Updated trigger conditions\n- `behaviorSettings`: Updated behavior settings\n- `configuration`: Updated action configuration\n\n**Setup:**\n1. Configure GoHighLevel OAuth2 credentials\n2. Pass actionId and fields to update\n3. Node updates the action\n\n**Output:**\nReturns updated action with all current values\n\n**Credential Setup (HTTP Header Auth):**\n1. In n8n, go to Credentials → Add Credential\n2. Select \"Header Auth\"\n3. Set Name: `Authorization`\n4. Set Value: `Bearer YOUR_ACCESS_TOKEN`\n5. Get your token from GHL Settings → Integrations → Private Integrations",
+        "height": 238,
+        "width": 389,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        96,
+        332
+      ],
+      "typeVersion": 1,
+      "id": "sticky-ghl-ai-update-action",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "method": "PUT",
+        "url": "=https://services.leadconnectorhq.com/ai-agents/actions/{{ $json.actionId }}",
+        "authentication": "genericCredentialType",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Version",
+              "value": "2021-07-28"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"name\": \"{{ $json.name || '' }}\",\n  \"description\": \"{{ $json.description || '' }}\",\n  \"triggerConditions\": {{ JSON.stringify($json.triggerConditions || {}) }},\n  \"behaviorSettings\": {{ JSON.stringify($json.behaviorSettings || {}) }},\n  \"configuration\": {{ JSON.stringify($json.configuration || {}) }}\n}",
+        "options": {},
+        "genericAuthType": "httpHeaderAuth"
+      },
+      "id": "ghl-ai-update-action-001",
+      "name": "GHL AI Update Action",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        368,
+        400
+      ]
+    }
+  ],
+  "connections": {},
+  "pinData": {}
+}

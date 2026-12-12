@@ -1,0 +1,34 @@
+{
+  "id": "ghl-delete-sub-account",
+  "name": "Delete Sub-Account",
+  "description": "Deletes a sub-account from the agency permanently.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "🗑️",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "locations",
+    "sub-accounts",
+    "delete",
+    "crm"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Remove sub-accounts",
+    "Delete locations",
+    "Clean up agency accounts"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2 API"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/locations/delete-sub-account"
+}

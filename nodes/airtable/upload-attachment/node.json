@@ -1,0 +1,45 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 📎 Upload Attachment to Airtable\n\n**Usage:**\nUpload a file attachment (up to 5MB) to an Airtable record.\n\n**Required Input:**\n- `baseId`: Your Airtable base ID (starts with 'app')\n- `recordId`: Record ID (starts with 'rec')\n- `attachmentFieldIdOrName`: Attachment field ID or name\n- `file`: Base64 encoded file content\n- `filename`: Name for the file\n- `contentType`: MIME type (e.g., 'image/jpeg')\n\n**Request Body Format:**\n```json\n{\n  \"contentType\": \"image/jpeg\",\n  \"file\": \"base64EncodedContent\",\n  \"filename\": \"photo.jpg\"\n}\n```\n\n**Note:** Uses content.airtable.com endpoint\n\n**Setup:**\n1. Create HTTP Header Auth credential\n2. Set Name: `Authorization`\n3. Set Value: `Bearer YOUR_PERSONAL_ACCESS_TOKEN`\n4. Ensure token has `data.records:write` scope\n\n**Output:**\nReturns updated record with attachment details",
+        "height": 238,
+        "width": 389,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [96, 332],
+      "typeVersion": 1,
+      "id": "sticky-airtable-upload-attachment",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://content.airtable.com/v0/{{ $json.baseId }}/{{ $json.recordId }}/{{ $json.attachmentField }}/uploadAttachment",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"contentType\": \"{{ $json.contentType }}\",\n  \"file\": \"{{ $json.fileBase64 }}\",\n  \"filename\": \"{{ $json.filename }}\"\n}",
+        "options": {}
+      },
+      "id": "airtable-upload-attachment-node",
+      "name": "Upload Airtable Attachment",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [368, 400]
+    }
+  ],
+  "connections": {},
+  "pinData": {}
+}

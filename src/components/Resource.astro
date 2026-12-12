@@ -1,0 +1,118 @@
+---
+import { readFileSync } from 'node:fs';
+import { ArrowLeft, ArrowUpRight, Bookmark, Copy, Download, Link2 } from '@lucide/astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AppIcon from './AppIcon.astro';
+import { repo, platforms, items, type Item } from '../lib/library';
+interface Props {
+  item: Item;
+  files: Record<string,string>;
+  source: string;
+  back?: string;
+  backLabel?: string;
+  description?: string;
+}
+const { item, files, source, description = item.summary, back = '/', backLabel = 'Library' } = Astro.props;
+const formats = Object.entries(files).filter(([,file]) => file).map(([key,path]) => ({
+  key, path, label: platforms[key] || 'SKILL.md',
+  text: readFileSync('public' + path, 'utf8'),
+}));
+const isSkill = item.kind === 'skill';
+const more = items.filter(i => i.kind === item.kind && i.url !== item.url).sort((a,b) =>
+  Number(b.topic === item.topic) - Number(a.topic === item.topic)).slice(0,3);
+const schema = {
+  '@context':'https://schema.org', '@type': 'SoftwareSourceCode', name: item.title, description,
+  url: new URL(item.url, Astro.site), codeRepository: repo, license: repo + '/blob/main/LICENSE',
+  programmingLanguage: isSkill ? 'Markdown' : 'JSON',
+};
+---
+<BaseLayout title={item.title + ' | FlowKit'} description={description} schema={schema}>
+  <div class="intro">
+    <div class="wrap">
+      <a class="back" href={back}><ArrowLeft size={17}/>{backLabel}</a>
+      <div class="identity"><span class="mark"><AppIcon name={item.icon} size={39}/></span><h1>{item.title}</h1></div>
+      <p>{description}</p>
+      <div class="row">
+        {isSkill && <a class="button" href={item.url.slice(0,-1) + '.zip'} download><Download size={18}/>Download skill</a>}
+        <button class="button secondary" data-title={item.title} data-save={item.url}><Bookmark size={18}/><span>Save</span></button>
+        <button class="button secondary" data-copy="url"><Link2 size={18}/>Copy link</button>
+        <a class="inline-link" href={repo + '/tree/main/' + source}>View on GitHub <ArrowUpRight size={17}/></a>
+      </div>
+    </div>
+  </div>
+  <div class="wrap content">
+    <div class="details">
+      <div class="main-column">
+        {isSkill && <slot name="preview"/>}
+        <section aria-label="Source file" id="source">
+          <div class="formats" role="group" aria-label="File format">
+            {formats.map(({key,label},i) => formats.length > 1
+              ? <button data-format={key} aria-pressed={String(i === 0)}>{label}</button>
+              : <h2>{isSkill ? label : label + ' template'}</h2>)}
+          </div>
+          {formats.map(({key,text,path},i) =>
+            <div data-panel={key} hidden={i !== 0}>
+              <div class="file-controls">
+                <button class="inline-link" data-copy={'code-' + key}><Copy size={17}/>Copy {isSkill ? 'Markdown' : 'JSON'}</button>
+                <a href={path} class="inline-link" download={isSkill ? 'SKILL.md' : item.id + '-' + key + '.json'}><Download size={17}/>Download {isSkill ? 'SKILL.md' : 'JSON'}</a>
+              </div>
+              <pre tabindex="0" aria-label={item.title + ' source'}><code id={'code-' + key}>{text}</code></pre>
+            </div>)}
+        </section>
+      </div>
+      <aside class="prose">
+        <slot/>
+        <a class="inline-link" href="/user-guide/">How to use FlowKit <ArrowUpRight size={16}/></a>
+      </aside>
+    </div>
+    <h2 class="related">More {isSkill ? 'AI skills' : item.kind + 's'}</h2>
+    {more.map(other => <a class="other" href={other.url}><AppIcon name={other.icon} size={28}/>{other.title}<ArrowUpRight size={18}/></a>)}
+  </div>
+</BaseLayout>
+<script>
+  const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-format]'));
+  function selectFormat(format:string) {
+    buttons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.format === format)));
+    document.querySelectorAll<HTMLElement>('[data-panel]').forEach(panel => panel.hidden = panel.dataset.panel !== format);
+  }
+  const initial = new URLSearchParams(location.search).get('platform');
+  if (initial && buttons.some(b => b.dataset.format === initial)) selectFormat(initial);
+  for (const button of buttons) button.onclick = () => {
+    selectFormat(button.dataset.format!);
+    const url = new URL(location.href);
+    url.searchParams.set('platform', button.dataset.format!);
+    history.replaceState(null, '', url);
+  };
+</script>
+<style>
+  .intro { padding-block: 28px 48px }
+  .identity,.row,.file-controls,.formats,.other { display: flex; align-items: center; gap: 20px }
+  .mark { border-radius: 10px; background: #fff; display: grid; place-items: center; width: 60px; height: 60px; flex-shrink: 0 }
+  h1 { font-size: clamp(38px,4.2vw,68px) }
+  .row { margin-top: 30px; gap: 12px; flex-wrap: wrap }
+  .row .inline-link { margin-left: 8px }
+  .details { display: grid; grid-template-columns: minmax(0,2fr) minmax(270px,1fr); gap: 6% }
+  aside { padding-left: 28px; border-left: 1px solid var(--line); align-self: start; font-size: 16px }
+  aside :global(h2) { font-size: 24px }
+  .formats { border-bottom: 1px solid var(--line); gap: 24px }
+  .formats h2 { font-size: 25px; margin: 0 0 12px }
+  .formats button { padding-block: 8px 14px; color: var(--muted); font-size: 18px; font-weight: 550; border-bottom: 2px solid transparent }
+  .formats [aria-pressed=true] { border-color: var(--orange); color: var(--ink) }
+  .file-controls { gap: 24px; flex-wrap: wrap; padding: 10px 0 }
+  .file-controls .inline-link { font-size: 14px }
+  pre { max-height: 580px; padding: 24px; white-space: pre-wrap; overflow-wrap: anywhere }
+  .related { margin: 70px 0 24px; font-size: 30px }
+  .other { padding: 20px 0; border-top: 1px solid var(--line); font-size: 18px; font-weight: 550 }
+  .other:hover { text-decoration: underline }
+  .other :global(svg:last-child:not(.app-icon *)) { margin-left: auto }
+  @media(max-width:800px) {
+    .details { grid-template-columns: minmax(0,1fr); gap: 40px }
+    aside { border-left: none; padding: 0 }
+    .identity { align-items: flex-start; flex-direction: column; gap: 14px }
+    .row .inline-link { margin: 0 }
+    .file-controls { gap: 0 14px }
+    .file-controls .inline-link { gap: 6px; font-size: 13px }
+    pre { padding: 16px; max-height: 450px; font-size: 13px }
+    .row .button { padding: 10px 14px }
+  }
+</style>

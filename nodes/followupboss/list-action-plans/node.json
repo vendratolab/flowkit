@@ -1,0 +1,37 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 📋 List Action Plans\n\n**Usage:**\nRetrieve action plans from Follow Up Boss.\n\n**Optional Input:**\n- `status`: Active, Deleted, or Active,Deleted\n- `sort`: Sort by id or name\n- `names[]`: Search by plan names\n- `ids`: Comma-separated list of IDs\n- `limit`, `offset`: Pagination\n\n**Note:**\nThis endpoint may be deprecated with Automations 2.0.\n\n**Setup:**\n1. Configure HTTP Basic Auth with your API key\n\n**Output:**\nReturns `_metadata` and `actionPlans` array",
+        "height": 238,
+        "width": 389,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [96, 332],
+      "typeVersion": 1,
+      "id": "sticky-list-action-plans-001",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "https://api.followupboss.com/v1/actionPlans",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBasicAuth",
+        "sendHeaders": true,
+        "headerParameters": {"parameters": [{"name": "Content-Type", "value": "application/json"}]},
+        "sendQuery": true,
+        "queryParameters": {"parameters": [{"name": "limit", "value": "={{ $json.limit || 100 }}"}, {"name": "status", "value": "={{ $json.status || 'Active' }}"}]},
+        "options": {}
+      },
+      "id": "node-list-action-plans-001",
+      "name": "List Action Plans",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [368, 400]
+    }
+  ],
+  "connections": {},
+  "pinData": {}
+}

@@ -1,0 +1,28 @@
+{
+  "id": "webhook-receiver",
+  "name": "Webhook Data Receiver",
+  "description": "Receive and validate incoming webhook data with custom authentication and payload processing. Essential for integrating external systems.",
+  "category": "api-integration",
+  "app": "general",
+  "appName": "General Utilities",
+  "icon": "🔗",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "webhook",
+    "api",
+    "integration",
+    "trigger"
+  ],
+  "nodeType": "n8n-nodes-base.webhook",
+  "author": "Community",
+  "useCases": [
+    "Receive data from external applications",
+    "Trigger workflows from third-party events",
+    "Create custom API endpoints"
+  ],
+  "requiredCredentials": [],
+  "platforms": {
+    "n8n": "./node.json"
+  }
+}

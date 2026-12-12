@@ -1,0 +1,33 @@
+{
+  "id": "ghl-update-custom-field-by-id",
+  "name": "Update Custom Field By ID",
+  "description": "Updates custom field properties including name, options, and placeholder values.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "✏️",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "custom-fields",
+    "update",
+    "crm"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Modify field properties",
+    "Update field options",
+    "Change field configuration"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2 API"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/custom-fields/update-custom-field-by-id"
+}

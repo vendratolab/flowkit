@@ -1,0 +1,55 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 💰 List Deals\n\n**Usage:**\nRetrieve deals from Follow Up Boss pipelines.\n\n**Optional Input:**\n- `pipelineId`: Filter by specific pipeline\n- `userId`: Filter by assigned user\n- `personId`: Filter by associated person\n- `status`: Active, Archived, or Deleted\n- `includeDeleted`: Set to 1 to include deleted\n- `includeArchived`: Set to 1 to include archived\n- `limit`, `offset`: Pagination\n\n**Setup:**\n1. Configure HTTP Basic Auth with your API key\n2. Optionally pass filter parameters\n\n**Output:**\nReturns `_metadata` and `deals` array with deal details",
+        "height": 238,
+        "width": 389,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [96, 332],
+      "typeVersion": 1,
+      "id": "sticky-list-deals-001",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "https://api.followupboss.com/v1/deals",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBasicAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "limit",
+              "value": "={{ $json.limit || 100 }}"
+            },
+            {
+              "name": "offset",
+              "value": "={{ $json.offset || 0 }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "node-list-deals-001",
+      "name": "List Deals",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [368, 400]
+    }
+  ],
+  "connections": {},
+  "pinData": {}
+}

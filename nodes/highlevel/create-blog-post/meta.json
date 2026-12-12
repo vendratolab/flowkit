@@ -1,0 +1,35 @@
+{
+  "id": "ghl-create-blog-post",
+  "name": "Create Blog Post",
+  "description": "Create blog post for any given blog site. Add new content to your blog with title, content, and metadata.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "✍️",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "blogs",
+    "posts",
+    "create",
+    "content",
+    "crm"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Publish new blog content",
+    "Create blog posts programmatically",
+    "Automate content publishing"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2 API"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/blogs/create-blog-post"
+}

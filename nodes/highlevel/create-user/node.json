@@ -1,0 +1,55 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 👤 Create User\n\n**Usage:**\nCreates a new user in GoHighLevel with specified permissions and role.\n\n**Required Input:**\n- `companyId`: Company ID\n- `firstName`: User's first name\n- `lastName`: User's last name\n- `email`: User's email address\n- `password`: User's password\n- `type`: User type (account or agency)\n\n**Optional Fields:**\n- `phone`: User's phone number\n- `role`: User role ID\n- `permissions`: Object with permission settings\n- `locationIds`: Array of location IDs user has access to\n\n**Setup:**\n1. Configure HTTP Header Auth with GHL Private Token\n2. Pass required user details in incoming data\n3. Set appropriate permissions and role\n4. Node creates the user account\n\n**Output:**\nReturns created user object with user ID, email, and assigned permissions.\n\n**Credential Setup (HTTP Header Auth):**\n1. In n8n, go to Credentials → Add Credential\n2. Select \"Header Auth\"\n3. Set Name: `Authorization`\n4. Set Value: `Bearer YOUR_ACCESS_TOKEN`\n5. Get your token from GHL Settings → Integrations → Private Integrations",
+        "height": 238,
+        "width": 389,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        96,
+        332
+      ],
+      "typeVersion": 1,
+      "id": "sticky-ghl-create-user",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://services.leadconnectorhq.com/users/",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Version",
+              "value": "2021-07-28"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"companyId\": \"{{ $json.companyId }}\",\n  \"firstName\": \"{{ $json.firstName }}\",\n  \"lastName\": \"{{ $json.lastName }}\",\n  \"email\": \"{{ $json.email }}\",\n  \"password\": \"{{ $json.password }}\",\n  \"type\": \"{{ $json.type }}\",\n  \"phone\": \"{{ $json.phone }}\",\n  \"role\": \"{{ $json.role }}\",\n  \"permissions\": {{ $json.permissions ? JSON.stringify($json.permissions) : '{}' }},\n  \"locationIds\": {{ $json.locationIds ? JSON.stringify($json.locationIds) : '[]' }}\n}",
+        "options": {}
+      },
+      "id": "ghl-create-user-001",
+      "name": "GHL Create User",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        368,
+        400
+      ]
+    }
+  ],
+  "connections": {},
+  "pinData": {}
+}

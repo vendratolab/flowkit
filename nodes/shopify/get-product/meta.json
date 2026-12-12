@@ -1,0 +1,33 @@
+{
+  "id": "shopify-get-product",
+  "name": "Shopify - Get Single Product",
+  "description": "Retrieve detailed information about a specific product by its ID, including variants, images, and metafields.",
+  "category": "api-integration",
+  "app": "shopify",
+  "appName": "Shopify",
+  "icon": "🛍️",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "shopify",
+    "ecommerce",
+    "products",
+    "product-detail"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Fetch product details for display",
+    "Verify product exists before update",
+    "Get product data for order processing"
+  ],
+  "requiredCredentials": [
+    "Shopify Private App"
+  ],
+  "documentationUrl": "https://shopify.dev/docs/api/admin-rest/2024-01/resources/product#get-products-product-id",
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  }
+}

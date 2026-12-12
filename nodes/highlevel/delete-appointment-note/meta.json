@@ -1,0 +1,34 @@
+{
+  "id": "ghl-delete-appointment-note",
+  "name": "GoHighLevel - Delete Appointment Note",
+  "description": "Remove notes from appointments. Delete appointment notes for cleanup or when documentation is no longer relevant.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "🗑️",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "appointments",
+    "notes",
+    "documentation",
+    "delete"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Remove outdated appointment notes automatically",
+    "Clean up duplicate or incorrect notes",
+    "Delete notes based on data retention policies"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/calendars/delete-appointment-note"
+}

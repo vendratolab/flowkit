@@ -1,0 +1,45 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## ➕ Create Deal\n\n**Usage:**\nCreate a new deal in Follow Up Boss pipeline.\n\n**Required Input:**\n- `name`: Deal name\n- `stageId`: Pipeline stage ID\n\n**Optional Fields:**\n- `description`: Deal description\n- `price`: Deal value\n- `projectedCloseDate`: Expected close date\n- `peopleIds`: Array of person IDs\n- `userIds`: Array of user IDs\n- `agentCommission`, `teamCommission`: Commission splits\n\n**Setup:**\n1. Configure HTTP Basic Auth with your API key\n2. Pass required and optional fields\n\n**Output:**\nReturns created deal object with ID",
+        "height": 238,
+        "width": 389,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [96, 332],
+      "typeVersion": 1,
+      "id": "sticky-create-deal-001",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.followupboss.com/v1/deals",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBasicAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"name\": \"{{ $json.name }}\",\n  \"stageId\": {{ $json.stageId }},\n  \"description\": \"{{ $json.description || '' }}\",\n  \"price\": {{ $json.price || 0 }},\n  \"projectedCloseDate\": \"{{ $json.projectedCloseDate || '' }}\",\n  \"peopleIds\": {{ JSON.stringify($json.peopleIds || []) }},\n  \"userIds\": {{ JSON.stringify($json.userIds || []) }}\n}",
+        "options": {}
+      },
+      "id": "node-create-deal-001",
+      "name": "Create Deal",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [368, 400]
+    }
+  ],
+  "connections": {},
+  "pinData": {}
+}

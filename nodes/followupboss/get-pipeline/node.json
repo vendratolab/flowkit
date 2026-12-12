@@ -1,0 +1,35 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 📊 Get Pipeline\n\n**Usage:**\nRetrieve a specific pipeline by ID from Follow Up Boss.\n\n**Required Input:**\n- `pipelineId`: The ID of the pipeline\n\n**Setup:**\n1. Configure HTTP Basic Auth with your API key\n2. Pass the pipelineId\n\n**Output:**\nReturns pipeline object with:\n- id, name, description\n- orderWeight\n- stages array with id, name, description, orderWeight, color, closedStage",
+        "height": 238,
+        "width": 389,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [96, 332],
+      "typeVersion": 1,
+      "id": "sticky-get-pipeline-001",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "=https://api.followupboss.com/v1/pipelines/{{ $json.pipelineId }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBasicAuth",
+        "sendHeaders": true,
+        "headerParameters": {"parameters": [{"name": "Content-Type", "value": "application/json"}]},
+        "options": {}
+      },
+      "id": "node-get-pipeline-001",
+      "name": "Get Pipeline",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [368, 400]
+    }
+  ],
+  "connections": {},
+  "pinData": {}
+}

@@ -1,0 +1,27 @@
+{
+  "id": "zoho-crm-update-record",
+  "name": "Update Record in Zoho CRM",
+  "description": "Update an existing record in any Zoho CRM module with partial or full data",
+  "category": "api-integration",
+  "app": "zoho-crm",
+  "appName": "Zoho CRM",
+  "icon": "✏️",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": ["zoho", "crm", "record", "update", "modify", "edit"],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Update contact information",
+    "Change lead status after qualification",
+    "Update deal stage in pipeline",
+    "Modify account details"
+  ],
+  "requiredCredentials": ["Zoho OAuth2 API"],
+  "documentationUrl": "https://www.zoho.com/crm/developer/docs/api/v8/update-records.html",
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  }
+}

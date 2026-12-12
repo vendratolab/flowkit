@@ -1,0 +1,34 @@
+{
+  "id": "followupboss-get-text-message",
+  "name": "Get Text Message",
+  "description": "Retrieve a specific text message by ID from Follow Up Boss",
+  "category": "api-integration",
+  "app": "followupboss",
+  "appName": "Follow Up Boss",
+  "icon": "💬",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "followupboss",
+    "crm",
+    "sms",
+    "text-messages",
+    "real-estate",
+    "get"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Get message details",
+    "Retrieve conversation context",
+    "Build message views",
+    "Access SMS metadata"
+  ],
+  "requiredCredentials": [
+    "HTTP Basic Auth (API Key)"
+  ],
+  "platforms": {
+    "n8n": "./node.json"
+  },
+  "documentationUrl": "https://docs.followupboss.com/reference/textmessages-id-get"
+}

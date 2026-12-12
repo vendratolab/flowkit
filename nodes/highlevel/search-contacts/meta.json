@@ -1,0 +1,34 @@
+{
+  "id": "ghl-search-contacts",
+  "name": "Search Contacts",
+  "description": "Search contacts based on combinations of advanced filters including email, phone, tags, and custom fields.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "🔍",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "contacts",
+    "search",
+    "filter",
+    "crm"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Find contacts by criteria",
+    "Advanced contact filtering",
+    "Locate specific contacts"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2 API"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/contacts/search-contacts"
+}

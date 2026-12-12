@@ -1,0 +1,33 @@
+{
+  "id": "followupboss-create-pipeline",
+  "name": "Create Pipeline",
+  "description": "Create a new pipeline in Follow Up Boss",
+  "category": "api-integration",
+  "app": "followupboss",
+  "appName": "Follow Up Boss",
+  "icon": "➕",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "followupboss",
+    "crm",
+    "pipelines",
+    "real-estate",
+    "create"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Create buyer pipelines",
+    "Set up seller pipelines",
+    "Configure deal stages",
+    "Automate pipeline setup"
+  ],
+  "requiredCredentials": [
+    "HTTP Basic Auth (API Key)"
+  ],
+  "platforms": {
+    "n8n": "./node.json"
+  },
+  "documentationUrl": "https://docs.followupboss.com/reference/pipelines-post"
+}

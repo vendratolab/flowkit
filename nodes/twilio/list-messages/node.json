@@ -1,0 +1,46 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 📋 List Messages with Twilio\n\n**Usage:**\nRetrieve a paginated list of SMS messages on your Twilio account. Filter by recipient number.\n\n**Required Input:**\n- `accountSid`: Your Twilio Account SID (starts with 'AC')\n\n**Optional Input:**\n- `to`: Filter messages sent to this number (E.164 format)\n- `pageSize`: Number of messages to return (default: 20, max: 1000)\n\n**Setup:**\n1. Create HTTP Header Auth credential in n8n\n2. Set Name: `Authorization`\n3. Set Value: `Basic YOUR_BASE64_CREDENTIALS`\n4. To encode: `btoa('YOUR_ACCOUNT_SID:YOUR_AUTH_TOKEN')` in browser console\n\n**Output:**\nReturns `messages` array with message SIDs, statuses, bodies, and metadata. Includes `next_page_uri` for pagination.",
+        "height": 300,
+        "width": 389,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [96, 332],
+      "typeVersion": 1,
+      "id": "sticky-twilio-list-messages",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "=https://api.twilio.com/2010-04-01/Accounts/{{ $json.accountSid }}/Messages.json",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "PageSize",
+              "value": "={{ $json.pageSize || 20 }}"
+            },
+            {
+              "name": "To",
+              "value": "={{ $json.to }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "twilio-list-messages-node",
+      "name": "List Messages with Twilio",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [368, 400]
+    }
+  ],
+  "connections": {},
+  "pinData": {}
+}

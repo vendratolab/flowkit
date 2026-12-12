@@ -1,0 +1,35 @@
+{
+  "id": "ghl-social-planner-get-post",
+  "name": "Social Planner - Get Post",
+  "description": "Retrieves details of a specific social media post by its ID including engagement metrics.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "📄",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "social-planner",
+    "post",
+    "get",
+    "social-media",
+    "details"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Get post details",
+    "View engagement metrics",
+    "Check post status"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel Private Token"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/social-media-posting/social-planner-get-post"
+}

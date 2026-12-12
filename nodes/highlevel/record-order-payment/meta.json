@@ -1,0 +1,34 @@
+{
+  "id": "ghl-record-order-payment",
+  "name": "Record Order Payment",
+  "description": "Records a payment for an order and updates order status to Paid.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "💳",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "payments",
+    "orders",
+    "transactions",
+    "crm"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Process manual payments",
+    "Record cash transactions",
+    "Update order payment status"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2 API"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/payments/record-order-payment"
+}

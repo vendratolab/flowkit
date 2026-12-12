@@ -1,0 +1,34 @@
+{
+  "id": "ghl-get-invoice-template",
+  "name": "Get Invoice Template",
+  "description": "Retrieves detailed information about a specific invoice template.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "📄",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "invoices",
+    "templates",
+    "billing",
+    "crm"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Retrieve template details",
+    "View template configuration",
+    "Inspect template settings"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2 API"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/locations/get-invoice-template"
+}

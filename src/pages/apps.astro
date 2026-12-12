@@ -1,0 +1,85 @@
+---
+import { ArrowUpRight, Search } from '@lucide/astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AppIcon from '../components/AppIcon.astro';
+import { apps, nodes } from '../lib/nodes';
+
+const directory = [...apps].sort((a, b) => a.appName.localeCompare(b.appName));
+const description = `Explore ${nodes.length} automation nodes across ${directory.length} apps and utilities for n8n, Make and BuildShip.`;
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'Apps and integrations',
+  itemListElement: directory.map(({ app, appName }, index) => ({
+    '@type': 'ListItem', position: index + 1, name: appName,
+    url: new URL('/apps/' + app + '/', Astro.site).href,
+  })),
+};
+---
+
+<BaseLayout title="Apps and integrations | FlowKit" description={description} schema={schema}>
+  <div class="intro">
+    <div class="wrap">
+      <h1>Apps and integrations</h1>
+      <p>{description}</p>
+    </div>
+  </div>
+  <div class="wrap content">
+    <div class="tools">
+      <label>
+        <Search size={20} aria-hidden="true" />
+        <input id="app-search" type="search" placeholder="Search apps" aria-label="Search apps" />
+      </label>
+      <span role="status" id="app-count">{directory.length} apps and utilities</span>
+    </div>
+    <ul class="directory">
+      {directory.map(({ app, appName, nodeCount }) => (
+        <li data-app={appName + ' ' + app}>
+          <a href={'/apps/' + app + '/'}>
+            <AppIcon name={app} />
+            <span>{appName}<small>{nodeCount} {nodeCount === 1 ? 'node' : 'nodes'}</small></span>
+            <ArrowUpRight size={21} aria-hidden="true" />
+          </a>
+        </li>
+      ))}
+    </ul>
+    <p id="no-apps" hidden>Try another name or <a href="/requests/">request an integration</a>.</p>
+  </div>
+</BaseLayout>
+
+<script>
+  const input = document.querySelector<HTMLInputElement>('#app-search')!;
+  const apps = document.querySelectorAll<HTMLElement>('[data-app]');
+  const count = document.getElementById('app-count')!;
+  function updateApps() {
+    const query = input.value.trim().toLowerCase();
+    let total = 0;
+    for (const item of apps) {
+      item.hidden = !item.dataset.app!.toLowerCase().includes(query);
+      if (!item.hidden) total++;
+    }
+    count.textContent = query ? total + (total === 1 ? ' match' : ' matches') : total + ' apps and utilities';
+    document.getElementById('no-apps')!.hidden = total !== 0;
+  }
+  input.addEventListener('input', updateApps);
+  updateApps();
+</script>
+
+<style>
+  .tools, label { display: flex; align-items: center; gap: 1rem; }
+  .tools { flex-wrap: wrap; justify-content: space-between; margin-bottom: 2rem; }
+  label { padding: 0 1rem; width: min(100%, 400px); border: 1px solid #aaa9a5; background: white; color: #47433c; }
+  label:focus-within { outline: 2px solid var(--orange); outline-offset: 2px; }
+  input { min-width: 0; flex: 1; background: transparent; font: inherit; border: none; font-size: 16px; padding: 14px 0; color: #111; outline: none; }
+  .directory { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); column-gap: clamp(24px,4vw,68px); list-style: none; margin: 0; padding: 0; }
+  li { border-top: 1px solid #bbb9b4; }
+  li a { display: flex; align-items: center; gap: 1rem; text-decoration: none; padding: 1.5rem 0; color: inherit; }
+  li a:hover { box-shadow: 0 -2px var(--orange); }
+  li a :global(svg:last-child) { flex-shrink: 0; }
+  li span { flex: 1; font-size: 1.25rem; letter-spacing: -.035em; font-weight: 600; line-height: 1.25; }
+  small, #app-count { font-size: .94rem; color: var(--muted); font-weight: 400; letter-spacing: normal; }
+  small { display: block; margin-top: .35rem; }
+  #no-apps a { text-decoration: underline; }
+  @media(max-width: 1000px) { .directory { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+  @media(max-width: 650px) { .directory { grid-template-columns: 1fr; } }
+</style>

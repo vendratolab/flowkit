@@ -1,0 +1,45 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 💬 Slack Post Message\n\n**Usage:**\nSend a message to a Slack channel or direct message using the chat.postMessage API.\n\n**Required Input:**\n- `channel`: Channel ID (C1234567890) or user ID (U1234567890)\n- `text`: Message text (supports markdown)\n\n**Optional Fields:**\n- `blocks`: Block Kit JSON for rich layouts\n- `thread_ts`: Reply to a thread\n- `unfurl_links`: Unfurl links in message\n\n**Setup:**\n1. Configure Slack OAuth2 credentials with `chat:write` scope\n2. Pass channel ID and message text\n3. Optionally add blocks for rich formatting\n\n**Output:**\nReturns message timestamp (ts), channel, and message details",
+        "height": 238,
+        "width": 389,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [96, 332],
+      "typeVersion": 1,
+      "id": "sticky-slack-post-message-001",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://slack.com/api/chat.postMessage",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "oAuth2Api",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"channel\": \"{{ $json.channel }}\",\n  \"text\": \"{{ $json.text }}\",\n  \"unfurl_links\": true,\n  \"unfurl_media\": true\n}",
+        "options": {}
+      },
+      "id": "slack-post-message-001",
+      "name": "Slack Post Message",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [368, 400]
+    }
+  ],
+  "connections": {},
+  "pinData": {}
+}

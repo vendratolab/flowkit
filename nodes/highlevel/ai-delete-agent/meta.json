@@ -1,0 +1,33 @@
+{
+  "id": "ghl-ai-delete-agent",
+  "name": "AI Agents - Delete Agent",
+  "description": "Permanently delete an AI agent and all its configurations and conversation history. This action cannot be undone.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "🗑️",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "ai-employees",
+    "agents",
+    "delete"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Remove AI agent",
+    "Delete agent configuration",
+    "Clean up agents"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/conversations/ai-delete-agent"
+}

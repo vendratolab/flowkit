@@ -1,0 +1,8 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Library from '../../components/Library.astro';
+const intro = 'Give your agent a repeatable process. Read the instructions, copy the Markdown or download a complete skill folder.';
+---
+<BaseLayout title="Open-source AI agent skills | FlowKit" description={intro}>
+  <Library title="AI skills" kind="skill" intro={intro}/>
+</BaseLayout>

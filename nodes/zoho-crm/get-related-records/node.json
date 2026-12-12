@@ -1,0 +1,56 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 🔗 Get Related Records from Zoho CRM\n\n**Usage:**\nRetrieve related list records associated with a specific record.\n\n**Required Input:**\n- `module`: Parent module API name\n- `recordId`: ID of the parent record\n- `relatedModule`: Related list API name\n\n**Optional Fields:**\n- `fields`: Comma-separated fields to return\n- `page`: Page number (default: 1)\n- `per_page`: Records per page (max: 200)\n\n**Common Related Lists:**\n- Accounts → Contacts, Deals\n- Contacts → Deals, Activities\n- Leads → Activities, Notes\n- Deals → Contacts, Products\n\n**Setup:**\n1. Configure Zoho OAuth2 credentials\n2. Set parent module, record ID, and related module\n\n**Output:**\nReturns array of related records",
+        "height": 238,
+        "width": 389,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [96, 332],
+      "typeVersion": 1,
+      "id": "sticky-zoho-crm-get-related-records",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "=https://www.zohoapis.com/crm/v8/{{ $json.module }}/{{ $json.recordId }}/{{ $json.relatedModule }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "oAuth2Api",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "fields",
+              "value": "={{ $json.fields || '' }}"
+            },
+            {
+              "name": "page",
+              "value": "={{ $json.page || 1 }}"
+            },
+            {
+              "name": "per_page",
+              "value": "={{ $json.per_page || 200 }}"
+            }
+          ]
+        },
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "node-zoho-crm-get-related-records",
+      "name": "Get Related Zoho CRM Records",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [368, 400]
+    }
+  ],
+  "connections": {},
+  "pinData": {}
+}

@@ -1,0 +1,35 @@
+{
+  "id": "ghl-update-estimate-template",
+  "name": "Update Estimate Template",
+  "description": "Updates an existing estimate template with new settings.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "✏️",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "estimates",
+    "templates",
+    "quotes",
+    "update",
+    "crm"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Modify template settings",
+    "Update template items",
+    "Change template defaults"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2 API"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/invoices/update-estimate-template"
+}

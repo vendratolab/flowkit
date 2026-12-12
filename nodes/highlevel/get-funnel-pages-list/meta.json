@@ -1,0 +1,34 @@
+{
+  "id": "ghl-get-funnel-pages-list",
+  "name": "Get Funnel Pages List",
+  "description": "Fetch list of all funnel pages based on query parameters. Retrieve pages within a specific funnel.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "📄",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "funnels",
+    "pages",
+    "list",
+    "crm"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "List funnel pages",
+    "Retrieve page structure",
+    "Audit funnel content"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2 API"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/funnels/get-funnel-pages-list"
+}

@@ -1,0 +1,45 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 👤 Create User in Zendesk\n\n**Usage:**\nCreates a new user in Zendesk Support.\n\n**Required Input:**\n- `name`: The user's full name\n- `email`: The user's email address\n\n**Optional Input:**\n- `role`: end-user, agent, admin\n- `organizationId`: ID of the organization\n- `phone`: User's phone number\n- `verified`: Whether email is verified (true/false)\n\n**Setup:**\n1. Configure HTTP Header Auth credentials\n2. Replace `your-subdomain` with your Zendesk subdomain\n\n**Output:**\nReturns the created user object with ID.",
+        "height": 238,
+        "width": 389,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [96, 332],
+      "typeVersion": 1,
+      "id": "zendesk-create-user-sticky",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://your-subdomain.zendesk.com/api/v2/users.json",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"user\": {\n    \"name\": \"{{ $json.name }}\",\n    \"email\": \"{{ $json.email }}\",\n    \"role\": \"{{ $json.role || 'end-user' }}\",\n    \"organization_id\": {{ $json.organizationId || 'null' }},\n    \"phone\": \"{{ $json.phone || '' }}\",\n    \"verified\": {{ $json.verified || false }}\n  }\n}",
+        "options": {}
+      },
+      "id": "zendesk-create-user-node",
+      "name": "Create User in Zendesk",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [368, 400]
+    }
+  ],
+  "connections": {},
+  "pinData": {}
+}

@@ -1,0 +1,26 @@
+{
+  "id": "stripe-list-subscriptions",
+  "name": "List Subscriptions in Stripe",
+  "description": "Retrieve a list of Stripe subscriptions for a customer, filtered by status.",
+  "category": "api-integration",
+  "app": "stripe",
+  "appName": "Stripe",
+  "icon": "💳",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": ["stripe", "payment", "subscription", "list", "billing", "recurring"],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Check customer's active subscriptions",
+    "List all subscriptions",
+    "Find subscription by customer"
+  ],
+  "requiredCredentials": ["HTTP Header Auth"],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://stripe.com/docs/api/subscriptions/list"
+}

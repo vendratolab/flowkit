@@ -1,0 +1,36 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 🛒 POST Create WooCommerce Order\n\nCreates WooCommerce orders programmatically with custom metadata, fees, and shipping options.\n\n**Required Parameters:**\n- `siteUrl`: WooCommerce site URL\n- `consumerKey`: WooCommerce API consumer key\n- `consumerSecret`: WooCommerce API consumer secret\n- `line_items`: Array of product items with product_id and quantity\n\n**Use Case:**\nBuild custom order creation workflows with advanced features like custom meta fields, dynamic fees, specialized shipping methods, and automated order processing for external systems.",
+        "height": 238,
+        "width": 389,
+        "color": 4
+      },
+      "id": "sticky-woocommerce-order-001",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [96, 332]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $json.siteUrl }}/wp-json/wc/v3/orders",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBasicAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"status\": \"{{ $json.status || 'processing' }}\",\n  \"customer_id\": {{ $json.customerId || 0 }},\n  \"billing\": {\n    \"first_name\": \"{{ $json.billing.firstName }}\",\n    \"last_name\": \"{{ $json.billing.lastName }}\",\n    \"email\": \"{{ $json.billing.email }}\",\n    \"phone\": \"{{ $json.billing.phone }}\"\n  },\n  \"line_items\": {{ JSON.stringify($json.lineItems) }},\n  \"shipping_lines\": [\n    {\n      \"method_id\": \"flat_rate\",\n      \"method_title\": \"Flat Rate\",\n      \"total\": \"{{ $json.shippingCost || '0' }}\"\n    }\n  ],\n  \"fee_lines\": {{ $json.fees ? JSON.stringify($json.fees) : '[]' }},\n  \"meta_data\": {{ $json.metaData ? JSON.stringify($json.metaData) : '[]' }}\n}",
+        "options": {}
+      },
+      "id": "woocommerce-order-001",
+      "name": "Create WooCommerce Order",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [368, 400]
+    }
+  ],
+  "connections": {},
+  "pinData": {}
+}

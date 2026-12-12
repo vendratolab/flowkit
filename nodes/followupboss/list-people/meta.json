@@ -1,0 +1,34 @@
+{
+  "id": "followupboss-list-people",
+  "name": "List People",
+  "description": "Retrieve a list of people/contacts from Follow Up Boss CRM with pagination support",
+  "category": "api-integration",
+  "app": "followupboss",
+  "appName": "Follow Up Boss",
+  "icon": "📋",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "followupboss",
+    "crm",
+    "contacts",
+    "people",
+    "real-estate",
+    "list"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Retrieve all contacts from CRM",
+    "Export contact lists for reporting",
+    "Sync contacts with external systems",
+    "Build contact search workflows"
+  ],
+  "requiredCredentials": [
+    "HTTP Basic Auth (API Key)"
+  ],
+  "platforms": {
+    "n8n": "./node.json"
+  },
+  "documentationUrl": "https://docs.followupboss.com/reference/people-get"
+}

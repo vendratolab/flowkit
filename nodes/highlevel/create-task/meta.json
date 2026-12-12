@@ -1,0 +1,34 @@
+{
+  "id": "ghl-create-task",
+  "name": "GoHighLevel - Create Task",
+  "description": "Create new tasks with assignments, due dates, and descriptions. Add tasks to workflows for automated project management and follow-ups.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "➕",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "tasks",
+    "project-management",
+    "create",
+    "productivity"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Automatically create follow-up tasks from workflows",
+    "Add tasks based on customer interactions",
+    "Generate tasks from form submissions"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/contacts/create-task"
+}

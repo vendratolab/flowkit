@@ -1,0 +1,34 @@
+{
+  "id": "ghl-import-courses",
+  "name": "Import Courses",
+  "description": "Imports courses data into GoHighLevel. Bulk import course structures, lessons, and modules.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "📚",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "courses",
+    "import",
+    "education",
+    "crm"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Bulk import course content",
+    "Migrate courses from other platforms",
+    "Set up course library"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2 API"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/courses/import-courses"
+}

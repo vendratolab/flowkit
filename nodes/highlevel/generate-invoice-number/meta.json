@@ -1,0 +1,33 @@
+{
+  "id": "ghl-generate-invoice-number",
+  "name": "Generate Invoice Number",
+  "description": "Get the next sequential invoice number for a location.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "🔢",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "invoices",
+    "billing",
+    "crm"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Generate next invoice number",
+    "Sequential invoice numbering",
+    "Track invoice counts"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2 API"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/invoices/generate-invoice-number"
+}

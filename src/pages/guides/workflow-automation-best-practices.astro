@@ -1,0 +1,263 @@
+---
+import GuideLayout from '../../layouts/GuideLayout.astro';
+
+export const guide = {
+  title: "Ten checks for reliable workflows",
+  description: "Catch invalid data, avoid duplicate actions and make failures easier to trace.",
+  topic: "Maintenance",
+  order: 7,
+};
+---
+
+<GuideLayout title={guide.title} description={guide.description} datePublished="2025-01-03">
+  <h2>1. Start with the End in Mind</h2>
+
+  <p>
+    Before building anything, clearly define what success looks like. Ask yourself:
+  </p>
+
+  <ul>
+    <li>What is the exact outcome this workflow should produce?</li>
+    <li>What triggers should start this workflow?</li>
+    <li>What data do I need to achieve the outcome?</li>
+    <li>Who will use or benefit from this automation?</li>
+  </ul>
+
+  <div class="highlight-box">
+    <strong>Pro Tip:</strong> Write a one-sentence description of your workflow before building it. If you can't describe it simply, you probably don't understand it well enough yet.
+  </div>
+
+  <h2>2. Keep Workflows Modular</h2>
+
+  <p>
+    Don't try to do everything in one massive workflow. Break complex processes into smaller, focused workflows that each do one thing well.
+  </p>
+
+  <div class="step-box">
+    <strong>Benefits of modular design:</strong>
+    <ul>
+      <li>Easier to debug when something breaks</li>
+      <li>Simpler to update individual pieces</li>
+      <li>Components can be reused in other workflows</li>
+      <li>Easier for team members to understand</li>
+      <li>Failures are isolated and don't affect other processes</li>
+    </ul>
+  </div>
+
+  <p>
+    <strong>Bad:</strong> One 50-node workflow that handles lead capture, validation, CRM creation, email sending, Slack notification, and reporting.
+  </p>
+
+  <p>
+    <strong>Good:</strong> Separate workflows for lead validation, CRM sync, notification dispatch, and reporting - each triggered appropriately.
+  </p>
+
+  <h2>3. Handle Errors Gracefully</h2>
+
+  <p>
+    Every external service will fail eventually. Networks go down, APIs have outages, rate limits get hit. Your workflows need to handle these gracefully.
+  </p>
+
+  <div class="step-box">
+    <strong>Error handling strategies:</strong>
+    <ul>
+      <li><strong>Retry logic:</strong> Automatically retry failed operations with exponential backoff</li>
+      <li><strong>Fallback actions:</strong> Have a plan B when the primary action fails</li>
+      <li><strong>Error notifications:</strong> Alert yourself or your team when critical failures occur</li>
+      <li><strong>Error logging:</strong> Store error details for later investigation</li>
+      <li><strong>Graceful degradation:</strong> Let non-critical steps fail without stopping the whole workflow</li>
+    </ul>
+  </div>
+
+  <div class="highlight-box">
+    <strong>Critical Rule:</strong> Never let a workflow fail silently. You should always know when something goes wrong.
+  </div>
+
+  <h2>4. Use Descriptive Naming</h2>
+
+  <p>
+    Future you (or your teammates) will thank you for clear, descriptive names. This applies to:
+  </p>
+
+  <ul>
+    <li>Workflow/scenario names</li>
+    <li>Node/module names</li>
+    <li>Variable names</li>
+    <li>Connection names</li>
+  </ul>
+
+  <div class="step-box">
+    <strong>Naming examples:</strong>
+    <table style="width: 100%; border-collapse: collapse; margin-top: 1rem;">
+      <tr style="border-bottom: 1px solid #bcbab4;">
+        <th style="text-align: left; padding: 0.5rem;">Bad</th>
+        <th style="text-align: left; padding: 0.5rem;">Good</th>
+      </tr>
+      <tr style="border-bottom: 1px solid #bcbab4;">
+        <td style="padding: 0.5rem;">Workflow 1</td>
+        <td style="padding: 0.5rem;">New Lead to Salesforce</td>
+      </tr>
+      <tr style="border-bottom: 1px solid #bcbab4;">
+        <td style="padding: 0.5rem;">HTTP Request</td>
+        <td style="padding: 0.5rem;">Fetch Customer Details from API</td>
+      </tr>
+      <tr style="border-bottom: 1px solid #bcbab4;">
+        <td style="padding: 0.5rem;">data</td>
+        <td style="padding: 0.5rem;">customerEmail</td>
+      </tr>
+      <tr>
+        <td style="padding: 0.5rem;">Google Connection</td>
+        <td style="padding: 0.5rem;">Marketing Team - Google Sheets</td>
+      </tr>
+    </table>
+  </div>
+
+  <h2>5. Document Your Workflows</h2>
+
+  <p>
+    Documentation isn't optional - it's essential. Even if you work alone, you'll forget why you built something a certain way.
+  </p>
+
+  <div class="step-box">
+    <strong>What to document:</strong>
+    <ul>
+      <li><strong>Purpose:</strong> What business problem does this solve?</li>
+      <li><strong>Trigger conditions:</strong> What starts this workflow?</li>
+      <li><strong>Dependencies:</strong> What external services does it rely on?</li>
+      <li><strong>Data flow:</strong> What data goes in and comes out?</li>
+      <li><strong>Error behavior:</strong> What happens when something fails?</li>
+      <li><strong>Maintenance notes:</strong> Known issues, limitations, or quirks</li>
+    </ul>
+  </div>
+
+  <p>
+    Most platforms support adding notes or comments directly in your workflow. Use them liberally.
+  </p>
+
+  <h2>6. Validate Data Early</h2>
+
+  <p>
+    Don't assume incoming data is correct. Validate it at the start of your workflow to catch issues early.
+  </p>
+
+  <div class="step-box">
+    <strong>Common validations:</strong>
+    <ul>
+      <li>Check required fields exist and aren't empty</li>
+      <li>Validate email addresses and phone numbers</li>
+      <li>Ensure numbers are within expected ranges</li>
+      <li>Verify dates are in the correct format</li>
+      <li>Check that referenced records actually exist</li>
+    </ul>
+  </div>
+
+  <p>
+    When validation fails, either stop the workflow with a clear error message, or route the data to an exception handling process.
+  </p>
+
+  <h2>7. Test Thoroughly Before Going Live</h2>
+
+  <p>
+    Testing isn't just running your workflow once with happy-path data. Comprehensive testing includes:
+  </p>
+
+  <ul>
+    <li><strong>Happy path:</strong> Normal, expected data</li>
+    <li><strong>Edge cases:</strong> Unusual but valid data (empty strings, special characters, large numbers)</li>
+    <li><strong>Error conditions:</strong> Invalid data, missing fields, network failures</li>
+    <li><strong>Load testing:</strong> What happens with many executions at once?</li>
+    <li><strong>End-to-end:</strong> Verify the final outcome, not just that the workflow ran</li>
+  </ul>
+
+  <div class="highlight-box">
+    <strong>Testing tip:</strong> Create a test dataset that includes examples of every scenario your workflow might encounter. Run through all of them before deploying.
+  </div>
+
+  <h2>8. Monitor and Log Everything</h2>
+
+  <p>
+    Once your workflow is live, you need visibility into what's happening:
+  </p>
+
+  <ul>
+    <li><strong>Execution logs:</strong> Keep records of every run</li>
+    <li><strong>Performance metrics:</strong> Track execution time and resource usage</li>
+    <li><strong>Error rates:</strong> Monitor failure frequency</li>
+    <li><strong>Business metrics:</strong> Track outcomes (leads processed, emails sent, etc.)</li>
+  </ul>
+
+  <div class="step-box">
+    <strong>Monitoring checklist:</strong>
+    <ul>
+      <li>Set up alerts for workflow failures</li>
+      <li>Review execution history weekly</li>
+      <li>Track costs (operations, API calls)</li>
+      <li>Monitor connected service health</li>
+    </ul>
+  </div>
+
+  <h2>9. Secure Your Automations</h2>
+
+  <p>
+    Security is often overlooked in automation, but your workflows handle sensitive data and have access to your business systems.
+  </p>
+
+  <div class="step-box">
+    <strong>Security best practices:</strong>
+    <ul>
+      <li>Use the principle of least privilege for API keys and connections</li>
+      <li>Never hardcode secrets in your workflows</li>
+      <li>Rotate credentials regularly</li>
+      <li>Audit who has access to edit workflows</li>
+      <li>Validate webhook sources to prevent unauthorized triggers</li>
+      <li>Be careful with data that's logged - avoid storing sensitive info</li>
+    </ul>
+  </div>
+
+  <h2>10. Plan for Maintenance</h2>
+
+  <p>
+    Workflows aren't "set and forget." They require ongoing maintenance:
+  </p>
+
+  <ul>
+    <li><strong>API changes:</strong> Services update their APIs, breaking your integrations</li>
+    <li><strong>Business changes:</strong> Processes evolve, requiring workflow updates</li>
+    <li><strong>Scaling needs:</strong> What worked for 100 records might not work for 10,000</li>
+    <li><strong>Platform updates:</strong> Automation platforms add features and deprecate others</li>
+  </ul>
+
+  <div class="highlight-box">
+    <strong>Maintenance schedule:</strong>
+    <ul>
+      <li><strong>Weekly:</strong> Check error logs and execution history</li>
+      <li><strong>Monthly:</strong> Review performance metrics and costs</li>
+      <li><strong>Quarterly:</strong> Audit all workflows for relevance and efficiency</li>
+      <li><strong>As needed:</strong> Update when connected services change</li>
+    </ul>
+  </div>
+
+  <h2>Bonus: Common Mistakes to Avoid</h2>
+
+  <ul>
+    <li><strong>Polling too frequently:</strong> Don't check for new data every minute if hourly is sufficient</li>
+    <li><strong>Ignoring rate limits:</strong> Respect API rate limits to avoid getting blocked</li>
+    <li><strong>No backups:</strong> Export your workflows regularly</li>
+    <li><strong>Over-engineering:</strong> Build for what you need now, not what you might need later</li>
+    <li><strong>Under-communicating:</strong> Tell stakeholders how automations work and when they run</li>
+  </ul>
+
+  <h2>Putting It All Together</h2>
+
+  <p>
+    Choose one workflow your team relies on. Check where a failed request would surface and who could recover it without duplicating a record.
+  </p>
+
+  <p>
+    Start simple. Follow these practices from the beginning. Iterate and improve as you learn. And remember: the best automation is the one that works reliably without you thinking about it.
+  </p>
+
+  <div class="cta-center">
+    <a href="/nodes/" class="button">Browse Node Library</a>
+  </div>
+</GuideLayout>

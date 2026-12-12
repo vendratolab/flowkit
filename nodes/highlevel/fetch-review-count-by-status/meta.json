@@ -1,0 +1,34 @@
+{
+  "id": "ghl-fetch-review-count-by-status",
+  "name": "Fetch Review Count by Status",
+  "description": "Retrieves count of reviews grouped by status.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "⭐",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "products",
+    "reviews",
+    "statistics",
+    "crm"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Track review statistics",
+    "Monitor review status",
+    "View review counts"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2 API"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/products/fetch-review-count-by-status"
+}

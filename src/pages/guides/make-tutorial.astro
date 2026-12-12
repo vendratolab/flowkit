@@ -1,0 +1,269 @@
+---
+import GuideLayout from '../../layouts/GuideLayout.astro';
+
+export const guide = {
+  title: "Send a Slack alert from a spreadsheet",
+  description: "Map a Google Sheets row to a message in Make, then add filters and error handling.",
+  topic: "Make",
+  order: 4,
+};
+---
+
+<GuideLayout title={guide.title} description={guide.description} datePublished="2025-01-03">
+  <h2>What is Make.com?</h2>
+
+  <p>
+    Make.com is a visual automation platform that lets you connect apps and automate workflows without coding. It uses a drag-and-drop interface where you build "scenarios" - automated sequences of actions that run when triggered.
+  </p>
+
+  <div class="highlight-box">
+    <strong>Why Choose Make.com?</strong>
+    <ul>
+      <li>App integrations for common tasks</li>
+      <li>Visual scenario builder that's easy to understand</li>
+      <li>Powerful data transformation tools</li>
+      <li>Flexible scheduling and trigger options</li>
+      <li>Complex logic with routers, filters, and iterators</li>
+    </ul>
+  </div>
+
+  <h2>Key Concepts</h2>
+
+  <h3>Scenarios</h3>
+
+  <p>
+    A scenario is Make.com's term for a workflow. It's a sequence of connected modules that automate a specific task. Scenarios can be simple (2-3 modules) or complex (dozens of modules with branching logic).
+  </p>
+
+  <h3>Modules</h3>
+
+  <p>
+    Modules are the building blocks of scenarios. Each module performs a specific action:
+  </p>
+
+  <ul>
+    <li><strong>Triggers:</strong> Start your scenario (watch for new emails, form submissions, etc.)</li>
+    <li><strong>Actions:</strong> Perform tasks (send email, create record, update spreadsheet)</li>
+    <li><strong>Searches:</strong> Look up data from apps</li>
+    <li><strong>Aggregators:</strong> Combine multiple items into one</li>
+    <li><strong>Iterators:</strong> Process arrays item by item</li>
+  </ul>
+
+  <h3>Operations</h3>
+
+  <p>
+    An operation is counted each time a module processes data. Check the number of times a module runs when a trigger receives several rows. This helps you estimate usage for larger batches.
+  </p>
+
+  <h2>Getting Started</h2>
+
+  <h3>Step 1: Create Your Account</h3>
+
+  <div class="step-box">
+    <ol>
+      <li>Go to <a href="https://make.com" target="_blank" rel="noopener">make.com</a></li>
+      <li>Start the sign-up process</li>
+      <li>Sign up with email or Google</li>
+      <li>Verify your email</li>
+      <li>Complete the quick onboarding</li>
+    </ol>
+  </div>
+
+  <h3>Step 2: Create Your First Scenario</h3>
+
+  <div class="step-box">
+    <ol>
+      <li>Click "Create a new scenario"</li>
+      <li>You'll see a blank canvas with a large "+" icon</li>
+      <li>Click the "+" to add your first module</li>
+      <li>Search for an app (try "Google Sheets" or "Slack")</li>
+      <li>Select a trigger module to start</li>
+    </ol>
+  </div>
+
+  <h3>Step 3: Connect Your Apps</h3>
+
+  <p>
+    When you add a module, you'll need to connect it to your account:
+  </p>
+
+  <div class="step-box">
+    <ol>
+      <li>Click "Add" in the connection dropdown</li>
+      <li>Name your connection (e.g., "My Gmail")</li>
+      <li>Follow the OAuth flow to authorize</li>
+      <li>Your connection is saved for future use</li>
+    </ol>
+  </div>
+
+  <h2>Building a Practical Scenario</h2>
+
+  <p>
+    Let's build a real scenario: When a new row is added to Google Sheets, send a Slack notification.
+  </p>
+
+  <h3>Step 1: Add the Trigger</h3>
+
+  <div class="step-box">
+    <ol>
+      <li>Click the "+" and search for "Google Sheets"</li>
+      <li>Select "Watch Rows" trigger</li>
+      <li>Connect your Google account</li>
+      <li>Select your spreadsheet and sheet</li>
+      <li>Choose which row to start from</li>
+    </ol>
+  </div>
+
+  <h3>Step 2: Add the Action</h3>
+
+  <div class="step-box">
+    <ol>
+      <li>Click the small circle on the right of your trigger</li>
+      <li>Search for "Slack" and select it</li>
+      <li>Choose "Create a Message" action</li>
+      <li>Connect your Slack workspace</li>
+      <li>Select a channel</li>
+      <li>Compose your message using data from the sheet</li>
+    </ol>
+  </div>
+
+  <h3>Step 3: Map Data Between Modules</h3>
+
+  <p>
+    This is where Make.com shines. You can drag data from previous modules into the current one:
+  </p>
+
+  <div class="step-box">
+    <ol>
+      <li>Click in the "Text" field of your Slack message</li>
+      <li>A panel appears showing data from the Google Sheets module</li>
+      <li>Click on column names to insert them</li>
+      <li>Mix static text with dynamic data</li>
+    </ol>
+    <p><strong>Example message:</strong> "New lead: [Name] from [Company] - Email: [Email]"</p>
+  </div>
+
+  <h3>Step 4: Test and Activate</h3>
+
+  <div class="step-box">
+    <ol>
+      <li>Click "Run once" to test with real data</li>
+      <li>Check that your Slack message arrived</li>
+      <li>Fix any issues you find</li>
+      <li>Turn on the scenario toggle in the bottom left</li>
+      <li>Set your scheduling (instant, every 15 minutes, etc.)</li>
+    </ol>
+  </div>
+
+  <h2>Advanced Features</h2>
+
+  <h3>Routers</h3>
+
+  <p>
+    Routers let you split your scenario into multiple paths. Each path can have filters to control when it runs.
+  </p>
+
+  <div class="step-box">
+    <strong>Example use case:</strong>
+    <p>Route leads differently based on their value:</p>
+    <ul>
+      <li>High-value leads (over $10k) → Send to sales team in Slack</li>
+      <li>Medium-value leads → Add to email nurture sequence</li>
+      <li>Low-value leads → Add to newsletter list</li>
+    </ul>
+  </div>
+
+  <h3>Filters</h3>
+
+  <p>
+    Filters control whether data continues to the next module. Set conditions like "only if status equals Active" or "only if amount is greater than 100".
+  </p>
+
+  <h3>Error Handling</h3>
+
+  <p>
+    Make.com provides robust error handling options:
+  </p>
+
+  <ul>
+    <li><strong>Break:</strong> Stop the scenario and save incomplete data</li>
+    <li><strong>Rollback:</strong> Undo all operations in the current run</li>
+    <li><strong>Ignore:</strong> Skip the error and continue</li>
+    <li><strong>Resume:</strong> Retry with different data</li>
+  </ul>
+
+  <h3>Iterators and Aggregators</h3>
+
+  <p>
+    When working with arrays (lists of items), use:
+  </p>
+
+  <ul>
+    <li><strong>Iterator:</strong> Process each item in an array separately</li>
+    <li><strong>Array Aggregator:</strong> Combine multiple items back into an array</li>
+    <li><strong>Text Aggregator:</strong> Combine text from multiple items</li>
+    <li><strong>Numeric Aggregator:</strong> Sum, average, or count items</li>
+  </ul>
+
+  <h2>Best Practices</h2>
+
+  <h3>1. Name Everything Clearly</h3>
+
+  <p>
+    Rename your modules to describe what they do. "Get New Orders" is better than "Google Sheets 1". This makes scenarios much easier to understand later.
+  </p>
+
+  <h3>2. Use Notes</h3>
+
+  <p>
+    Add notes to complex scenarios explaining the business logic. Your future self (and teammates) will thank you.
+  </p>
+
+  <h3>3. Handle Errors Proactively</h3>
+
+  <p>
+    Don't assume everything will work. Add error handlers to critical modules, and set up notifications for scenario failures.
+  </p>
+
+  <h3>4. Optimize Operations</h3>
+
+  <p>
+    To stay within your plan limits:
+  </p>
+
+  <ul>
+    <li>Use filters early to stop unnecessary processing</li>
+    <li>Batch operations when possible</li>
+    <li>Schedule scenarios appropriately (not everything needs to run every minute)</li>
+    <li>Use the "Maximum number of bundles" setting wisely</li>
+  </ul>
+
+  <h3>5. Test Thoroughly</h3>
+
+  <p>
+    Always run your scenario with test data before activating. Check the execution history to see exactly what happened at each step.
+  </p>
+
+  <h2>Common Use Cases</h2>
+
+  <ul>
+    <li><strong>Lead Management:</strong> Capture leads from forms, enrich data, route to CRM</li>
+    <li><strong>E-commerce:</strong> Sync orders, update inventory, send notifications</li>
+    <li><strong>Social Media:</strong> Auto-post content, monitor mentions, aggregate analytics</li>
+    <li><strong>Customer Support:</strong> Create tickets, route inquiries, send follow-ups</li>
+    <li><strong>Finance:</strong> Generate invoices, reconcile payments, create reports</li>
+    <li><strong>HR:</strong> Onboard employees, manage time-off requests, send reminders</li>
+  </ul>
+
+  <h2>Using a FlowKit node with Make</h2>
+  <ol>
+    <li>Find the action you need and choose Make on the node page.</li>
+    <li>Check the JSON against the current API documentation and map the sample fields to your own inputs.</li>
+    <li>Import the template where supported or use it as a reference to set up the action manually.</li>
+    <li>Connect a test account and check a sample result before using real data.</li>
+  </ol>
+
+  <div class="cta-center">
+    <a href="/nodes/?platform=make" class="button">Browse Make.com Nodes</a>
+  </div>
+</GuideLayout>

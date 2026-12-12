@@ -1,0 +1,55 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 📝 List Tasks\n\n**Usage:**\nRetrieve a list of tasks from Follow Up Boss with filtering options.\n\n**Optional Input:**\n- `personId`: Filter by person ID\n- `assignedUserId`: Filter by assigned user ID\n- `type`: Task type (Follow Up, Call, Email, Text, Appointment, Showing, Closing, Open House, Thank You)\n- `isCompleted`: true/false filter\n- `due`: today, overdue, or upcoming\n- `limit`, `offset`: Pagination\n\n**Setup:**\n1. Configure HTTP Basic Auth with your API key\n2. Optionally pass filter parameters\n\n**Output:**\nReturns `_metadata` and `tasks` array with task details",
+        "height": 238,
+        "width": 389,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [96, 332],
+      "typeVersion": 1,
+      "id": "sticky-list-tasks-001",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "https://api.followupboss.com/v1/tasks",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBasicAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "limit",
+              "value": "={{ $json.limit || 100 }}"
+            },
+            {
+              "name": "offset",
+              "value": "={{ $json.offset || 0 }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "node-list-tasks-001",
+      "name": "List Tasks",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [368, 400]
+    }
+  ],
+  "connections": {},
+  "pinData": {}
+}

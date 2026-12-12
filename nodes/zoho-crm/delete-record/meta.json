@@ -1,0 +1,27 @@
+{
+  "id": "zoho-crm-delete-record",
+  "name": "Delete Record from Zoho CRM",
+  "description": "Delete one or more records from any Zoho CRM module (moves to recycle bin)",
+  "category": "api-integration",
+  "app": "zoho-crm",
+  "appName": "Zoho CRM",
+  "icon": "🗑️",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": ["zoho", "crm", "record", "delete", "remove"],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Remove duplicate records",
+    "Clean up test data",
+    "Delete unqualified leads",
+    "Archive closed deals"
+  ],
+  "requiredCredentials": ["Zoho OAuth2 API"],
+  "documentationUrl": "https://www.zoho.com/crm/developer/docs/api/v8/delete-records.html",
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  }
+}

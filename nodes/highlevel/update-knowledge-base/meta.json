@@ -1,0 +1,33 @@
+{
+  "id": "ghl-update-knowledge-base",
+  "name": "Knowledge Base - Update",
+  "description": "Update an existing knowledge base's name, description, or settings.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "✏️",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "knowledge-base",
+    "ai",
+    "update"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Update knowledge base settings",
+    "Rename knowledge base",
+    "Modify AI configuration"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/conversations/update-knowledge-base"
+}

@@ -1,0 +1,34 @@
+{
+  "id": "airtable-create-comment",
+  "name": "Create Comment in Airtable",
+  "description": "Add a new comment to an Airtable record. Supports @mentions for users and user groups.",
+  "category": "api-integration",
+  "app": "airtable",
+  "appName": "Airtable",
+  "icon": "💬",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "airtable",
+    "database",
+    "comment",
+    "create",
+    "api"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Add notes to records",
+    "Notify team members with @mentions",
+    "Document record changes"
+  ],
+  "requiredCredentials": [
+    "HTTP Header Auth"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://airtable.com/developers/web/api/create-comment"
+}

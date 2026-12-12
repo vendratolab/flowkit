@@ -1,0 +1,34 @@
+{
+  "id": "slack-create-channel",
+  "name": "Slack Create Channel",
+  "description": "Create a new public or private channel in Slack using the conversations.create API.",
+  "category": "api-integration",
+  "app": "slack",
+  "appName": "Slack",
+  "icon": "➕",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "slack",
+    "channel",
+    "create",
+    "conversations",
+    "workspace"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Create project-specific channels automatically",
+    "Set up team channels programmatically",
+    "Create incident response channels"
+  ],
+  "requiredCredentials": [
+    "Slack OAuth2 API"
+  ],
+  "documentationUrl": "https://api.slack.com/methods/conversations.create",
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  }
+}

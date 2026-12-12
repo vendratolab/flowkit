@@ -1,0 +1,19 @@
+---
+import { nodes } from '../../lib/nodes';
+import { items, categories } from '../../lib/library';
+import Resource from '../../components/Resource.astro';
+export function getStaticPaths() {
+  return nodes.map(node => ({ params: {slug:node.nodePath}, props: {node} }));
+}
+const { node } = Astro.props;
+const item = items.find(i => i.kind === 'node' && i.id === node.id)!;
+---
+<Resource item={item} files={node.downloads} description={node.description} source={'nodes/' + node.nodePath}
+  back={'/apps/' + node.app + '/'} backLabel={node.appName}>
+  <h2>Before you run it</h2>
+  <p>Check the endpoint and fields against your app’s current settings. Replace placeholders and connect your own test credentials.</p>
+  {node.requiredCredentials.length > 0 && <p>Connection needed · {node.requiredCredentials.join(', ')}</p>}
+  {node.documentationUrl && <p><a href={node.documentationUrl}>API documentation</a></p>}
+  {node.useCases.length > 0 && <><h2>Use cases</h2><ul>{node.useCases.map(use => <li>{use}</li>)}</ul></>}
+  <p><a href={'/category/' + node.category + '/'}>{categories[node.category]}</a></p>
+</Resource>

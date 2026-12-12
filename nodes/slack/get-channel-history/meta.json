@@ -1,0 +1,34 @@
+{
+  "id": "slack-get-channel-history",
+  "name": "Slack Get Channel History",
+  "description": "Fetch message history from a Slack channel using the conversations.history API. Supports pagination and time-based filtering.",
+  "category": "api-integration",
+  "app": "slack",
+  "appName": "Slack",
+  "icon": "📜",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "slack",
+    "history",
+    "messages",
+    "channel",
+    "archive"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Archive channel conversations",
+    "Search through message history",
+    "Export channel messages for reporting"
+  ],
+  "requiredCredentials": [
+    "Slack OAuth2 API"
+  ],
+  "documentationUrl": "https://api.slack.com/methods/conversations.history",
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  }
+}

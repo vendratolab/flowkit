@@ -1,0 +1,34 @@
+{
+  "id": "ghl-get-duplicate-contact",
+  "name": "Get Duplicate Contact",
+  "description": "Finds duplicate contact by email or phone based on duplicate settings. Search priority: email first, then phone.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "🔍",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "contacts",
+    "duplicates",
+    "search",
+    "crm"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Check for duplicate contacts",
+    "Prevent duplicate creation",
+    "Merge contact records"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2 API"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/contacts/get-duplicate-contact"
+}

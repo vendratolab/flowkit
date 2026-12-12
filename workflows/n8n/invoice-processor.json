@@ -1,0 +1,69 @@
+{
+  "name": "Invoice Processor",
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": { "item": [{ "mode": "everyMinute", "minute": 5 }] },
+        "filters": { "hasAttachment": true, "subject": "invoice" }
+      },
+      "id": "email-trigger-1",
+      "name": "Email Trigger",
+      "type": "n8n-nodes-base.emailReadImap",
+      "typeVersion": 2,
+      "position": [250, 300],
+      "credentials": { "imap": { "id": "", "name": "" } }
+    },
+    {
+      "parameters": {
+        "jsCode": "const items = $input.all();\nreturn items.map(item => {\n  const text = item.json.textPlain || item.json.text || '';\n  const invoiceMatch = text.match(/invoice\\s*#?\\s*(\\w+)/i);\n  const amountMatch = text.match(/\\$([\\d,]+\\.?\\d*)/)\n  const dateMatch = text.match(/(\\d{1,2}[\\/\\-]\\d{1,2}[\\/\\-]\\d{2,4})/);\n  return {\n    json: {\n      invoiceNumber: invoiceMatch ? invoiceMatch[1] : 'Unknown',\n      amount: amountMatch ? amountMatch[1] : '0',\n      date: dateMatch ? dateMatch[1] : new Date().toISOString().split('T')[0],\n      sender: item.json.from?.text || item.json.from || 'Unknown',\n      subject: item.json.subject || '',\n      rawText: text.substring(0, 500)\n    }\n  };\n});"
+      },
+      "id": "code-1",
+      "name": "Extract Invoice Data",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [470, 300]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": { "__rl": true, "mode": "list", "value": "" },
+        "sheetName": { "__rl": true, "mode": "list", "value": "" },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Invoice #": "={{ $json.invoiceNumber }}",
+            "Amount": "={{ $json.amount }}",
+            "Date": "={{ $json.date }}",
+            "Sender": "={{ $json.sender }}",
+            "Processed": "={{ $now.toISO() }}"
+          }
+        }
+      },
+      "id": "sheets-1",
+      "name": "Log to Google Sheets",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.1,
+      "position": [690, 300],
+      "credentials": { "googleSheetsOAuth2Api": { "id": "", "name": "" } }
+    },
+    {
+      "parameters": {
+        "channel": "#invoices",
+        "text": "📄 *New Invoice Processed*\n• Invoice: {{ $json.invoiceNumber }}\n• Amount: ${{ $json.amount }}\n• From: {{ $json.sender }}\n• Date: {{ $json.date }}",
+        "otherOptions": {}
+      },
+      "id": "slack-1",
+      "name": "Notify Slack",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.1,
+      "position": [910, 300],
+      "credentials": { "slackOAuth2Api": { "id": "", "name": "" } }
+    }
+  ],
+  "connections": {
+    "Email Trigger": { "main": [[{ "node": "Extract Invoice Data", "type": "main", "index": 0 }]] },
+    "Extract Invoice Data": { "main": [[{ "node": "Log to Google Sheets", "type": "main", "index": 0 }]] },
+    "Log to Google Sheets": { "main": [[{ "node": "Notify Slack", "type": "main", "index": 0 }]] }
+  },
+  "settings": { "executionOrder": "v1" }
+}

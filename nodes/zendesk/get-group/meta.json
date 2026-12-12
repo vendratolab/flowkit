@@ -1,0 +1,24 @@
+{
+  "id": "zendesk-get-group",
+  "name": "Get Group from Zendesk",
+  "description": "Retrieves details of a specific group by ID from Zendesk.",
+  "category": "api-integration",
+  "app": "zendesk",
+  "appName": "Zendesk",
+  "icon": "👥",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": ["zendesk", "group", "agents", "support", "helpdesk", "get"],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Get group details for ticket routing",
+    "Verify group existence before assignment",
+    "Display group information in dashboards"
+  ],
+  "requiredCredentials": ["HTTP Header Auth (API Token)"],
+  "documentationUrl": "https://developer.zendesk.com/api-reference/ticketing/groups/groups/#show-group",
+  "platforms": {
+    "n8n": "./node.json"
+  }
+}

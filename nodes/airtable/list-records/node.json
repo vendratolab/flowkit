@@ -1,0 +1,55 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 📋 List Records from Airtable\n\n**Usage:**\nRetrieve records from an Airtable table with optional filtering, sorting, and pagination.\n\n**Required Input:**\n- `baseId`: Your Airtable base ID (starts with 'app')\n- `tableIdOrName`: Table ID or name\n\n**Optional Parameters:**\n- `fields[]`: Only return specific fields\n- `filterByFormula`: Airtable formula to filter records\n- `maxRecords`: Maximum number of records to return\n- `pageSize`: Records per page (max 100)\n- `sort[0][field]`: Field to sort by\n- `sort[0][direction]`: 'asc' or 'desc'\n- `view`: Name or ID of a view\n- `offset`: Pagination offset from previous response\n\n**Setup:**\n1. Create HTTP Header Auth credential\n2. Set Name: `Authorization`\n3. Set Value: `Bearer YOUR_PERSONAL_ACCESS_TOKEN`\n4. Get token from airtable.com/create/tokens\n\n**Output:**\nReturns array of records with id, createdTime, and fields",
+        "height": 238,
+        "width": 389,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [96, 332],
+      "typeVersion": 1,
+      "id": "sticky-airtable-list-records",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "=https://api.airtable.com/v0/{{ $json.baseId }}/{{ $json.tableIdOrName }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "maxRecords",
+              "value": "={{ $json.maxRecords || 100 }}"
+            },
+            {
+              "name": "pageSize",
+              "value": "={{ $json.pageSize || 100 }}"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "airtable-list-records-node",
+      "name": "List Airtable Records",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [368, 400]
+    }
+  ],
+  "connections": {},
+  "pinData": {}
+}

@@ -1,0 +1,35 @@
+{
+  "id": "ghl-bulk-update-product-reviews",
+  "name": "Bulk Update Product Reviews",
+  "description": "Updates one or multiple product reviews (status, reply, etc.).",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "⭐",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "products",
+    "reviews",
+    "moderation",
+    "bulk",
+    "crm"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Bulk approve/reject reviews",
+    "Mass moderate reviews",
+    "Batch update review status"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2 API"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/products/bulk-update-product-reviews"
+}

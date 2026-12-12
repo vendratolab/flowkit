@@ -1,0 +1,34 @@
+{
+  "id": "ghl-get-businesses",
+  "name": "GoHighLevel - Get Businesses",
+  "description": "Retrieve all businesses in a location. Access business profiles for CRM integrations and multi-business workflows.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "🏢",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "business",
+    "crm",
+    "list",
+    "management"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "List all business profiles in a location",
+    "Sync business data to external databases",
+    "Build business directory interfaces"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/businesses/get-businesses"
+}

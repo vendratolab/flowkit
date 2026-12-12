@@ -1,0 +1,36 @@
+{
+  "id": "twilio-get-message-status",
+  "name": "Get Message Status with Twilio",
+  "description": "Fetch the current status and details of a specific Twilio message by its SID. Returns delivery status, timestamps, and message metadata.",
+  "category": "api-integration",
+  "app": "twilio",
+  "appName": "Twilio",
+  "icon": "🔍",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "twilio",
+    "sms",
+    "messaging",
+    "status",
+    "delivery",
+    "communication"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Check delivery status of sent SMS",
+    "Verify message was delivered",
+    "Track communication status in CRM",
+    "Retry logic based on message status"
+  ],
+  "requiredCredentials": [
+    "HTTP Header Auth"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://www.twilio.com/docs/sms/api/message-resource#fetch-a-message-resource"
+}

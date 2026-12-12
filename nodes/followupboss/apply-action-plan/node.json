@@ -1,0 +1,38 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## ▶️ Apply Action Plan\n\n**Usage:**\nApply an action plan to a person in Follow Up Boss.\n\n**Required Input:**\n- `personId`: The ID of the person\n- `actionPlanId`: The ID of the action plan to apply\n\n**Note:**\nThis endpoint may be deprecated with Automations 2.0.\n\n**Setup:**\n1. Configure HTTP Basic Auth with your API key\n2. Pass personId and actionPlanId\n\n**Output:**\nReturns empty object on success",
+        "height": 238,
+        "width": 389,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [96, 332],
+      "typeVersion": 1,
+      "id": "sticky-apply-action-plan-001",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.followupboss.com/v1/actionPlansPeople",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBasicAuth",
+        "sendHeaders": true,
+        "headerParameters": {"parameters": [{"name": "Content-Type", "value": "application/json"}]},
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"personId\": {{ $json.personId }},\n  \"actionPlanId\": {{ $json.actionPlanId }}\n}",
+        "options": {}
+      },
+      "id": "node-apply-action-plan-001",
+      "name": "Apply Action Plan",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [368, 400]
+    }
+  ],
+  "connections": {},
+  "pinData": {}
+}

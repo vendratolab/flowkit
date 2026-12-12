@@ -1,0 +1,25 @@
+{
+  "id": "notion-search",
+  "name": "Search Notion",
+  "description": "Search all pages and databases in the Notion workspace by title. Supports filtering by object type and sorting.",
+  "category": "api-integration",
+  "app": "notion",
+  "appName": "Notion",
+  "icon": "📝",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": ["notion", "search", "find", "query", "pages", "databases"],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Find pages by title across the workspace",
+    "Search for specific databases",
+    "Discover recently edited content",
+    "Locate pages for automation workflows"
+  ],
+  "requiredCredentials": ["Notion API Key"],
+  "documentationUrl": "https://developers.notion.com/reference/post-search",
+  "platforms": {
+    "n8n": "./node.json"
+  }
+}

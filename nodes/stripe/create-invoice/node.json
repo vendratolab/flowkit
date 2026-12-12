@@ -1,0 +1,68 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 💳 Create Invoice in Stripe\n\n**Endpoint:** `POST https://api.stripe.com/v1/invoices`\n\n**Required Input:**\n- `stripeSecretKey`: Your Stripe secret key\n- `customerId`: Stripe customer ID (starts with `cus_`)\n\n**Optional Input:**\n- `description`: Invoice description or memo\n- `daysUntilDue`: Number of days until payment is due (default: 30)\n\n**Setup:**\n1. Go to Stripe Dashboard > Developers > API keys\n2. Copy your Secret key (starts with `sk_live_` or `sk_test_`)\n3. Create HTTP Header Auth credential\n4. Set Name: `Authorization`\n5. Set Value: `Bearer YOUR_STRIPE_SECRET_KEY`\n\n**Note:** Invoice is created with `auto_advance=true` and `collection_method=send_invoice`. Add invoice items before finalizing.\n\n**Output:**\nReturns the Invoice object including `id` (starts with `in_`) and `status` field.",
+        "height": 300,
+        "width": 400,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [96, 332],
+      "typeVersion": 1,
+      "id": "sticky-stripe-create-invoice",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.stripe.com/v1/invoices",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $json.stripeSecretKey }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "form",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "customer",
+              "value": "={{ $json.customerId }}"
+            },
+            {
+              "name": "auto_advance",
+              "value": "true"
+            },
+            {
+              "name": "collection_method",
+              "value": "send_invoice"
+            },
+            {
+              "name": "days_until_due",
+              "value": "={{ $json.daysUntilDue || 30 }}"
+            },
+            {
+              "name": "description",
+              "value": "={{ $json.description }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "stripe-create-invoice-node",
+      "name": "Create Stripe Invoice",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [368, 400]
+    }
+  ],
+  "connections": {},
+  "pinData": {}
+}

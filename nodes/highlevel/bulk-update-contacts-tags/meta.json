@@ -1,0 +1,34 @@
+{
+  "id": "ghl-bulk-update-contacts-tags",
+  "name": "Bulk Update Contacts Tags",
+  "description": "Adds or removes tags from multiple contacts at once for efficient bulk operations.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "🏷️",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "contacts",
+    "tags",
+    "bulk",
+    "crm"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Bulk tag multiple contacts",
+    "Mass segment organization",
+    "Update contact groups efficiently"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2 API"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/contacts/bulk-update-contacts-tags"
+}

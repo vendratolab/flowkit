@@ -1,0 +1,35 @@
+{
+  "id": "airtable-create-webhook",
+  "name": "Create Webhook in Airtable",
+  "description": "Create a new webhook to receive notifications when records change in an Airtable base. Configure triggers for specific tables and actions.",
+  "category": "api-integration",
+  "app": "airtable",
+  "appName": "Airtable",
+  "icon": "🔔",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "airtable",
+    "database",
+    "webhook",
+    "create",
+    "trigger",
+    "api"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Trigger workflows on record changes",
+    "Build real-time integrations",
+    "Monitor table updates"
+  ],
+  "requiredCredentials": [
+    "HTTP Header Auth"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://airtable.com/developers/web/api/create-a-webhook"
+}

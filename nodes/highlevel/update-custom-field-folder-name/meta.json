@@ -1,0 +1,33 @@
+{
+  "id": "ghl-update-custom-field-folder-name",
+  "name": "Update Custom Field Folder Name",
+  "description": "Updates the name of a custom field folder.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "✏️",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "custom-fields",
+    "folders",
+    "crm"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Rename field folders",
+    "Update folder names",
+    "Reorganize field structure"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2 API"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/custom-fields/update-custom-field-folder-name"
+}

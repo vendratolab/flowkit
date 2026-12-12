@@ -1,0 +1,70 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 📱 GET Hot Posts from Subreddit\n\nMonitors trending content from any subreddit using Reddit's public JSON API without authentication.\n\n**Required Parameters:**\n- `subreddit`: Name of the subreddit (without r/ prefix)\n- `limit` (optional): Number of posts to fetch (default: 25)\n\n**No Authentication Needed:**\nUses Reddit's public JSON API - no API key or OAuth required.\n\n**Use Case:**\nTrack trending topics, monitor community discussions, aggregate popular content, or build content curation workflows based on Reddit's hot posts algorithm.",
+        "height": 238,
+        "width": 389,
+        "color": 4
+      },
+      "id": "sticky-reddit-posts-001",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [96, 332]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "=https://www.reddit.com/r/{{ $json.subreddit }}/hot.json?limit={{ $json.limit || 25 }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "User-Agent",
+              "value": "n8n-workflow-automation/1.0"
+            }
+          ]
+        },
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "json",
+              "fullResponse": false
+            }
+          }
+        }
+      },
+      "id": "reddit-posts-001",
+      "name": "Get Reddit Hot Posts",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [368, 400]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "// Extract and format Reddit post data\nconst posts = $input.item.json.data.children;\n\nconst formatted = posts.map(post => {\n  const data = post.data;\n  return {\n    title: data.title,\n    author: data.author,\n    score: data.score,\n    url: `https://reddit.com${data.permalink}`,\n    created: new Date(data.created_utc * 1000).toISOString(),\n    numComments: data.num_comments,\n    thumbnail: data.thumbnail,\n    selftext: data.selftext || '',\n    flair: data.link_flair_text || 'None',\n    isVideo: data.is_video\n  };\n});\n\nreturn formatted.map(item => ({ json: item }));"
+      },
+      "id": "reddit-transform-001",
+      "name": "Transform Reddit Data",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [550, 400]
+    }
+  ],
+  "connections": {
+    "Get Reddit Hot Posts": {
+      "main": [
+        [
+          {
+            "node": "Transform Reddit Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {}
+}

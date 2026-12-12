@@ -1,0 +1,55 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 🛍️ Update Shopify Inventory Level\n\nSets the inventory level for an item at a location.\n\n**Required Input:**\n- `shopDomain`: Your Shopify store domain\n- `inventory_item_id`: The inventory item ID\n- `location_id`: The location ID\n- `available`: New available quantity\n\n**Setup:**\n1. Create HTTP Header Auth credential\n2. Set header name: X-Shopify-Access-Token\n3. Set header value: Your Shopify access token\n\n**Note:**\nTo adjust inventory instead of setting absolute value, use the /inventory_levels/adjust.json endpoint.\n\n**Output:**\nUpdated inventory level object with:\n- inventory_item_id\n- location_id\n- available\n- updated_at",
+        "height": 238,
+        "width": 389,
+        "color": 4
+      },
+      "id": "sticky-shopify-update-inventory-001",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [96, 332]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://{{ $json.shopDomain }}/admin/api/2024-01/inventory_levels/set.json",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Shopify-Access-Token",
+              "value": "={{ $credentials.accessToken }}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"location_id\": {{ $json.location_id }},\n  \"inventory_item_id\": {{ $json.inventory_item_id }},\n  \"available\": {{ $json.available }}\n}",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "shopify-update-inventory-001",
+      "name": "Set Inventory Level",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [368, 400]
+    }
+  ],
+  "connections": {},
+  "pinData": {}
+}

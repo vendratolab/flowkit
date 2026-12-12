@@ -1,0 +1,34 @@
+{
+  "id": "ghl-list-invoices",
+  "name": "List Invoices",
+  "description": "Retrieves a paginated list of invoices with filtering by status, date, and customer.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "📋",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "invoices",
+    "billing",
+    "list",
+    "crm"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "View all invoices",
+    "Filter invoices by status",
+    "Search customer invoices"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2 API"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/invoices/list-invoices"
+}

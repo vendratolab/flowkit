@@ -1,0 +1,32 @@
+{
+  "id": "ghl-delete-custom-menu-link",
+  "name": "Delete Custom Menu Link",
+  "description": "Removes a specific custom menu link from the system.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "🗑️",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "custom-menus",
+    "navigation",
+    "delete"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Remove menu links",
+    "Delete navigation items"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel Private Token"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/custom-menus/delete-custom-menu-link"
+}

@@ -1,0 +1,8 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Library from '../components/Library.astro';
+const intro = 'Start with a multi-step workflow for n8n or Make. Review each step and add your own connections before testing.';
+---
+<BaseLayout title="Workflow templates for n8n and Make | FlowKit" description={intro}>
+  <Library title="Workflows" kind="workflow" intro={intro}/>
+</BaseLayout>

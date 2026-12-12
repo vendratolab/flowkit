@@ -1,0 +1,34 @@
+{
+  "id": "followupboss-ignore-unclaimed",
+  "name": "Ignore Unclaimed Lead",
+  "description": "Mark an unclaimed lead as ignored in Follow Up Boss First To Claim system",
+  "category": "api-integration",
+  "app": "followupboss",
+  "appName": "Follow Up Boss",
+  "icon": "🚫",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "followupboss",
+    "crm",
+    "leads",
+    "ignore",
+    "real-estate",
+    "first-to-claim"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Log lead rejection for reliability metrics",
+    "Build lead filtering workflows",
+    "Automate lead qualification",
+    "Track agent lead responsiveness"
+  ],
+  "requiredCredentials": [
+    "HTTP Basic Auth (API Key)"
+  ],
+  "platforms": {
+    "n8n": "./node.json"
+  },
+  "documentationUrl": "https://docs.followupboss.com/reference/leads-id-ignore-post"
+}

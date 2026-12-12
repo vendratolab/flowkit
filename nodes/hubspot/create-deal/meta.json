@@ -1,0 +1,33 @@
+{
+  "id": "hubspot-create-deal",
+  "name": "Create Deal in HubSpot",
+  "description": "Create a new sales deal in HubSpot CRM with deal name, amount, pipeline stage, and close date.",
+  "category": "api-integration",
+  "app": "hubspot",
+  "appName": "HubSpot",
+  "icon": "🟠",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "hubspot",
+    "crm",
+    "deal",
+    "create",
+    "api"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Create sales deal from inbound lead",
+    "Track opportunity in pipeline"
+  ],
+  "requiredCredentials": [
+    "HTTP Header Auth"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://developers.hubspot.com/docs/api/crm/deals"
+}

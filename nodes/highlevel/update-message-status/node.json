@@ -1,0 +1,61 @@
+{
+  "name": "GHL Update Message Status",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Update Message Status\n\nUpdate the status of a message (e.g., mark as read/unread).\n\n### Required Parameters:\n- **messageId**: The unique identifier of the message (in URL path)\n- **status**: The new status for the message\n\n### Common Status Values:\n- **read**: Mark message as read\n- **unread**: Mark message as unread\n- **delivered**: Update to delivered status\n- **failed**: Mark as failed\n\n### Usage:\n1. Replace {messageId} in the URL with the actual message ID\n2. Set Content-Type header to application/json\n3. Include status in request body\n\n### Response:\nReturns updated message with new status.\n\n**Credential Setup (HTTP Header Auth):**\n1. In n8n, go to Credentials → Add Credential\n2. Select \"Header Auth\"\n3. Set Name: `Authorization`\n4. Set Value: `Bearer YOUR_ACCESS_TOKEN`\n5. Get your token from GHL Settings → Integrations → Private Integrations",
+        "height": 238,
+        "width": 389,
+        "color": 4
+      },
+      "id": "sticky-note-1",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        96,
+        332
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "method": "PUT",
+        "url": "https://services.leadconnectorhq.com/conversations/messages/{messageId}/status",
+        "authentication": "genericCredentialType",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Version",
+              "value": "2021-07-28"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "status",
+              "value": "read"
+            }
+          ]
+        },
+        "options": {},
+        "genericAuthType": "httpHeaderAuth"
+      },
+      "id": "http-request-1",
+      "name": "HTTP Request",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        368,
+        400
+      ],
+      "typeVersion": 4.1
+    }
+  ],
+  "connections": {}
+}

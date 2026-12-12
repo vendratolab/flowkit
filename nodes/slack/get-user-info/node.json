@@ -1,0 +1,46 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 👤 Slack Get User Info\n\n**Usage:**\nRetrieve detailed information about a Slack user using the users.info API.\n\n**Required Input:**\n- `user`: User ID (e.g., U1234567890)\n\n**Optional Fields:**\n- `include_locale`: Include user's locale in response\n\n**Setup:**\n1. Configure Slack OAuth2 credentials with `users:read` scope\n2. Pass the user ID to look up\n3. Enable include_locale for timezone/locale info\n\n**Output:**\nReturns user object with id, name, real_name, profile (email, image, status), timezone, etc.",
+        "height": 238,
+        "width": 389,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [96, 332],
+      "typeVersion": 1,
+      "id": "sticky-slack-get-user-info-001",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "https://slack.com/api/users.info",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "oAuth2Api",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "user",
+              "value": "={{ $json.user }}"
+            },
+            {
+              "name": "include_locale",
+              "value": "true"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "slack-get-user-info-001",
+      "name": "Slack Get User Info",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [368, 400]
+    }
+  ],
+  "connections": {},
+  "pinData": {}
+}

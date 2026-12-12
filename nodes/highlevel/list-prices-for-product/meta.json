@@ -1,0 +1,34 @@
+{
+  "id": "ghl-list-prices-for-product",
+  "name": "List Prices for Product",
+  "description": "Retrieves all price variants for a specific product.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "💰",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "products",
+    "prices",
+    "ecommerce",
+    "crm"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "View product pricing",
+    "List price variants",
+    "Export pricing data"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2 API"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/products/list-prices-for-product"
+}

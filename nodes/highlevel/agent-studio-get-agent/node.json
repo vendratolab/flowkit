@@ -1,0 +1,57 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 🔍 Agent Studio - Get Agent\n\n**Usage:**\nGet a specific agent by its ID for a specified location.\n\n**Required Input:**\n- `agentId`: The agent ID to retrieve\n- `locationId`: The location ID (required parameter)\n\n**Setup:**\n1. Configure GoHighLevel OAuth2 credentials\n2. Pass agentId and locationId in incoming data\n3. Node retrieves agent details\n\n**Note:**\nThe agent must have active status and belong to the specified location.\n\n**Output:**\nReturns complete agent details including ID, name, type, configuration, prompts, knowledge sources, and execution settings\n\n**Credential Setup (HTTP Header Auth):**\n1. In n8n, go to Credentials → Add Credential\n2. Select \"Header Auth\"\n3. Set Name: `Authorization`\n4. Set Value: `Bearer YOUR_ACCESS_TOKEN`\n5. Get your token from GHL Settings → Integrations → Private Integrations",
+        "height": 238,
+        "width": 389,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        96,
+        332
+      ],
+      "typeVersion": 1,
+      "id": "sticky-ghl-agent-studio-get-agent",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "=https://services.leadconnectorhq.com/agent-studio/agents/{{ $json.agentId }}",
+        "authentication": "genericCredentialType",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Version",
+              "value": "2021-07-28"
+            }
+          ]
+        },
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "locationId",
+              "value": "={{ $json.locationId }}"
+            }
+          ]
+        },
+        "options": {},
+        "genericAuthType": "httpHeaderAuth"
+      },
+      "id": "ghl-agent-studio-get-agent-001",
+      "name": "GHL Agent Studio - Get Agent",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        368,
+        400
+      ]
+    }
+  ],
+  "connections": {},
+  "pinData": {}
+}

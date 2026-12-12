@@ -1,0 +1,51 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## ✅ Enable SaaS for Sub-Account\n\n**Usage:**\nEnables SaaS mode for a specific location (formerly sub-account).\n\n**Required Input:**\n- `locationId`: Location ID (in URL path)\n- `companyId`: Company/Agency ID\n- `isSaaSV2`: Boolean - true for SaaS v2, false for v1\n\n**Optional Fields:**\n- `stripeAccountId`: Stripe account ID\n- `name`: Customer name\n- `email`: Customer email\n- `contactId`: Contact ID\n\n**Setup:**\n1. Configure GoHighLevel OAuth2 API credentials (Agency-Access)\n2. Pass location ID and SaaS configuration\n3. Node enables SaaS for the location\n\n**Output:**\n201 status with customer_id and payment method confirmation\n\n**Note:** Requires Agency-level access token\n\n**Credential Setup (HTTP Header Auth):**\n1. In n8n, go to Credentials → Add Credential\n2. Select \"Header Auth\"\n3. Set Name: `Authorization`\n4. Set Value: `Bearer YOUR_ACCESS_TOKEN`\n5. Get your token from GHL Settings → Integrations → Private Integrations",
+        "height": 238,
+        "width": 389,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        96,
+        332
+      ],
+      "typeVersion": 1,
+      "id": "sticky-enable-saas-location",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://services.leadconnectorhq.com/saas/enable-saas/{{ $json.locationId }}",
+        "authentication": "genericCredentialType",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Version",
+              "value": "2021-04-15"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"companyId\": \"{{ $json.companyId }}\",\n  \"isSaaSV2\": {{ $json.isSaaSV2 || false }}{{ $json.stripeAccountId ? ',\n  \"stripeAccountId\": \"' + $json.stripeAccountId + '\"' : '' }}{{ $json.name ? ',\n  \"name\": \"' + $json.name + '\"' : '' }}{{ $json.email ? ',\n  \"email\": \"' + $json.email + '\"' : '' }}{{ $json.contactId ? ',\n  \"contactId\": \"' + $json.contactId + '\"' : '' }}\n}",
+        "options": {},
+        "genericAuthType": "httpHeaderAuth"
+      },
+      "id": "enable-saas-location-node",
+      "name": "Enable SaaS for Sub-Account",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        368,
+        400
+      ]
+    }
+  ],
+  "connections": {},
+  "pinData": {}
+}

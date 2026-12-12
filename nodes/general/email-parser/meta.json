@@ -1,0 +1,28 @@
+{
+  "id": "email-parser",
+  "name": "Parse Email Content",
+  "description": "Extract structured data from email content using regex patterns and natural language processing. Great for automating email workflows.",
+  "category": "utilities",
+  "app": "general",
+  "appName": "General Utilities",
+  "icon": "📧",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "email",
+    "parsing",
+    "text-extraction",
+    "automation"
+  ],
+  "nodeType": "n8n-nodes-base.code",
+  "author": "Community",
+  "useCases": [
+    "Extract order details from confirmation emails",
+    "Parse invoice information",
+    "Extract contact info from signatures"
+  ],
+  "requiredCredentials": [],
+  "platforms": {
+    "n8n": "./node.json"
+  }
+}

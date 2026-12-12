@@ -1,0 +1,33 @@
+{
+  "id": "reddit-rising-posts",
+  "name": "Reddit - Get Rising Posts",
+  "description": "Fetch rising posts from any subreddit - content gaining momentum. No authentication required.",
+  "category": "data-processing",
+  "app": "reddit",
+  "appName": "Reddit",
+  "icon": "📱",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "reddit",
+    "social-media",
+    "monitoring",
+    "rising",
+    "trending",
+    "json-api"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Catch viral content early before it peaks",
+    "Monitor emerging trends in communities",
+    "Build early-alert systems for trending topics"
+  ],
+  "requiredCredentials": [],
+  "documentationUrl": "https://www.reddit.com/dev/api/",
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  }
+}

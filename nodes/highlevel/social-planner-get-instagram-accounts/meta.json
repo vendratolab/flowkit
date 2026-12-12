@@ -1,0 +1,34 @@
+{
+  "id": "ghl-social-planner-get-instagram-accounts",
+  "name": "Social Planner - Get Instagram Accounts",
+  "description": "Retrieves list of Instagram Professional accounts accessible through the connected Facebook account.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "📄",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "social-planner",
+    "instagram",
+    "accounts",
+    "list"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "List Instagram accounts",
+    "View available accounts",
+    "Select accounts for posting"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel Private Token"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/social-media-posting/social-planner-get-instagram-accounts"
+}

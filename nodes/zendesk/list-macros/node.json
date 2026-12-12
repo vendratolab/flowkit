@@ -1,0 +1,42 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## ⚡ List Macros in Zendesk\n\n**Usage:**\nRetrieves all macros available to the current user.\n\n**Required Input:**\nNone - retrieves all accessible macros\n\n**Optional Query Parameters:**\n- `access`: Filter by access (personal, shared, account)\n- `active`: Filter by active status (true/false)\n- `category`: Filter by category ID\n- `group_id`: Filter by group\n- `sort_by`: alphabetical, created_at, updated_at, usage_1h, usage_24h, usage_7d, usage_30d\n\n**Setup:**\n1. Configure HTTP Header Auth credentials\n2. Replace `your-subdomain` with your Zendesk subdomain\n\n**Output:**\nReturns array of macro objects with id, title, actions, and conditions.",
+        "height": 238,
+        "width": 389,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [96, 332],
+      "typeVersion": 1,
+      "id": "zendesk-list-macros-sticky",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "https://your-subdomain.zendesk.com/api/v2/macros.json",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "zendesk-list-macros-node",
+      "name": "List Macros in Zendesk",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [368, 400]
+    }
+  ],
+  "connections": {},
+  "pinData": {}
+}

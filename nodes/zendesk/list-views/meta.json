@@ -1,0 +1,24 @@
+{
+  "id": "zendesk-list-views",
+  "name": "List Views in Zendesk",
+  "description": "Retrieves all views (saved ticket filters) available to the current user in Zendesk.",
+  "category": "api-integration",
+  "app": "zendesk",
+  "appName": "Zendesk",
+  "icon": "📋",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": ["zendesk", "views", "filters", "tickets", "support", "helpdesk", "list"],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Get all available ticket views",
+    "Build view selection interfaces",
+    "Monitor view configurations"
+  ],
+  "requiredCredentials": ["HTTP Header Auth (API Token)"],
+  "documentationUrl": "https://developer.zendesk.com/api-reference/ticketing/business-rules/views/#list-views",
+  "platforms": {
+    "n8n": "./node.json"
+  }
+}

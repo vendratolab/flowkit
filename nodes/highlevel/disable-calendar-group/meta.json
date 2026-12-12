@@ -1,0 +1,34 @@
+{
+  "id": "ghl-disable-calendar-group",
+  "name": "GoHighLevel - Disable Calendar Group",
+  "description": "Temporarily disable a calendar group without deleting it. Useful for seasonal or conditional calendar management.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "🚫",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "calendar",
+    "groups",
+    "disable",
+    "deactivate"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Temporarily deactivate calendar groups",
+    "Disable seasonal booking groups",
+    "Control group visibility conditionally"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/calendars/disable-calendar-group"
+}

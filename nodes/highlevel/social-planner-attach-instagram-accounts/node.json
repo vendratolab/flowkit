@@ -1,0 +1,55 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 📎 Social Planner - Attach Instagram Accounts\n\n**Usage:**\nEnables specific Instagram Professional accounts for social posting in GoHighLevel.\n\n**Required Input:**\n- `locationId`: Location ID\n- `accounts`: Array of Instagram account objects to enable\n\n**Optional Fields:**\n- None\n\n**Setup:**\n1. Configure HTTP Header Auth with GHL Private Token\n2. First use Start Instagram OAuth to connect account\n3. Use Get Instagram Accounts to see available accounts\n4. Pass locationId and accounts array in incoming data\n5. Node configures the selected accounts for posting\n\n**Accounts Array Format:**\n```json\n{\n  \"accounts\": [\n    {\n      \"id\": \"instagram_account_id\",\n      \"username\": \"account_username\"\n    }\n  ]\n}\n```\n\n**Output:**\nReturns confirmation of attached Instagram accounts and account IDs for use in posting.\n\n**Credential Setup (HTTP Header Auth):**\n1. In n8n, go to Credentials → Add Credential\n2. Select \"Header Auth\"\n3. Set Name: `Authorization`\n4. Set Value: `Bearer YOUR_ACCESS_TOKEN`\n5. Get your token from GHL Settings → Integrations → Private Integrations",
+        "height": 238,
+        "width": 389,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        96,
+        332
+      ],
+      "typeVersion": 1,
+      "id": "sticky-ghl-social-planner-attach-instagram-accounts",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://services.leadconnectorhq.com/social-media-posting/instagram/accounts",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Version",
+              "value": "2021-07-28"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"locationId\": \"{{ $json.locationId }}\",\n  \"accounts\": {{ $json.accounts ? JSON.stringify($json.accounts) : '[]' }}\n}",
+        "options": {}
+      },
+      "id": "ghl-social-planner-attach-instagram-accounts-001",
+      "name": "GHL Social Planner - Attach Instagram Accounts",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        368,
+        400
+      ]
+    }
+  ],
+  "connections": {},
+  "pinData": {}
+}

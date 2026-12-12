@@ -1,0 +1,37 @@
+{
+  "id": "ghl-bulk-delete-trash-files-folders",
+  "name": "Bulk Delete/Trash Files or Folders",
+  "description": "Soft-deletes or trashes multiple files and folders in a single request for efficient cleanup.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "🗑️",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "media",
+    "files",
+    "bulk",
+    "delete",
+    "trash",
+    "storage",
+    "crm"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Mass delete files",
+    "Bulk trash folders",
+    "Clean up media library"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2 API"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/medias/bulk-delete-trash-files-folders"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "twilio-send-whatsapp",
+  "name": "Send WhatsApp Message with Twilio",
+  "description": "Send a WhatsApp message to any WhatsApp-enabled number using the Twilio API. Uses the same Messages endpoint as SMS but prefixes numbers with 'whatsapp:'.",
+  "category": "api-integration",
+  "app": "twilio",
+  "appName": "Twilio",
+  "icon": "💬",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "twilio",
+    "whatsapp",
+    "messaging",
+    "phone",
+    "communication",
+    "business-messaging"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Send WhatsApp message to customer",
+    "WhatsApp order notifications",
+    "Business messaging via WhatsApp",
+    "WhatsApp appointment reminders"
+  ],
+  "requiredCredentials": [
+    "HTTP Header Auth"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://www.twilio.com/docs/whatsapp/api"
+}

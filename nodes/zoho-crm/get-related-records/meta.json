@@ -1,0 +1,27 @@
+{
+  "id": "zoho-crm-get-related-records",
+  "name": "Get Related Records from Zoho CRM",
+  "description": "Retrieve related list records associated with a specific record in Zoho CRM",
+  "category": "api-integration",
+  "app": "zoho-crm",
+  "appName": "Zoho CRM",
+  "icon": "🔗",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": ["zoho", "crm", "related", "list", "association", "lookup"],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Get contacts related to an account",
+    "Retrieve deals associated with a contact",
+    "List activities for a lead",
+    "Fetch campaign members"
+  ],
+  "requiredCredentials": ["Zoho OAuth2 API"],
+  "documentationUrl": "https://www.zoho.com/crm/developer/docs/api/v8/get-related-records.html",
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  }
+}

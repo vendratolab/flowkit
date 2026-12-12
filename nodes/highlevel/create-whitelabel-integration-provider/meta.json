@@ -1,0 +1,34 @@
+{
+  "id": "ghl-create-whitelabel-integration-provider",
+  "name": "Create White-label Integration Provider",
+  "description": "Creates a new payment integration provider built on top of Authorize.net or NMI.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "🔌",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "payments",
+    "integration",
+    "provider",
+    "crm"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Create white-label payment providers",
+    "Set up Authorize.net integrations",
+    "Configure NMI payment gateways"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2 API"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/marketplace/create-whitelabel-integration-provider"
+}

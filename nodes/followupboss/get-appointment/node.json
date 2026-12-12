@@ -1,0 +1,35 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 📅 Get Appointment\n\n**Usage:**\nRetrieve a specific appointment by ID from Follow Up Boss.\n\n**Required Input:**\n- `appointmentId`: The ID of the appointment\n\n**Setup:**\n1. Configure HTTP Basic Auth with your API key\n2. Pass the appointmentId\n\n**Output:**\nReturns appointment object with:\n- id, title, description\n- start, end times\n- location\n- invitees array\n- type, outcome\n- isEditable, detailsVisible",
+        "height": 238,
+        "width": 389,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [96, 332],
+      "typeVersion": 1,
+      "id": "sticky-get-appointment-001",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "=https://api.followupboss.com/v1/appointments/{{ $json.appointmentId }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBasicAuth",
+        "sendHeaders": true,
+        "headerParameters": {"parameters": [{"name": "Content-Type", "value": "application/json"}]},
+        "options": {}
+      },
+      "id": "node-get-appointment-001",
+      "name": "Get Appointment",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [368, 400]
+    }
+  ],
+  "connections": {},
+  "pinData": {}
+}

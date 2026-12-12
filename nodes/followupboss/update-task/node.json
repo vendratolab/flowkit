@@ -1,0 +1,45 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## ✏️ Update Task\n\n**Usage:**\nUpdate an existing task in Follow Up Boss.\n\n**Required Input:**\n- `taskId`: The ID of the task to update\n\n**Optional Fields:**\n- `name`: Task name\n- `type`: Follow Up, Call, Text, Email, Appointment, Showing, Closing, Open House, Thank You\n- `assignedUserId`: User ID to assign task to\n- `isCompleted`: true/false\n- `dueDate`: YYYY-MM-DD format\n- `dueDateTime`: Full datetime with timezone\n\n**Setup:**\n1. Configure HTTP Basic Auth with your API key\n2. Pass taskId and fields to update\n\n**Output:**\nReturns updated task object",
+        "height": 238,
+        "width": 389,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [96, 332],
+      "typeVersion": 1,
+      "id": "sticky-update-task-001",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "method": "PUT",
+        "url": "=https://api.followupboss.com/v1/tasks/{{ $json.taskId }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBasicAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"name\": \"{{ $json.name }}\",\n  \"type\": \"{{ $json.type }}\",\n  \"assignedUserId\": {{ $json.assignedUserId || 'null' }},\n  \"isCompleted\": {{ $json.isCompleted || false }},\n  \"dueDate\": \"{{ $json.dueDate }}\"\n}",
+        "options": {}
+      },
+      "id": "node-update-task-001",
+      "name": "Update Task",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [368, 400]
+    }
+  ],
+  "connections": {},
+  "pinData": {}
+}

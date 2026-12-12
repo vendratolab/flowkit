@@ -1,0 +1,51 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 🏪 Include/Exclude Product in Store\n\n**Usage:**\nUpdates the status of products in a particular store.\n\n**Required Input:**\n- `storeStatusData`: Store status configuration\n  - `productIds`: Array of product IDs\n  - `storeId`: Store ID\n  - `action`: 'include' or 'exclude'\n\n**Setup:**\n1. Configure GoHighLevel OAuth2 API credentials\n2. Pass product IDs, store ID, and action\n3. Node updates product store status\n\n**Output:**\nConfirmation of store status update\n\n**Credential Setup (HTTP Header Auth):**\n1. In n8n, go to Credentials → Add Credential\n2. Select \"Header Auth\"\n3. Set Name: `Authorization`\n4. Set Value: `Bearer YOUR_ACCESS_TOKEN`\n5. Get your token from GHL Settings → Integrations → Private Integrations",
+        "height": 238,
+        "width": 389,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        96,
+        332
+      ],
+      "typeVersion": 1,
+      "id": "sticky-toggle-product-store",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://services.leadconnectorhq.com/products/store/status",
+        "authentication": "genericCredentialType",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Version",
+              "value": "2021-07-28"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ $json.storeStatusData }}",
+        "options": {},
+        "genericAuthType": "httpHeaderAuth"
+      },
+      "id": "toggle-product-store-node",
+      "name": "Include/Exclude Product in Store",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        368,
+        400
+      ]
+    }
+  ],
+  "connections": {},
+  "pinData": {}
+}

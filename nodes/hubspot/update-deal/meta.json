@@ -1,0 +1,33 @@
+{
+  "id": "hubspot-update-deal",
+  "name": "Update Deal in HubSpot",
+  "description": "Update an existing deal in HubSpot CRM by deal ID, changing pipeline stage, amount, or other properties.",
+  "category": "api-integration",
+  "app": "hubspot",
+  "appName": "HubSpot",
+  "icon": "🟠",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "hubspot",
+    "crm",
+    "deal",
+    "update",
+    "api"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Move deal through pipeline stages",
+    "Update deal value"
+  ],
+  "requiredCredentials": [
+    "HTTP Header Auth"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://developers.hubspot.com/docs/api/crm/deals"
+}

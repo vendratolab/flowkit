@@ -1,0 +1,55 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 📝 Bulk Update Files/Folders\n\n**Usage:**\nUpdates metadata or status of multiple files and folders in a single request.\n\n**Required Input:**\n- `ids`: Array of file/folder IDs to update\n- `updateData`: Object with fields to update\n\n**Optional Fields:**\n- `folderId`: Move to folder\n- `tags`: Update tags\n- `status`: Update status\n\n**Setup:**\n1. Configure GoHighLevel OAuth2 or HTTP Header Auth\n2. Pass required parameters in request body\n3. Node returns response data\n\n**Output:**\nReturns bulk update results with success/failure counts\n\n**Credential Setup (HTTP Header Auth):**\n1. In n8n, go to Credentials → Add Credential\n2. Select \"Header Auth\"\n3. Set Name: `Authorization`\n4. Set Value: `Bearer YOUR_ACCESS_TOKEN`\n5. Get your token from GHL Settings → Integrations → Private Integrations",
+        "height": 238,
+        "width": 389,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        96,
+        332
+      ],
+      "typeVersion": 1,
+      "id": "sticky-ghl_bulk_update_files_folders",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "method": "PATCH",
+        "url": "https://services.leadconnectorhq.com/medias/bulk/update",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Version",
+              "value": "2021-07-28"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "options": {},
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ $json.uploadData || $json.updateData || $json }}"
+      },
+      "id": "ghl-api-ghl_bulk_update_files_folders-001",
+      "name": "GHL Bulk Update Files/Folders",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        368,
+        400
+      ]
+    }
+  ],
+  "connections": {},
+  "pinData": {}
+}

@@ -1,0 +1,33 @@
+{
+  "id": "telegram-custom-keyboard",
+  "name": "Telegram - Send Message with Custom Keyboard",
+  "description": "Send Telegram messages with inline keyboards and callback buttons using Bot API. Create interactive bot experiences beyond basic messaging.",
+  "category": "automation",
+  "app": "telegram",
+  "appName": "Telegram",
+  "icon": "✈️",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "telegram",
+    "bot",
+    "interactive",
+    "keyboard",
+    "buttons"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Create interactive menu systems for bots",
+    "Send confirmation prompts with action buttons",
+    "Build survey or poll interfaces in Telegram"
+  ],
+  "requiredCredentials": [
+    "Telegram Bot Token"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  }
+}

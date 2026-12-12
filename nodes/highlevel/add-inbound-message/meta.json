@@ -1,0 +1,33 @@
+{
+  "id": "ghl-add-inbound-message",
+  "name": "Add Inbound Message",
+  "description": "Adds an external inbound message to a conversation. Requires conversationId or contactId.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "📥",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "messages",
+    "inbound",
+    "crm"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Log external messages",
+    "Import message history",
+    "Sync third-party communications"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2 API"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/conversations/add-inbound-message"
+}

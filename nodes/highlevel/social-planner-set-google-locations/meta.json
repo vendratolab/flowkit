@@ -1,0 +1,35 @@
+{
+  "id": "ghl-social-planner-set-google-locations",
+  "name": "Social Planner - Set Google Business Locations",
+  "description": "Configures which Google Business locations to enable for social media posting in GoHighLevel.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "📍",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "social-planner",
+    "google",
+    "google-business",
+    "locations",
+    "configuration"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Enable Google Business locations for posting",
+    "Configure social media destinations",
+    "Set up posting locations"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel Private Token"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/social-media-posting/social-planner-set-google-locations"
+}

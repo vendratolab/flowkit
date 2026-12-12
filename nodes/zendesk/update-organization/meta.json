@@ -1,0 +1,24 @@
+{
+  "id": "zendesk-update-organization",
+  "name": "Update Organization in Zendesk",
+  "description": "Updates an existing organization's information in Zendesk by organization ID.",
+  "category": "api-integration",
+  "app": "zendesk",
+  "appName": "Zendesk",
+  "icon": "🏢",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": ["zendesk", "organization", "company", "update", "support", "helpdesk"],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Update organization details",
+    "Modify domain associations",
+    "Update organization tags and custom fields"
+  ],
+  "requiredCredentials": ["HTTP Header Auth (API Token)"],
+  "documentationUrl": "https://developer.zendesk.com/api-reference/ticketing/organizations/organizations/#update-organization",
+  "platforms": {
+    "n8n": "./node.json"
+  }
+}

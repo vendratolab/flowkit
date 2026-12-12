@@ -1,0 +1,26 @@
+{
+  "id": "stripe-create-customer",
+  "name": "Create Customer in Stripe",
+  "description": "Create a new customer in Stripe with email, name, and contact details for payment processing.",
+  "category": "api-integration",
+  "app": "stripe",
+  "appName": "Stripe",
+  "icon": "💳",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": ["stripe", "payment", "customer", "create", "billing"],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Create customer for new user signup",
+    "Add customer before subscription",
+    "Store customer for future payments"
+  ],
+  "requiredCredentials": ["HTTP Header Auth"],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://stripe.com/docs/api/customers/create"
+}

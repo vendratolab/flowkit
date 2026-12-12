@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://flowkit.live/sitemap-index.xml

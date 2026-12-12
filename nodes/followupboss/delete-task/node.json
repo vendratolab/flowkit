@@ -1,0 +1,42 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 🗑️ Delete Task\n\n**Usage:**\nDelete a task from Follow Up Boss.\n\n**Required Input:**\n- `taskId`: The ID of the task to delete\n\n**Setup:**\n1. Configure HTTP Basic Auth with your API key\n2. Pass the taskId in incoming data\n\n**WARNING:**\nThis action is irreversible! The task will be permanently deleted.\n\n**Output:**\nReturns empty response on success (HTTP 200)",
+        "height": 238,
+        "width": 389,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [96, 332],
+      "typeVersion": 1,
+      "id": "sticky-delete-task-001",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "method": "DELETE",
+        "url": "=https://api.followupboss.com/v1/tasks/{{ $json.taskId }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBasicAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "node-delete-task-001",
+      "name": "Delete Task",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [368, 400]
+    }
+  ],
+  "connections": {},
+  "pinData": {}
+}

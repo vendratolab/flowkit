@@ -1,0 +1,24 @@
+{
+  "id": "zendesk-assign-ticket",
+  "name": "Assign Ticket in Zendesk",
+  "description": "Assigns a ticket to a specific agent or group in Zendesk.",
+  "category": "api-integration",
+  "app": "zendesk",
+  "appName": "Zendesk",
+  "icon": "🎫",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": ["zendesk", "ticket", "assign", "agent", "group", "support", "helpdesk"],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Route tickets to specific agents",
+    "Assign tickets to support groups",
+    "Implement automated ticket routing"
+  ],
+  "requiredCredentials": ["HTTP Header Auth (API Token)"],
+  "documentationUrl": "https://developer.zendesk.com/api-reference/ticketing/tickets/tickets/#update-ticket",
+  "platforms": {
+    "n8n": "./node.json"
+  }
+}

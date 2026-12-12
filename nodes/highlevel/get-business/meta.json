@@ -1,0 +1,34 @@
+{
+  "id": "ghl-get-business",
+  "name": "GoHighLevel - Get Business",
+  "description": "Retrieve a specific business profile by ID with complete details. Access individual business data for CRM workflows and integrations.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "🔍",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "business",
+    "crm",
+    "lookup",
+    "profile"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Retrieve business details for validation workflows",
+    "Fetch business data for processing or updates",
+    "Lookup business information by ID"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/businesses/get-business"
+}

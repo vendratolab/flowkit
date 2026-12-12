@@ -1,0 +1,33 @@
+{
+  "id": "shopify-metafields",
+  "name": "Shopify - Get Product Metafields",
+  "description": "Access Shopify product metafields via REST API. Retrieve custom data not available in standard Shopify node for advanced product management.",
+  "category": "api-integration",
+  "app": "shopify",
+  "appName": "Shopify",
+  "icon": "🛍️",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "shopify",
+    "ecommerce",
+    "metafields",
+    "products",
+    "custom-data"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Retrieve custom product specifications",
+    "Sync extended product data to external systems",
+    "Build custom product catalogs with metadata"
+  ],
+  "requiredCredentials": [
+    "Shopify Private App"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  }
+}

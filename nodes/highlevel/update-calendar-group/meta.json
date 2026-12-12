@@ -1,0 +1,34 @@
+{
+  "id": "ghl-update-calendar-group",
+  "name": "GoHighLevel - Update Calendar Group",
+  "description": "Update existing calendar group settings including name, slug, and calendar assignments. Manage group configurations dynamically.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "✏️",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "calendar",
+    "groups",
+    "update",
+    "edit"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Update group settings based on conditions",
+    "Modify calendar assignments in groups",
+    "Rename or reorganize calendar groups"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/calendars/update-calendar-group"
+}

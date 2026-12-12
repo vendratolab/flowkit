@@ -1,0 +1,42 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 👤 Get User\n\n**Usage:**\nRetrieve a specific user by their ID from Follow Up Boss.\n\n**Required Input:**\n- `userId`: The ID of the user to retrieve\n\n**Setup:**\n1. Configure HTTP Basic Auth with your API key\n2. Pass the userId in incoming data\n\n**Output:**\nReturns user object with:\n- id, name, firstName, lastName\n- email, phone\n- role (Agent, Broker, Lender)\n- isOwner flag\n- teamLeaderOf array\n- teamIds array",
+        "height": 238,
+        "width": 389,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [96, 332],
+      "typeVersion": 1,
+      "id": "sticky-get-user-001",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "=https://api.followupboss.com/v1/users/{{ $json.userId }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBasicAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "node-get-user-001",
+      "name": "Get User",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [368, 400]
+    }
+  ],
+  "connections": {},
+  "pinData": {}
+}

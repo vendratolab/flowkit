@@ -1,0 +1,27 @@
+{
+  "id": "zoho-crm-delete-note",
+  "name": "Delete Note from Zoho CRM",
+  "description": "Delete a specific note from a record in Zoho CRM",
+  "category": "api-integration",
+  "app": "zoho-crm",
+  "appName": "Zoho CRM",
+  "icon": "🗑️",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": ["zoho", "crm", "note", "delete", "remove"],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Remove outdated notes",
+    "Clean up duplicate notes",
+    "Delete incorrect annotations",
+    "Maintain note hygiene"
+  ],
+  "requiredCredentials": ["Zoho OAuth2 API"],
+  "documentationUrl": "https://www.zoho.com/crm/developer/docs/api/v8/delete-notes.html",
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  }
+}

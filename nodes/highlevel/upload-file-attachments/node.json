@@ -1,0 +1,62 @@
+{
+  "name": "GHL Upload File Attachments",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Upload File Attachments\n\nUpload file attachments for use in messages.\n\n### Supported File Types:\n- **Images**: JPG, JPEG, PNG\n- **Videos**: MP4, MPEG\n- **Archives**: ZIP, RAR\n- **Documents**: PDF, DOC, DOCX, TXT\n- **Audio**: MP3, WAV\n\n### Required Parameters:\n- **conversationId**: The conversation ID for the attachment\n- **locationId**: The location ID\n- **file**: The file to upload (multipart/form-data)\n\n### Usage:\n1. Set Content-Type to multipart/form-data\n2. Include file in form data\n3. Use returned URL in message attachments array\n\n### Response:\nReturns uploaded file URL for use in messages.\n\n**Credential Setup (HTTP Header Auth):**\n1. In n8n, go to Credentials → Add Credential\n2. Select \"Header Auth\"\n3. Set Name: `Authorization`\n4. Set Value: `Bearer YOUR_ACCESS_TOKEN`\n5. Get your token from GHL Settings → Integrations → Private Integrations",
+        "height": 238,
+        "width": 389,
+        "color": 4
+      },
+      "id": "sticky-note-1",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        96,
+        332
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://services.leadconnectorhq.com/conversations/messages/upload",
+        "authentication": "genericCredentialType",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Version",
+              "value": "2021-07-28"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "multipart-form-data",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "conversationId",
+              "value": ""
+            },
+            {
+              "name": "locationId",
+              "value": ""
+            }
+          ]
+        },
+        "options": {},
+        "genericAuthType": "httpHeaderAuth"
+      },
+      "id": "http-request-1",
+      "name": "HTTP Request",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        368,
+        400
+      ],
+      "typeVersion": 4.1
+    }
+  ],
+  "connections": {}
+}

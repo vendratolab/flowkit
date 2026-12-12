@@ -1,0 +1,34 @@
+{
+  "id": "ghl-search-trigger-links",
+  "name": "Search Trigger Links",
+  "description": "Searches for trigger links using advanced filtering criteria.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "🔍",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "links",
+    "trigger-links",
+    "search",
+    "crm"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Find specific links",
+    "Filter by tags",
+    "Search link library"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2 API"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/links/search-trigger-links"
+}

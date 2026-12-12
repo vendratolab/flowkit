@@ -1,0 +1,34 @@
+{
+  "id": "ghl-create-location-custom-field",
+  "name": "Create Location Custom Field",
+  "description": "Creates a new custom field for a location with specified data type and options.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "➕",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "locations",
+    "custom-fields",
+    "create",
+    "crm"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Add custom data fields",
+    "Create dropdown fields",
+    "Define custom attributes"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2 API"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/custom-fields/create-location-custom-field"
+}

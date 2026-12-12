@@ -1,0 +1,34 @@
+{
+  "id": "ghl-get-association-by-object-keys",
+  "name": "Get Association by Object Keys",
+  "description": "Retrieves associations between object types like contacts, opportunities, and custom objects.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "🔗",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "associations",
+    "relationships",
+    "objects",
+    "crm"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Find associations between objects",
+    "Map object relationships",
+    "Query entity connections"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2 API"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/associations/get-association-by-object-keys"
+}

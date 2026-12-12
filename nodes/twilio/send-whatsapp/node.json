@@ -1,0 +1,51 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 💬 Send WhatsApp Message with Twilio\n\n**Usage:**\nSend a WhatsApp message using the Twilio Messages API. Phone numbers are automatically prefixed with `whatsapp:`.\n\n**Required Input:**\n- `accountSid`: Your Twilio Account SID (starts with 'AC')\n- `to`: Recipient WhatsApp number in E.164 format (e.g. +12025550123)\n- `from`: Your Twilio WhatsApp-enabled number in E.164 format\n- `body`: Message text content\n\n**Note:**\nBoth sender and recipient numbers must be WhatsApp-enabled. For sandbox testing, recipients must opt-in via the Twilio WhatsApp Sandbox.\n\n**Setup:**\n1. Create HTTP Header Auth credential in n8n\n2. Set Name: `Authorization`\n3. Set Value: `Basic YOUR_BASE64_CREDENTIALS`\n4. To encode: `btoa('YOUR_ACCOUNT_SID:YOUR_AUTH_TOKEN')` in browser console\n\n**Output:**\nReturns Twilio message object with `sid`, `status`, and metadata",
+        "height": 320,
+        "width": 389,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [96, 332],
+      "typeVersion": 1,
+      "id": "sticky-twilio-send-whatsapp",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://api.twilio.com/2010-04-01/Accounts/{{ $json.accountSid }}/Messages.json",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "form",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "To",
+              "value": "={{ 'whatsapp:' + $json.to }}"
+            },
+            {
+              "name": "From",
+              "value": "={{ 'whatsapp:' + $json.from }}"
+            },
+            {
+              "name": "Body",
+              "value": "={{ $json.body }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "twilio-send-whatsapp-node",
+      "name": "Send WhatsApp Message with Twilio",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [368, 400]
+    }
+  ],
+  "connections": {},
+  "pinData": {}
+}

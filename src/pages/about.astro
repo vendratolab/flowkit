@@ -1,0 +1,14 @@
+---
+import { repo } from '../lib/library';
+import GuideLayout from '../layouts/GuideLayout.astro';
+---
+
+<GuideLayout title="About FlowKit" description="FlowKit is Vendrato’s open-source library of AI skills, workflow templates and automation nodes.">
+  <h2>What’s in the library?</h2>
+  <p>Suppose you want every form submission to reach your sales team once, even when a request retries. Start with a <a href="/skills/workflow-blueprint/">workflow blueprint</a> to define the steps and exceptions. Then adapt a <a href="/workflows/">workflow</a> or choose individual <a href="/nodes/">nodes</a> for the apps you already use.</p>
+  <p>You can inspect the instructions and JSON before downloading them. Configure your own connections and test with sample data before switching on an automation.</p>
+  <h2>Who makes FlowKit?</h2>
+  <p><a href="https://vendrato.com/">Vendrato</a> builds websites, apps and automations. We maintain FlowKit so anyone can study, adapt and improve the examples. The source is available on GitHub under the <a href={repo + '/blob/main/LICENSE'}>MIT license</a>.</p>
+  <p>If a template is missing a step, <a href="/requests/">open an issue</a> or <a href="/submit/">contribute a fix</a>.</p>
+  <a class="button" href={repo}>View the repository</a>
+</GuideLayout>

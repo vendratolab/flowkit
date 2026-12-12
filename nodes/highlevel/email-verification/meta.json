@@ -1,0 +1,32 @@
+{
+  "id": "ghl-email-verification",
+  "name": "Email Verification",
+  "description": "Verifies an email address to check if it's valid and deliverable.",
+  "category": "utilities",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "✅",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "email",
+    "verification",
+    "validation"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Verify email addresses",
+    "Check deliverability"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel Private Token"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/emails/email-verification"
+}

@@ -1,0 +1,26 @@
+{
+  "id": "stripe-list-customers",
+  "name": "List Customers in Stripe",
+  "description": "Retrieve a list of Stripe customers, optionally filtered by email address.",
+  "category": "api-integration",
+  "app": "stripe",
+  "appName": "Stripe",
+  "icon": "💳",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": ["stripe", "payment", "customer", "list", "search", "billing"],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Find customer by email",
+    "List all customers",
+    "Check if customer exists before creating"
+  ],
+  "requiredCredentials": ["HTTP Header Auth"],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://stripe.com/docs/api/customers/list"
+}

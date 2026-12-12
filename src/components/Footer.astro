@@ -1,0 +1,17 @@
+---
+import { repo } from '../lib/library';
+import { ArrowUpRight } from '@lucide/astro';
+---
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top"><a href="/" class="wordmark"><img width="36" height="33" alt="" src="/favicon.svg" />FlowKit</a>
+      <nav aria-label="Footer">
+        <a href="/skills/">AI skills</a><a href="/nodes/">Nodes</a><a href="/workflows/">Workflows</a>
+        <a href="/user-guide/">Get started</a><a href="/about/">About</a><a href="/requests/">Requests</a>
+      </nav>
+      <a class="button" href="/submit/">Contribute <ArrowUpRight size={18}/></a>
+    </div>
+    <div class="footer-bottom"><a href="https://vendrato.com/">Built by Vendrato <ArrowUpRight size={14}/></a>
+      <a href={repo + '/blob/main/LICENSE'}>MIT license</a><a href={repo}>GitHub</a></div>
+  </div>
+</footer>

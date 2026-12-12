@@ -1,0 +1,45 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 👤 Update User in Zendesk\n\n**Usage:**\nUpdates an existing user's information.\n\n**Required Input:**\n- `userId`: The ID of the user to update\n\n**Optional Fields:**\n- `name`: User's full name\n- `email`: User's email\n- `phone`: Phone number\n- `organization_id`: Organization assignment\n- `role`: end-user, agent, admin\n- `tags`: Array of tags\n- `notes`: Notes about the user\n- `user_fields`: Custom field values\n\n**Setup:**\n1. Configure HTTP Header Auth credentials\n2. Replace `your-subdomain` with your Zendesk subdomain\n\n**Output:**\nReturns the updated user object.",
+        "height": 238,
+        "width": 389,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [96, 332],
+      "typeVersion": 1,
+      "id": "zendesk-update-user-sticky",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "method": "PUT",
+        "url": "=https://your-subdomain.zendesk.com/api/v2/users/{{ $json.userId }}.json",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"user\": {\n    \"name\": \"{{ $json.name || '' }}\",\n    \"email\": \"{{ $json.email || '' }}\",\n    \"phone\": \"{{ $json.phone || '' }}\",\n    \"organization_id\": {{ $json.organization_id || 'null' }},\n    \"role\": \"{{ $json.role || '' }}\",\n    \"notes\": \"{{ $json.notes || '' }}\"\n  }\n}",
+        "options": {}
+      },
+      "id": "zendesk-update-user-node",
+      "name": "Update User in Zendesk",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [368, 400]
+    }
+  ],
+  "connections": {},
+  "pinData": {}
+}

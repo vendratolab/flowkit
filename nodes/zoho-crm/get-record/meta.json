@@ -1,0 +1,27 @@
+{
+  "id": "zoho-crm-get-record",
+  "name": "Get Record from Zoho CRM",
+  "description": "Retrieve a specific record from any Zoho CRM module by its unique ID",
+  "category": "api-integration",
+  "app": "zoho-crm",
+  "appName": "Zoho CRM",
+  "icon": "📋",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": ["zoho", "crm", "record", "get", "fetch", "retrieve"],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Fetch contact details by ID",
+    "Retrieve lead information for follow-up",
+    "Get deal details for reporting",
+    "Look up account information"
+  ],
+  "requiredCredentials": ["Zoho OAuth2 API"],
+  "documentationUrl": "https://www.zoho.com/crm/developer/docs/api/v8/get-records.html",
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  }
+}

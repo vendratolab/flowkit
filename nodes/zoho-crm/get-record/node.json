@@ -1,0 +1,48 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 📋 Get Record from Zoho CRM\n\n**Usage:**\nRetrieve a specific record from any Zoho CRM module by its unique ID.\n\n**Required Input:**\n- `module`: Module API name (Leads, Contacts, Accounts, Deals, etc.)\n- `recordId`: Unique ID of the record to retrieve\n\n**Optional Fields:**\n- `fields`: Comma-separated field API names to return\n\n**Setup:**\n1. Configure Zoho OAuth2 credentials\n2. Set the module name in the URL\n3. Set the record ID in the URL\n4. Optionally specify fields to retrieve\n\n**Output:**\nReturns the complete record data with all requested fields",
+        "height": 238,
+        "width": 389,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [96, 332],
+      "typeVersion": 1,
+      "id": "sticky-zoho-crm-get-record",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "=https://www.zohoapis.com/crm/v8/{{ $json.module }}/{{ $json.recordId }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "oAuth2Api",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "fields",
+              "value": "={{ $json.fields || '' }}"
+            }
+          ]
+        },
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "node-zoho-crm-get-record",
+      "name": "Get Zoho CRM Record",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [368, 400]
+    }
+  ],
+  "connections": {},
+  "pinData": {}
+}

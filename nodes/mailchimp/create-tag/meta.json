@@ -1,0 +1,34 @@
+{
+  "id": "mailchimp-create-tag",
+  "name": "Create Mailchimp Tag (Segment)",
+  "description": "Create a new static segment (tag) in a Mailchimp audience and add one or more email addresses to it.",
+  "category": "api-integration",
+  "app": "mailchimp",
+  "appName": "Mailchimp",
+  "icon": "🐵",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "mailchimp",
+    "email",
+    "marketing",
+    "tag",
+    "segment"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Tag subscribers for segmentation",
+    "Categorize contacts",
+    "Add subscriber to a segment"
+  ],
+  "requiredCredentials": [
+    "HTTP Header Auth"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://mailchimp.com/developer/marketing/api/list-segments/add-segment/"
+}

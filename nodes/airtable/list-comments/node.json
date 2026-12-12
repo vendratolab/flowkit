@@ -1,0 +1,42 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 💬 List Comments from Airtable\n\n**Usage:**\nRetrieve all comments from an Airtable record.\n\n**Required Input:**\n- `baseId`: Your Airtable base ID (starts with 'app')\n- `tableIdOrName`: Table ID or name\n- `recordId`: Record ID (starts with 'rec')\n\n**Optional Parameters:**\n- `offset`: Pagination offset\n- `pageSize`: Number of comments per page\n\n**Setup:**\n1. Create HTTP Header Auth credential\n2. Set Name: `Authorization`\n3. Set Value: `Bearer YOUR_PERSONAL_ACCESS_TOKEN`\n4. Ensure token has `data.recordComments:read` scope\n\n**Output:**\nReturns comments array:\n```json\n{\n  \"comments\": [\n    {\n      \"id\": \"comXXX\",\n      \"author\": { \"id\": \"usrXXX\", \"name\": \"User\" },\n      \"text\": \"Comment text\",\n      \"createdTime\": \"2024-01-01T00:00:00.000Z\"\n    }\n  ]\n}\n```",
+        "height": 238,
+        "width": 389,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [96, 332],
+      "typeVersion": 1,
+      "id": "sticky-airtable-list-comments",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "=https://api.airtable.com/v0/{{ $json.baseId }}/{{ $json.tableIdOrName }}/{{ $json.recordId }}/comments",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "airtable-list-comments-node",
+      "name": "List Airtable Comments",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [368, 400]
+    }
+  ],
+  "connections": {},
+  "pinData": {}
+}

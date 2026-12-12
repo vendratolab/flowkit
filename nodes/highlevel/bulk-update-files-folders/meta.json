@@ -1,0 +1,36 @@
+{
+  "id": "ghl-bulk-update-files-folders",
+  "name": "Bulk Update Files/Folders",
+  "description": "Updates metadata or status of multiple files and folders in a single efficient request.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "📝",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "media",
+    "files",
+    "bulk",
+    "update",
+    "storage",
+    "crm"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Mass update file metadata",
+    "Bulk move files",
+    "Tag multiple files"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2 API"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/medias/bulk-update-files-folders"
+}

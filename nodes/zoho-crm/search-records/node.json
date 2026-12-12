@@ -1,0 +1,51 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 🔍 Search Records in Zoho CRM (COQL)\n\n**Usage:**\nSearch and query records using COQL (CRM Object Query Language).\n\n**Required Input:**\n- `select_query`: COQL query string\n\n**COQL Query Examples:**\n```sql\nselect Last_Name, Email from Contacts where Email = 'test@example.com'\n\nselect Deal_Name, Amount, Stage from Deals where Amount > 10000 limit 10\n\nselect * from Leads where Lead_Status = 'Contacted' and Rating = 'Hot'\n```\n\n**Supported Operators:**\n- `=`, `!=`, `>`, `<`, `>=`, `<=`\n- `in`, `not in`, `like`, `not like`\n- `is null`, `is not null`\n- `between`\n\n**Setup:**\n1. Configure Zoho OAuth2 credentials\n2. Write your COQL query\n\n**Output:**\nReturns matching records array",
+        "height": 238,
+        "width": 389,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [96, 332],
+      "typeVersion": 1,
+      "id": "sticky-zoho-crm-search-records",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://www.zohoapis.com/crm/v8/coql",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "oAuth2Api",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"select_query\": \"{{ $json.select_query }}\"\n}",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "node-zoho-crm-search-records",
+      "name": "Search Zoho CRM Records",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [368, 400]
+    }
+  ],
+  "connections": {},
+  "pinData": {}
+}

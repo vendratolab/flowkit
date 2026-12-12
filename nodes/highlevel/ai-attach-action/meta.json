@@ -1,0 +1,34 @@
+{
+  "id": "ghl-ai-attach-action",
+  "name": "AI Actions - Attach Action to Agent",
+  "description": "Creates and attaches a new action to an AI agent for specific tasks like booking appointments, sending follow-ups, or collecting information.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "🔗",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "ai-employees",
+    "actions",
+    "agents",
+    "create"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Attach actions to AI agents",
+    "Configure agent behaviors",
+    "Define agent tasks"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/conversations/ai-attach-action"
+}

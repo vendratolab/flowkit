@@ -1,0 +1,45 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 📝 Slack Set Channel Topic\n\n**Usage:**\nSet the topic for a Slack channel using the conversations.setTopic API.\n\n**Required Input:**\n- `channel`: Channel ID to update\n- `topic`: New topic text (max 250 characters)\n\n**Setup:**\n1. Configure Slack OAuth2 credentials with `channels:manage` scope\n2. Pass the channel ID and new topic text\n3. Topic will be visible in channel header\n\n**Output:**\nReturns updated topic string",
+        "height": 238,
+        "width": 389,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [96, 332],
+      "typeVersion": 1,
+      "id": "sticky-slack-set-channel-topic-001",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://slack.com/api/conversations.setTopic",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "oAuth2Api",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"channel\": \"{{ $json.channel }}\",\n  \"topic\": \"{{ $json.topic }}\"\n}",
+        "options": {}
+      },
+      "id": "slack-set-channel-topic-001",
+      "name": "Slack Set Channel Topic",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [368, 400]
+    }
+  ],
+  "connections": {},
+  "pinData": {}
+}

@@ -1,0 +1,24 @@
+{
+  "id": "zendesk-update-user",
+  "name": "Update User in Zendesk",
+  "description": "Updates an existing user's information in Zendesk by user ID.",
+  "category": "api-integration",
+  "app": "zendesk",
+  "appName": "Zendesk",
+  "icon": "👤",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": ["zendesk", "user", "update", "support", "helpdesk", "customer"],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Update customer contact information",
+    "Modify user organization assignment",
+    "Update user tags and custom fields"
+  ],
+  "requiredCredentials": ["HTTP Header Auth (API Token)"],
+  "documentationUrl": "https://developer.zendesk.com/api-reference/ticketing/users/users/#update-user",
+  "platforms": {
+    "n8n": "./node.json"
+  }
+}

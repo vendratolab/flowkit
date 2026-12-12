@@ -1,0 +1,32 @@
+{
+  "id": "ghl-voice-ai-delete-action",
+  "name": "Voice AI - Delete Action",
+  "description": "Permanently removes an action from a voice AI agent.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "🗑️",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "voice-ai",
+    "action",
+    "delete"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Remove actions",
+    "Delete action configuration"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel Private Token"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/voice-ai/voice-ai-delete-action"
+}

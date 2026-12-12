@@ -1,0 +1,370 @@
+---
+import GuideLayout from '../../layouts/GuideLayout.astro';
+
+export const guide = {
+  title: "Read your first API response",
+  description: "Follow a request from its endpoint and headers to the fields you need in the JSON response.",
+  topic: "APIs",
+  order: 6,
+};
+---
+
+<GuideLayout title={guide.title} description={guide.description} datePublished="2025-01-03">
+  <h2>What is an API?</h2>
+
+  <p>
+    API stands for Application Programming Interface. Think of it as a waiter in a restaurant:
+  </p>
+
+  <ul>
+    <li>You (the customer) don't go into the kitchen yourself</li>
+    <li>Instead, you tell the waiter what you want</li>
+    <li>The waiter takes your order to the kitchen</li>
+    <li>The kitchen prepares your food</li>
+    <li>The waiter brings back your order</li>
+  </ul>
+
+  <p>
+    An API works the same way: it's the messenger that takes your request to a system, and then brings back the response.
+  </p>
+
+  <div class="highlight-box">
+    <strong>Real-world example:</strong> When you use a weather app, it doesn't have weather stations everywhere. Instead, it uses an API to ask a weather service "What's the weather in New York?" and gets back the forecast.
+  </div>
+
+  <h2>The Building Blocks of APIs</h2>
+
+  <h3>Endpoints</h3>
+
+  <p>
+    An endpoint is a specific URL where you send your request. It's like a specific window at a government office - each window handles different services.
+  </p>
+
+  <div class="step-box">
+    <strong>Examples of endpoints:</strong>
+    <ul>
+      <li><code class="inline">https://api.example.com/users</code> - Get or create users</li>
+      <li><code class="inline">https://api.example.com/orders</code> - Get or create orders</li>
+      <li><code class="inline">https://api.example.com/products/123</code> - Get a specific product</li>
+    </ul>
+  </div>
+
+  <h3>HTTP Methods</h3>
+
+  <p>
+    Methods tell the API what action you want to perform. There are four main ones:
+  </p>
+
+  <ul>
+    <li><strong>GET:</strong> Retrieve data (like reading a book)</li>
+    <li><strong>POST:</strong> Create new data (like writing a new entry)</li>
+    <li><strong>PUT/PATCH:</strong> Update existing data (like editing a document)</li>
+    <li><strong>DELETE:</strong> Remove data (like throwing something away)</li>
+  </ul>
+
+  <div class="highlight-box">
+    <strong>Memory trick:</strong> Think CRUD - Create (POST), Read (GET), Update (PUT), Delete (DELETE)
+  </div>
+
+  <h3>Headers</h3>
+
+  <p>
+    Headers are extra information sent with your request. The most common ones are:
+  </p>
+
+  <ul>
+    <li><strong>Authorization:</strong> Your credentials to prove you're allowed access</li>
+    <li><strong>Content-Type:</strong> The format of data you're sending (usually "application/json")</li>
+    <li><strong>Accept:</strong> The format you want the response in</li>
+  </ul>
+
+  <h3>Request Body</h3>
+
+  <p>
+    When creating or updating data, you send the details in the request body. This is usually formatted as JSON:
+  </p>
+
+  <div class="code-example">
+    <strong>Example JSON body:</strong>
+    <code>{`{
+  "name": "John Smith",
+  "email": "john@example.com",
+  "phone": "555-1234"
+}`}</code>
+  </div>
+
+  <h3>Responses</h3>
+
+  <p>
+    After sending a request, you get a response containing:
+  </p>
+
+  <ul>
+    <li><strong>Status code:</strong> A number indicating success or failure</li>
+    <li><strong>Body:</strong> The data you requested (or error details)</li>
+  </ul>
+
+  <div class="step-box">
+    <strong>Common status codes:</strong>
+    <ul>
+      <li><strong>200:</strong> Success - everything worked!</li>
+      <li><strong>201:</strong> Created - new resource was created</li>
+      <li><strong>400:</strong> Bad Request - your request had errors</li>
+      <li><strong>401:</strong> Unauthorized - invalid or missing credentials</li>
+      <li><strong>404:</strong> Not Found - the resource doesn't exist</li>
+      <li><strong>500:</strong> Server Error - something broke on their end</li>
+    </ul>
+  </div>
+
+  <h2>Authentication Explained</h2>
+
+  <p>
+    Most APIs require authentication - proof that you're allowed to use them. Here are the common methods:
+  </p>
+
+  <h3>API Keys</h3>
+
+  <p>
+    The simplest method. You get a unique key (like a password) and include it with every request.
+  </p>
+
+  <div class="step-box">
+    <strong>How to use API keys:</strong>
+    <ul>
+      <li>Find your API key in the service's settings or developer portal</li>
+      <li>Check which header the service expects. For bearer authentication, the format is <code class="inline">Authorization: Bearer YOUR_TOKEN</code>.</li>
+      <li>Store credentials in your platform’s credential manager. Leave secrets out of shared URLs and exports.</li>
+    </ul>
+  </div>
+
+  <h3>OAuth 2.0</h3>
+
+  <p>
+    OAuth lets a user authorize access to selected data without sharing a password with the workflow. A common authorization flow has four steps.
+  </p>
+
+  <ol>
+    <li>Redirecting to the service's login page</li>
+    <li>User grants permission to your app</li>
+    <li>You receive an access token</li>
+    <li>Use the token for requests</li>
+  </ol>
+
+  <p>
+    Most automation platforms handle OAuth automatically - you just click "Connect" and log in.
+  </p>
+
+  <h3>Basic Authentication</h3>
+
+  <p>
+    Uses a username and password, encoded and sent with each request. Less common these days but still used by some services.
+  </p>
+
+  <h2>Making Your First API Call</h2>
+
+  <p>
+    Let's walk through a practical example using a free, public API.
+  </p>
+
+  <h3>Step 1: Read the Documentation</h3>
+
+  <p>
+    Every API has documentation (often called "docs") that explains:
+  </p>
+
+  <ul>
+    <li>Available endpoints and what they do</li>
+    <li>Required parameters for each endpoint</li>
+    <li>Authentication requirements</li>
+    <li>Example requests and responses</li>
+  </ul>
+
+  <div class="highlight-box">
+    <strong>Tip:</strong> Look for "Getting Started" or "Quick Start" sections in API docs. They're designed to get you up and running quickly.
+  </div>
+
+  <h3>Step 2: Set Up in Your Automation Tool</h3>
+
+  <p>
+    In n8n, BuildShip, or Make.com, use an HTTP Request node/module:
+  </p>
+
+  <div class="step-box">
+    <ol>
+      <li>Add an HTTP Request node to your workflow</li>
+      <li>Set the method (GET, POST, etc.)</li>
+      <li>Enter the endpoint URL</li>
+      <li>Add any required headers (especially authentication)</li>
+      <li>If POST/PUT, add the request body</li>
+    </ol>
+  </div>
+
+  <h3>Step 3: Test and Debug</h3>
+
+  <p>
+    Run your node and check the response:
+  </p>
+
+  <ul>
+    <li><strong>Success (200-299)?</strong> Great! Check the response data.</li>
+    <li><strong>401 Unauthorized?</strong> Check your API key or authentication.</li>
+    <li><strong>400 Bad Request?</strong> Check your parameters and request body.</li>
+    <li><strong>404 Not Found?</strong> Verify the endpoint URL.</li>
+    <li><strong>500 Error?</strong> The service might be having issues. Try again later.</li>
+  </ul>
+
+  <h2>Understanding JSON</h2>
+
+  <p>
+    JSON (JavaScript Object Notation) is the language APIs speak. It's actually quite readable:
+  </p>
+
+  <div class="code-example">
+    <strong>JSON example:</strong>
+    <code>{`{
+  "customer": {
+    "name": "Jane Doe",
+    "email": "jane@example.com",
+    "orders": [
+      { "id": 1, "product": "Widget", "quantity": 5 },
+      { "id": 2, "product": "Gadget", "quantity": 2 }
+    ],
+    "active": true
+  }
+}`}</code>
+  </div>
+
+  <div class="step-box">
+    <strong>JSON building blocks:</strong>
+    <ul>
+      <li><strong>Objects:</strong> Curly braces <code class="inline">{`{}`}</code> contain key-value pairs</li>
+      <li><strong>Arrays:</strong> Square brackets <code class="inline">[]</code> contain lists of items</li>
+      <li><strong>Strings:</strong> Text in quotes like <code class="inline">"hello"</code></li>
+      <li><strong>Numbers:</strong> Plain numbers like <code class="inline">42</code> or <code class="inline">3.14</code></li>
+      <li><strong>Booleans:</strong> <code class="inline">true</code> or <code class="inline">false</code></li>
+      <li><strong>Null:</strong> Represents "nothing" or "empty"</li>
+    </ul>
+  </div>
+
+  <h2>Working with API Responses</h2>
+
+  <p>
+    Once you get data from an API, you need to extract the parts you need:
+  </p>
+
+  <h3>Dot Notation</h3>
+
+  <p>
+    Access nested data using dots. For the example above:
+  </p>
+
+  <ul>
+    <li><code class="inline">customer.name</code> → "Jane Doe"</li>
+    <li><code class="inline">customer.orders[0].product</code> → "Widget"</li>
+    <li><code class="inline">customer.orders.length</code> → 2</li>
+  </ul>
+
+  <h3>In Automation Tools</h3>
+
+  <p>
+    Each platform has its own way to reference response data:
+  </p>
+
+  <ul>
+    <li><strong>n8n:</strong> Use expressions like <code class="inline">{`{{ $json.customer.name }}`}</code></li>
+    <li><strong>Make.com:</strong> Map fields from previous modules</li>
+    <li><strong>BuildShip:</strong> Use the data panel to select values</li>
+  </ul>
+
+  <h2>Common Integration Patterns</h2>
+
+  <h3>1. Fetch and Store</h3>
+
+  <p>
+    Get data from one API and save it to another:
+  </p>
+
+  <div class="step-box">
+    <ol>
+      <li>GET data from source API</li>
+      <li>Transform if needed</li>
+      <li>POST to destination API</li>
+    </ol>
+    <p><strong>Example:</strong> Get new orders from Shopify, create records in Airtable</p>
+  </div>
+
+  <h3>2. Webhook Receiver</h3>
+
+  <p>
+    Instead of constantly checking for new data, let the service tell you when something happens:
+  </p>
+
+  <div class="step-box">
+    <ol>
+      <li>Set up a webhook endpoint in your automation tool</li>
+      <li>Register the URL with the source service</li>
+      <li>Receive instant notifications when events occur</li>
+    </ol>
+    <p><strong>Example:</strong> Stripe sends payment notifications to your workflow</p>
+  </div>
+
+  <h3>3. Data Enrichment</h3>
+
+  <p>
+    Add information to existing data using APIs:
+  </p>
+
+  <div class="step-box">
+    <ol>
+      <li>Receive incoming data (e.g., email address)</li>
+      <li>Call enrichment API (e.g., Clearbit)</li>
+      <li>Combine original data with new information</li>
+      <li>Send to destination</li>
+    </ol>
+    <p><strong>Example:</strong> Enrich lead emails with company information</p>
+  </div>
+
+  <h2>Troubleshooting Common Issues</h2>
+
+  <h3>CORS Errors</h3>
+
+  <p>
+    If you see "CORS" errors in browser-based tools, it's a security restriction. Use server-side tools (like n8n, BuildShip, Make.com) instead of browser-based requests.
+  </p>
+
+  <h3>Rate Limiting</h3>
+
+  <p>
+    APIs limit how many requests you can make. If you're hitting limits:
+  </p>
+
+  <ul>
+    <li>Slow down your requests</li>
+    <li>Cache responses when possible</li>
+    <li>Upgrade your API plan if needed</li>
+  </ul>
+
+  <h3>Data Format Issues</h3>
+
+  <p>
+    If requests fail with format errors:
+  </p>
+
+  <ul>
+    <li>Ensure Content-Type header is correct</li>
+    <li>Check for required fields in the body</li>
+    <li>Validate JSON syntax (no trailing commas!)</li>
+  </ul>
+
+  <h2>Adapt a FlowKit node</h2>
+  <ol>
+    <li>Choose the action and platform in the node library.</li>
+    <li>Compare the method, endpoint, headers and required fields with the service documentation.</li>
+    <li>Replace the sample values and connect a test account through the credential manager.</li>
+    <li>Run a sample request and inspect the response before relying on the output.</li>
+  </ol>
+
+  <div class="cta-center">
+    <a href="/nodes/" class="button">Browse API Integrations</a>
+  </div>
+</GuideLayout>

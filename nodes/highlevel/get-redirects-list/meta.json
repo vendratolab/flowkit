@@ -1,0 +1,34 @@
+{
+  "id": "ghl-get-redirects-list",
+  "name": "Get Redirects List",
+  "description": "Fetch list of all URL redirects based on query parameters. Retrieve all redirect rules with pagination.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "📋",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "redirects",
+    "urls",
+    "list",
+    "crm"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "List all redirects",
+    "Audit redirect rules",
+    "Export redirect configuration"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2 API"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/links/get-redirects-list"
+}

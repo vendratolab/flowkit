@@ -1,0 +1,55 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 🛍️ Update Shopify Customer\n\nUpdates an existing customer in your Shopify store.\n\n**Required Input:**\n- `shopDomain`: Your Shopify store domain\n- `customerId`: The customer ID to update\n\n**Optional Fields (only include what you want to change):**\n- `email`: New email address\n- `first_name`: New first name\n- `last_name`: New last name\n- `phone`: New phone number\n- `tags`: New comma-separated tags\n- `note`: New internal note\n- `accepts_marketing`: Marketing opt-in\n\n**Setup:**\n1. Create HTTP Header Auth credential\n2. Set header name: X-Shopify-Access-Token\n3. Set header value: Your Shopify access token\n\n**Output:**\nUpdated customer object",
+        "height": 238,
+        "width": 389,
+        "color": 4
+      },
+      "id": "sticky-shopify-update-customer-001",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [96, 332]
+    },
+    {
+      "parameters": {
+        "method": "PUT",
+        "url": "=https://{{ $json.shopDomain }}/admin/api/2024-01/customers/{{ $json.customerId }}.json",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Shopify-Access-Token",
+              "value": "={{ $credentials.accessToken }}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"customer\": {\n    \"id\": {{ $json.customerId }},\n    \"email\": \"{{ $json.email || '' }}\",\n    \"first_name\": \"{{ $json.first_name || '' }}\",\n    \"last_name\": \"{{ $json.last_name || '' }}\",\n    \"phone\": \"{{ $json.phone || '' }}\",\n    \"tags\": \"{{ $json.tags || '' }}\",\n    \"note\": \"{{ $json.note || '' }}\"\n  }\n}",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "shopify-update-customer-001",
+      "name": "Update Customer",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [368, 400]
+    }
+  ],
+  "connections": {},
+  "pinData": {}
+}

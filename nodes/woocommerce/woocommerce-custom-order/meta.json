@@ -1,0 +1,33 @@
+{
+  "id": "woocommerce-custom-order",
+  "name": "WooCommerce - Create Order with Line Items",
+  "description": "Create WooCommerce orders with custom line items, meta data, and fees using REST API. More control than standard WooCommerce node.",
+  "category": "api-integration",
+  "app": "woocommerce",
+  "appName": "WooCommerce",
+  "icon": "🛒",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "woocommerce",
+    "ecommerce",
+    "orders",
+    "wordpress",
+    "custom-api"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Create orders from external sales channels",
+    "Process bulk orders with custom fees",
+    "Integrate point-of-sale systems with WooCommerce"
+  ],
+  "requiredCredentials": [
+    "WooCommerce API Key"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  }
+}

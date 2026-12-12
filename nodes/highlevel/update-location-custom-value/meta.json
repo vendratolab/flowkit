@@ -1,0 +1,34 @@
+{
+  "id": "ghl-update-location-custom-value",
+  "name": "Update Location Custom Value",
+  "description": "Updates an existing location custom value.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "✏️",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "locations",
+    "custom-values",
+    "update",
+    "crm"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Modify value data",
+    "Update custom attributes",
+    "Change stored values"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2 API"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/locations/update-location-custom-value"
+}

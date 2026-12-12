@@ -1,0 +1,39 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 📚 Get Modules from Zoho CRM\n\n**Usage:**\nRetrieve a list of all available modules in your Zoho CRM account.\n\n**No Required Input:**\nThis node fetches all modules without parameters.\n\n**Returns for each module:**\n- `api_name`: API name to use in other nodes\n- `module_name`: Display name\n- `singular_label`, `plural_label`\n- `viewable`, `creatable`, `editable`, `deletable`\n- `custom_module`: Whether it's a custom module\n\n**Common Modules:**\n- Leads, Contacts, Accounts, Deals\n- Tasks, Events, Calls\n- Products, Quotes, Invoices\n- Campaigns, Solutions, Cases\n\n**Setup:**\n1. Configure Zoho OAuth2 credentials\n2. Execute to get module list\n\n**Output:**\nReturns array of all available modules with metadata",
+        "height": 238,
+        "width": 389,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [96, 332],
+      "typeVersion": 1,
+      "id": "sticky-zoho-crm-get-modules",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "https://www.zohoapis.com/crm/v8/settings/modules",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "oAuth2Api",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "node-zoho-crm-get-modules",
+      "name": "Get Zoho CRM Modules",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [368, 400]
+    }
+  ],
+  "connections": {},
+  "pinData": {}
+}

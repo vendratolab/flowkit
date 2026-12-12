@@ -1,0 +1,34 @@
+{
+  "id": "ghl-delete-contact",
+  "name": "GoHighLevel - Delete Contact",
+  "description": "Remove contacts from HighLevel CRM by contact ID. Delete contacts for cleanup, GDPR compliance, or data management workflows.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "🗑️",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "crm",
+    "contacts",
+    "delete",
+    "gdpr"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Remove contacts for GDPR compliance automatically",
+    "Delete duplicate or invalid contacts",
+    "Clean up contact database based on criteria"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/contacts/delete-contact"
+}

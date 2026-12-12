@@ -1,0 +1,51 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 🔀 Upsert Record in Zoho CRM\n\n**Usage:**\nInsert a new record or update existing one based on duplicate check fields.\n\n**Required Input:**\n- `module`: Module API name (Leads, Contacts, etc.)\n- `recordData`: Object with field values\n\n**Optional Fields:**\n- `duplicate_check_fields`: Array of field names to check for duplicates (e.g., [\"Email\", \"Phone\"])\n- `trigger`: Automations to trigger\n\n**Example:**\n```json\n{\n  \"module\": \"Leads\",\n  \"recordData\": {\n    \"Last_Name\": \"Smith\",\n    \"Email\": \"smith@example.com\"\n  },\n  \"duplicate_check_fields\": [\"Email\"]\n}\n```\n\n**Setup:**\n1. Configure Zoho OAuth2 credentials\n2. If record with matching duplicate field exists, it updates; otherwise creates new\n\n**Output:**\nReturns record ID and status (created/updated)",
+        "height": 238,
+        "width": 389,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [96, 332],
+      "typeVersion": 1,
+      "id": "sticky-zoho-crm-upsert-record",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://www.zohoapis.com/crm/v8/{{ $json.module }}/upsert",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "oAuth2Api",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"data\": [\n    {{ JSON.stringify($json.recordData) }}\n  ],\n  \"duplicate_check_fields\": {{ JSON.stringify($json.duplicate_check_fields || [\"Email\"]) }},\n  \"trigger\": {{ JSON.stringify($json.trigger || [\"workflow\"]) }}\n}",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "node-zoho-crm-upsert-record",
+      "name": "Upsert Zoho CRM Record",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [368, 400]
+    }
+  ],
+  "connections": {},
+  "pinData": {}
+}

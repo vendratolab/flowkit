@@ -1,0 +1,34 @@
+{
+  "id": "ghl-bulk-business-contacts",
+  "name": "Bulk Add/Remove Contacts From Business",
+  "description": "Adds or removes multiple contacts from a business. Pass null businessId to remove businessId from contacts.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "🏢",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "contacts",
+    "business",
+    "bulk",
+    "crm"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Assign contacts to businesses",
+    "Bulk business contact management",
+    "Reorganize business contacts"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2 API"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/contacts/bulk-business-contacts"
+}

@@ -1,0 +1,35 @@
+{
+  "id": "airtable-list-webhook-payloads",
+  "name": "List Webhook Payloads from Airtable",
+  "description": "Retrieve pending webhook payloads for an Airtable webhook. Use this to fetch missed notifications or poll for changes.",
+  "category": "api-integration",
+  "app": "airtable",
+  "appName": "Airtable",
+  "icon": "📬",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "airtable",
+    "database",
+    "webhook",
+    "payloads",
+    "polling",
+    "api"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Fetch missed webhook notifications",
+    "Poll for changes without webhook endpoint",
+    "Retrieve historical changes"
+  ],
+  "requiredCredentials": [
+    "HTTP Header Auth"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://airtable.com/developers/web/api/list-webhook-payloads"
+}

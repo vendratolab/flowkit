@@ -1,0 +1,33 @@
+{
+  "id": "ghl-create-custom-field",
+  "name": "Create Custom Field",
+  "description": "Creates a new custom field with specific data type: text, numeric, selection, date/time, or signature.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "➕",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "custom-fields",
+    "create",
+    "crm"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Add custom data fields",
+    "Create new field types",
+    "Extend object properties"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2 API"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/custom-fields/create-custom-field"
+}

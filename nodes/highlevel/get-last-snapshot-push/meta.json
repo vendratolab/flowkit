@@ -1,0 +1,34 @@
+{
+  "id": "ghl-get-last-snapshot-push",
+  "name": "Get Last Snapshot Push",
+  "description": "Retrieves the latest snapshot push status for a specific location.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "🔄",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "snapshots",
+    "status",
+    "monitoring",
+    "crm"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Check snapshot deployment status",
+    "Monitor push progress",
+    "View completed and pending assets"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2 API (Agency-Access)"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/snapshots/get-last-snapshot-push"
+}

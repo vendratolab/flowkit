@@ -1,0 +1,45 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 🟠 Update Deal in HubSpot\n\n**Usage:**\nUpdate an existing HubSpot deal by deal ID, changing stage or amount.\n\n**Required Input:**\n- `dealId`: HubSpot deal ID to update\n- `dealStage`: New pipeline stage ID (e.g. \"closedwon\")\n- `amount`: Updated deal value (as string)\n\n**Setup:**\n1. Create HTTP Header Auth credential\n2. Set Name: `Authorization`\n3. Set Value: `Bearer YOUR_HUBSPOT_ACCESS_TOKEN`\n\n**Output:**\nReturns updated deal object with current properties",
+        "height": 238,
+        "width": 389,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [96, 332],
+      "typeVersion": 1,
+      "id": "sticky-hubspot-update-deal",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "method": "PATCH",
+        "url": "=https://api.hubapi.com/crm/v3/objects/deals/{{ $json.dealId }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"properties\": {\n    \"dealstage\": \"{{ $json.dealStage }}\",\n    \"amount\": \"{{ $json.amount }}\"\n  }\n}",
+        "options": {}
+      },
+      "id": "hubspot-update-deal-node",
+      "name": "Update HubSpot Deal",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [368, 400]
+    }
+  ],
+  "connections": {},
+  "pinData": {}
+}

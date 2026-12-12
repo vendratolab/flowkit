@@ -1,0 +1,30 @@
+{
+  "id": "google-sheets-append",
+  "name": "Append Row to Google Sheets",
+  "description": "Add new rows to Google Sheets with automatic formatting and data validation. Perfect for logging and data collection.",
+  "category": "data-processing",
+  "app": "google-sheets",
+  "appName": "Google Sheets",
+  "icon": "📝",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "google-sheets",
+    "spreadsheet",
+    "logging",
+    "data-collection"
+  ],
+  "nodeType": "n8n-nodes-base.googleSheets",
+  "author": "Community",
+  "useCases": [
+    "Log workflow execution results",
+    "Collect form submissions",
+    "Track metrics and KPIs"
+  ],
+  "requiredCredentials": [
+    "Google Sheets OAuth2"
+  ],
+  "platforms": {
+    "n8n": "./node.json"
+  }
+}

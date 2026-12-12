@@ -1,0 +1,34 @@
+{
+  "id": "ghl-delete-opportunity",
+  "name": "Delete Opportunity",
+  "description": "Permanently delete an opportunity from the system. This is a destructive action that cannot be undone.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "🗑️",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "opportunities",
+    "delete",
+    "pipeline",
+    "crm"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Remove invalid opportunities",
+    "Clean up pipeline",
+    "Delete test opportunities"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2 API"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/opportunities/delete-opportunity"
+}

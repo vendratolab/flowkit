@@ -1,0 +1,35 @@
+{
+  "id": "airtable-upload-attachment",
+  "name": "Upload Attachment to Airtable",
+  "description": "Upload a file attachment to an Airtable record. Supports files up to 5MB via base64 encoding.",
+  "category": "api-integration",
+  "app": "airtable",
+  "appName": "Airtable",
+  "icon": "📎",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "airtable",
+    "database",
+    "attachment",
+    "upload",
+    "file",
+    "api"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Upload images to records",
+    "Attach documents to entries",
+    "Store files in Airtable"
+  ],
+  "requiredCredentials": [
+    "HTTP Header Auth"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://airtable.com/developers/web/api/upload-attachment"
+}

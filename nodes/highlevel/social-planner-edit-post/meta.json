@@ -1,0 +1,35 @@
+{
+  "id": "ghl-social-planner-edit-post",
+  "name": "Social Planner - Edit Post",
+  "description": "Updates an existing social media post including content, media, scheduling, and targeting.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "✏️",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "social-planner",
+    "post",
+    "edit",
+    "update",
+    "social-media"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Update post content",
+    "Reschedule posts",
+    "Modify post targeting"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel Private Token"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/social-media-posting/social-planner-edit-post"
+}

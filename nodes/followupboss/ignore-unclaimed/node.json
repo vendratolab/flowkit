@@ -1,0 +1,45 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 🚫 Ignore Unclaimed Lead\n\n**Usage:**\nMark an unclaimed lead as ignored. Logs that you received but chose not to claim the lead.\n\n**Required Input:**\n- `personId`: The ID of the unclaimed lead to ignore\n\n**Setup:**\n1. Configure HTTP Basic Auth with your Follow Up Boss API key as username (leave password blank)\n2. Pass the personId of the lead to ignore\n3. Node logs the ignore event for reliability metrics\n\n**Note:**\nThis action only logs the event - it doesn't delete or modify the lead.\n\n**Output:**\nReturns empty response (HTTP 204) on success",
+        "height": 238,
+        "width": 389,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [96, 332],
+      "typeVersion": 1,
+      "id": "sticky-ignore-unclaimed-001",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.followupboss.com/v1/people/ignoreUnclaimed",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBasicAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"personId\": {{ $json.personId }}\n}",
+        "options": {}
+      },
+      "id": "node-ignore-unclaimed-001",
+      "name": "Ignore Unclaimed Lead",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [368, 400]
+    }
+  ],
+  "connections": {},
+  "pinData": {}
+}

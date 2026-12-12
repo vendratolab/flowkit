@@ -1,0 +1,31 @@
+{
+  "id": "reddit-subreddit-posts",
+  "name": "Reddit - Get Subreddit Hot Posts",
+  "description": "Fetch hot posts from any subreddit using Reddit's JSON API (no authentication required). Monitor trending content for social listening and research.",
+  "category": "data-processing",
+  "app": "reddit",
+  "appName": "Reddit",
+  "icon": "📱",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "reddit",
+    "social-media",
+    "monitoring",
+    "scraping",
+    "json-api"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Monitor brand mentions in relevant subreddits",
+    "Track trending topics for content ideas",
+    "Analyze competitor discussions"
+  ],
+  "requiredCredentials": [],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  }
+}

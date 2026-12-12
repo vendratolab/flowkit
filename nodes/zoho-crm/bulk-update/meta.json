@@ -1,0 +1,27 @@
+{
+  "id": "zoho-crm-bulk-update",
+  "name": "Bulk Update Records in Zoho CRM",
+  "description": "Update multiple records at once in any Zoho CRM module (up to 100 records)",
+  "category": "api-integration",
+  "app": "zoho-crm",
+  "appName": "Zoho CRM",
+  "icon": "📦",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": ["zoho", "crm", "bulk", "update", "batch", "mass"],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Mass update lead status",
+    "Bulk assign records to users",
+    "Batch update contact tags",
+    "Update multiple deals at once"
+  ],
+  "requiredCredentials": ["Zoho OAuth2 API"],
+  "documentationUrl": "https://www.zoho.com/crm/developer/docs/api/v8/update-records.html",
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  }
+}

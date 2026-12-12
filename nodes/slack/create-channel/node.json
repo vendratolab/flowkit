@@ -1,0 +1,45 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## ➕ Slack Create Channel\n\n**Usage:**\nCreate a new public or private channel in Slack using the conversations.create API.\n\n**Required Input:**\n- `name`: Channel name (lowercase, no spaces, max 80 chars)\n\n**Optional Fields:**\n- `is_private`: Set true for private channel (default false)\n- `team_id`: Team ID for Enterprise Grid workspaces\n\n**Setup:**\n1. Configure Slack OAuth2 credentials with `channels:manage` scope\n2. Pass the channel name (will be lowercase, hyphens for spaces)\n3. Set is_private for private channels\n\n**Output:**\nReturns created channel object with id, name, creator, etc.",
+        "height": 238,
+        "width": 389,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [96, 332],
+      "typeVersion": 1,
+      "id": "sticky-slack-create-channel-001",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://slack.com/api/conversations.create",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "oAuth2Api",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"name\": \"{{ $json.name }}\",\n  \"is_private\": false\n}",
+        "options": {}
+      },
+      "id": "slack-create-channel-001",
+      "name": "Slack Create Channel",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [368, 400]
+    }
+  ],
+  "connections": {},
+  "pinData": {}
+}

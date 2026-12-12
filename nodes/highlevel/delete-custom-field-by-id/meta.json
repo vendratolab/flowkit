@@ -1,0 +1,33 @@
+{
+  "id": "ghl-delete-custom-field-by-id",
+  "name": "Delete Custom Field By ID",
+  "description": "Deletes a custom field by ID. Warning: This removes all associated data.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "🗑️",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "custom-fields",
+    "delete",
+    "crm"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Remove unused fields",
+    "Clean up custom fields",
+    "Delete obsolete fields"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2 API"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/custom-fields/delete-custom-field-by-id"
+}

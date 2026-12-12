@@ -1,0 +1,34 @@
+{
+  "id": "ghl-get-record-by-id",
+  "name": "Get Record By ID",
+  "description": "Retrieves a standard or custom object record by ID. Supports business and custom objects.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "📄",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "records",
+    "custom-objects",
+    "business",
+    "crm"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Retrieve specific records",
+    "Fetch business records",
+    "Access custom object data"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2 API"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/objects/get-record-by-id"
+}

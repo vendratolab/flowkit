@@ -1,0 +1,48 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## ⚠️ Delete Redirect\n\n**Usage:**\nDelete a URL redirect from GoHighLevel.\n\n**Required Input:**\n- `redirectId`: Unique redirect identifier\n\n**Optional Fields:**\nNone\n\n**Setup:**\n1. Configure HTTP Header Auth with GHL Private Token\n2. Pass redirectId in incoming data\n3. Node returns deletion confirmation\n\n**⚠️ Warning:**\nThis action is PERMANENT and cannot be undone. The redirect will be immediately removed.\n\n**Output:**\nReturns success confirmation upon deletion\n\n**Credential Setup (HTTP Header Auth):**\n1. In n8n, go to Credentials → Add Credential\n2. Select \"Header Auth\"\n3. Set Name: `Authorization`\n4. Set Value: `Bearer YOUR_ACCESS_TOKEN`\n5. Get your token from GHL Settings → Integrations → Private Integrations",
+        "height": 238,
+        "width": 389,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        96,
+        332
+      ],
+      "typeVersion": 1,
+      "id": "sticky-ghl-delete-redirect",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "method": "DELETE",
+        "url": "=https://services.leadconnectorhq.com/funnels/redirects/{{ $json.redirectId }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Version",
+              "value": "2021-07-28"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "ghl-api-delete-redirect-001",
+      "name": "GHL Delete Redirect",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        368,
+        400
+      ]
+    }
+  ],
+  "connections": {},
+  "pinData": {}
+}

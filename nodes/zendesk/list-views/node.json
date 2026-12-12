@@ -1,0 +1,42 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 📋 List Views in Zendesk\n\n**Usage:**\nRetrieves all views (saved ticket filters) available to the current user.\n\n**Required Input:**\nNone - retrieves all accessible views\n\n**Optional Query Parameters:**\n- `access`: Filter by access level (personal, shared, account)\n- `active`: Filter by active status (true/false)\n- `group_id`: Filter by group\n\n**Setup:**\n1. Configure HTTP Header Auth credentials\n2. Replace `your-subdomain` with your Zendesk subdomain\n\n**Output:**\nReturns array of view objects with id, title, active status, and conditions.",
+        "height": 238,
+        "width": 389,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [96, 332],
+      "typeVersion": 1,
+      "id": "zendesk-list-views-sticky",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "https://your-subdomain.zendesk.com/api/v2/views.json",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "zendesk-list-views-node",
+      "name": "List Views in Zendesk",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [368, 400]
+    }
+  ],
+  "connections": {},
+  "pinData": {}
+}

@@ -1,0 +1,34 @@
+{
+  "id": "ghl-get-opportunity",
+  "name": "Get Opportunity",
+  "description": "Get a single opportunity by ID with complete details including pipeline, stage, contact, and monetary value.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "🎯",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "opportunities",
+    "pipeline",
+    "sales",
+    "crm"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Retrieve opportunity details",
+    "View pipeline stage",
+    "Check opportunity status"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2 API"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/opportunities/get-opportunity"
+}

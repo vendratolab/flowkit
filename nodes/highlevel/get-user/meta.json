@@ -1,0 +1,34 @@
+{
+  "id": "ghl-get-user",
+  "name": "GoHighLevel - Get User Details",
+  "description": "Retrieve user information and permissions by user ID. Access team member details for role-based workflows and assignments.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "👨",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "users",
+    "team",
+    "permissions",
+    "staff"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Lookup user details for assignment workflows",
+    "Validate user permissions before operations",
+    "Build team management interfaces"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/users/get-user"
+}

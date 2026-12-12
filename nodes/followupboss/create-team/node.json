@@ -1,0 +1,45 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## ➕ Create Team\n\n**Usage:**\nCreate a new team in Follow Up Boss.\n\n**Required Input:**\n- `name`: Team name\n- `userIds`: Array of user IDs to add as members\n\n**Optional Fields:**\n- `leaderIds`: Array of user IDs as team leaders\n\n**Setup:**\n1. Configure HTTP Basic Auth with your API key\n2. Pass team name and member user IDs\n\n**Note:**\nRequires teams feature access. Returns 403 if not available.\n\n**Output:**\nReturns created team object with id, name, userIds, leaderIds",
+        "height": 238,
+        "width": 389,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [96, 332],
+      "typeVersion": 1,
+      "id": "sticky-create-team-001",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.followupboss.com/v1/teams",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBasicAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"name\": \"{{ $json.name }}\",\n  \"userIds\": {{ JSON.stringify($json.userIds || []) }},\n  \"leaderIds\": {{ JSON.stringify($json.leaderIds || []) }}\n}",
+        "options": {}
+      },
+      "id": "node-create-team-001",
+      "name": "Create Team",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [368, 400]
+    }
+  ],
+  "connections": {},
+  "pinData": {}
+}

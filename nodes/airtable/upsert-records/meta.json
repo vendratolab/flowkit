@@ -1,0 +1,35 @@
+{
+  "id": "airtable-upsert-records",
+  "name": "Upsert Records in Airtable",
+  "description": "Create or update records in Airtable based on matching field values. If a record matches, it's updated; otherwise, a new record is created.",
+  "category": "api-integration",
+  "app": "airtable",
+  "appName": "Airtable",
+  "icon": "🔄",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "airtable",
+    "database",
+    "records",
+    "upsert",
+    "sync",
+    "api"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Sync data without duplicates",
+    "Update existing or create new records",
+    "Maintain data consistency across systems"
+  ],
+  "requiredCredentials": [
+    "HTTP Header Auth"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://airtable.com/developers/web/api/update-multiple-records"
+}

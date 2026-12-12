@@ -1,0 +1,55 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 🛍️ Update Shopify Product\n\nUpdates an existing product in your Shopify store.\n\n**Required Input:**\n- `shopDomain`: Your Shopify store domain\n- `productId`: The product ID to update\n\n**Optional Fields (only include what you want to change):**\n- `title`: New product title\n- `body_html`: New description (HTML)\n- `vendor`: New vendor\n- `product_type`: New product type\n- `status`: draft, active, archived\n- `tags`: New comma-separated tags\n\n**Setup:**\n1. Create HTTP Header Auth credential\n2. Set header name: X-Shopify-Access-Token\n3. Set header value: Your Shopify access token\n\n**Output:**\nUpdated product object",
+        "height": 238,
+        "width": 389,
+        "color": 4
+      },
+      "id": "sticky-shopify-update-product-001",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [96, 332]
+    },
+    {
+      "parameters": {
+        "method": "PUT",
+        "url": "=https://{{ $json.shopDomain }}/admin/api/2024-01/products/{{ $json.productId }}.json",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Shopify-Access-Token",
+              "value": "={{ $credentials.accessToken }}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"product\": {\n    \"id\": {{ $json.productId }},\n    \"title\": \"{{ $json.title }}\",\n    \"body_html\": \"{{ $json.body_html || '' }}\",\n    \"vendor\": \"{{ $json.vendor || '' }}\",\n    \"product_type\": \"{{ $json.product_type || '' }}\",\n    \"status\": \"{{ $json.status || 'active' }}\",\n    \"tags\": \"{{ $json.tags || '' }}\"\n  }\n}",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "shopify-update-product-001",
+      "name": "Update Product",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [368, 400]
+    }
+  ],
+  "connections": {},
+  "pinData": {}
+}

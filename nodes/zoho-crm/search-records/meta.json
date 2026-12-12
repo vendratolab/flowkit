@@ -1,0 +1,27 @@
+{
+  "id": "zoho-crm-search-records",
+  "name": "Search Records in Zoho CRM (COQL)",
+  "description": "Search and query records from Zoho CRM using COQL (CRM Object Query Language)",
+  "category": "api-integration",
+  "app": "zoho-crm",
+  "appName": "Zoho CRM",
+  "icon": "🔍",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": ["zoho", "crm", "search", "query", "coql", "filter"],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Search contacts by email or name",
+    "Find leads matching specific criteria",
+    "Query deals by stage or amount",
+    "Filter accounts by industry"
+  ],
+  "requiredCredentials": ["Zoho OAuth2 API"],
+  "documentationUrl": "https://www.zoho.com/crm/developer/docs/api/v8/Get-Records-through-COQL-Query.html",
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  }
+}

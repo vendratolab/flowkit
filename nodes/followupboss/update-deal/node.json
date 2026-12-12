@@ -1,0 +1,45 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## ✏️ Update Deal\n\n**Usage:**\nUpdate an existing deal in Follow Up Boss.\n\n**Required Input:**\n- `dealId`: The ID of the deal to update\n\n**Optional Fields:**\n- `name`: Deal name\n- `stageId`: Move to new stage\n- `description`: Deal description\n- `price`: Deal value\n- `projectedCloseDate`: Expected close date\n- `peopleIds`: Array of person IDs\n- `userIds`: Array of user IDs\n\n**Setup:**\n1. Configure HTTP Basic Auth with your API key\n2. Pass dealId and fields to update\n\n**Output:**\nReturns updated deal object",
+        "height": 238,
+        "width": 389,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [96, 332],
+      "typeVersion": 1,
+      "id": "sticky-update-deal-001",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "method": "PUT",
+        "url": "=https://api.followupboss.com/v1/deals/{{ $json.dealId }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBasicAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"name\": \"{{ $json.name }}\",\n  \"stageId\": {{ $json.stageId || 'null' }},\n  \"description\": \"{{ $json.description || '' }}\",\n  \"price\": {{ $json.price || 0 }},\n  \"projectedCloseDate\": \"{{ $json.projectedCloseDate || '' }}\"\n}",
+        "options": {}
+      },
+      "id": "node-update-deal-001",
+      "name": "Update Deal",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [368, 400]
+    }
+  ],
+  "connections": {},
+  "pinData": {}
+}

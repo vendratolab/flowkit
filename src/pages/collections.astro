@@ -1,0 +1,8 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Library from '../components/Library.astro';
+const intro = 'Your bookmarked skills, nodes and workflows are stored in this browser. Export the list to keep a copy of their links.';
+---
+<BaseLayout title="Saved resources | FlowKit" description={intro}>
+  <Library title="Saved" collection intro={intro}/>
+</BaseLayout>

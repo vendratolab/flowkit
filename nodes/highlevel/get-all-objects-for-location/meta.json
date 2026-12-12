@@ -1,0 +1,34 @@
+{
+  "id": "ghl-get-all-objects-for-location",
+  "name": "Get All Objects for Location",
+  "description": "Retrieves all objects for a specific location including contact, opportunity, business, and custom objects.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "📚",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "objects",
+    "location",
+    "custom-objects",
+    "crm"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "List all objects for a location",
+    "Inventory custom objects",
+    "Discover available object types"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2 API"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/locations/get-all-objects-for-location"
+}

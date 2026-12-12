@@ -1,0 +1,51 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## ▶️ Agent Studio - Execute Agent\n\n**Usage:**\nExecute a specified agent and receive non-streaming JSON response.\n\n**Required Input:**\n- `agentId`: The agent ID to execute\n- `locationId`: The location ID (required in request body)\n- `input`: Input data/prompt for the agent\n\n**Optional Fields:**\n- `context`: Additional context for execution\n- `variables`: Variables to pass to the agent\n\n**Setup:**\n1. Configure GoHighLevel OAuth2 credentials\n2. Pass agentId, locationId, and input\n3. Node executes agent and waits for completion\n4. Returns complete agent output\n\n**Note:**\nThe agent must be in active status and belong to the specified location.\n\n**Output:**\nReturns complete non-streaming JSON response with agent output, execution details, and metadata\n\n**Credential Setup (HTTP Header Auth):**\n1. In n8n, go to Credentials → Add Credential\n2. Select \"Header Auth\"\n3. Set Name: `Authorization`\n4. Set Value: `Bearer YOUR_ACCESS_TOKEN`\n5. Get your token from GHL Settings → Integrations → Private Integrations",
+        "height": 238,
+        "width": 389,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        96,
+        332
+      ],
+      "typeVersion": 1,
+      "id": "sticky-ghl-agent-studio-execute-agent",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://services.leadconnectorhq.com/agent-studio/agents/{{ $json.agentId }}/execute",
+        "authentication": "genericCredentialType",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Version",
+              "value": "2021-07-28"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"locationId\": \"{{ $json.locationId }}\",\n  \"input\": \"{{ $json.input }}\",\n  \"context\": {{ JSON.stringify($json.context || {}) }},\n  \"variables\": {{ JSON.stringify($json.variables || {}) }}\n}",
+        "options": {},
+        "genericAuthType": "httpHeaderAuth"
+      },
+      "id": "ghl-agent-studio-execute-agent-001",
+      "name": "GHL Agent Studio - Execute Agent",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        368,
+        400
+      ]
+    }
+  ],
+  "connections": {},
+  "pinData": {}
+}

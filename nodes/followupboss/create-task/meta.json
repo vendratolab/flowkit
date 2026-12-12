@@ -1,0 +1,34 @@
+{
+  "id": "followupboss-create-task",
+  "name": "Create Task",
+  "description": "Create a task or to-do item for a contact in Follow Up Boss",
+  "category": "api-integration",
+  "app": "followupboss",
+  "appName": "Follow Up Boss",
+  "icon": "📊",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "followupboss",
+    "crm",
+    "tasks",
+    "to-do",
+    "reminders",
+    "real-estate"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Create follow-up tasks automatically",
+    "Schedule reminders for contact outreach",
+    "Generate tasks from workflow triggers",
+    "Assign tasks to team members"
+  ],
+  "requiredCredentials": [
+    "HTTP Basic Auth (API Key)"
+  ],
+  "platforms": {
+    "n8n": "./node.json"
+  },
+  "documentationUrl": "https://docs.followupboss.com/reference/tasks-post"
+}

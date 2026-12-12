@@ -1,0 +1,34 @@
+{
+  "id": "ghl-get-crawling-status",
+  "name": "Web Crawler - Get Crawling Status",
+  "description": "Check the status of the latest web crawling operation including progress and errors.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "⏱️",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "web-crawler",
+    "knowledge-base",
+    "ai",
+    "status"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Monitor crawl progress",
+    "Check crawl status",
+    "Verify crawling completion"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/conversations/get-crawling-status"
+}

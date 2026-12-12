@@ -1,0 +1,24 @@
+{
+  "id": "zendesk-list-ticket-comments",
+  "name": "List Ticket Comments in Zendesk",
+  "description": "Retrieves all comments (conversation history) for a specific ticket in Zendesk.",
+  "category": "api-integration",
+  "app": "zendesk",
+  "appName": "Zendesk",
+  "icon": "💬",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": ["zendesk", "ticket", "comments", "conversation", "support", "helpdesk", "list"],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Get ticket conversation history",
+    "Export ticket comments for analysis",
+    "Build ticket detail views"
+  ],
+  "requiredCredentials": ["HTTP Header Auth (API Token)"],
+  "documentationUrl": "https://developer.zendesk.com/api-reference/ticketing/tickets/ticket_comments/#list-comments",
+  "platforms": {
+    "n8n": "./node.json"
+  }
+}

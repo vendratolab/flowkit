@@ -1,0 +1,33 @@
+{
+  "id": "followupboss-create-event",
+  "name": "Create Event",
+  "description": "Create or update a contact with event tracking in Follow Up Boss (recommended method for adding contacts)",
+  "category": "api-integration",
+  "app": "followupboss",
+  "appName": "Follow Up Boss",
+  "icon": "📊",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "followupboss",
+    "crm",
+    "contacts",
+    "events",
+    "real-estate"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Add new leads from website forms",
+    "Track contact activity and events",
+    "Import contacts from external sources",
+    "Log property inquiries and interactions"
+  ],
+  "requiredCredentials": [
+    "HTTP Basic Auth (API Key)"
+  ],
+  "platforms": {
+    "n8n": "./node.json"
+  },
+  "documentationUrl": "https://docs.followupboss.com/reference/events-post"
+}

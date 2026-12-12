@@ -1,0 +1,42 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 🔄 Refresh Webhook in Airtable\n\n**Usage:**\nExtend the expiration time of an Airtable webhook.\n\n**Required Input:**\n- `baseId`: Your Airtable base ID (starts with 'app')\n- `webhookId`: Webhook ID (starts with 'ach')\n\n**Important:**\n- Webhooks expire after 7 days by default\n- Call this endpoint periodically to keep webhooks active\n- Recommended: Schedule refresh every 6 days\n\n**Setup:**\n1. Create HTTP Header Auth credential\n2. Set Name: `Authorization`\n3. Set Value: `Bearer YOUR_PERSONAL_ACCESS_TOKEN`\n4. Ensure token has `webhook:manage` scope\n\n**Output:**\nReturns new expiration time:\n```json\n{\n  \"expirationTime\": \"2024-01-15T00:00:00.000Z\"\n}\n```",
+        "height": 238,
+        "width": 389,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [96, 332],
+      "typeVersion": 1,
+      "id": "sticky-airtable-refresh-webhook",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://api.airtable.com/v0/bases/{{ $json.baseId }}/webhooks/{{ $json.webhookId }}/refresh",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "airtable-refresh-webhook-node",
+      "name": "Refresh Airtable Webhook",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [368, 400]
+    }
+  ],
+  "connections": {},
+  "pinData": {}
+}

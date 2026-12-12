@@ -1,0 +1,34 @@
+{
+  "id": "ghl-update-price-by-id",
+  "name": "Update Price by ID for Product",
+  "description": "Modifies an existing price for a product.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "💰",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "products",
+    "prices",
+    "ecommerce",
+    "crm"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Update product pricing",
+    "Modify price variants",
+    "Change pricing tiers"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2 API"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/products/update-price-by-id"
+}

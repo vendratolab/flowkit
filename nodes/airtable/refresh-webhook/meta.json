@@ -1,0 +1,35 @@
+{
+  "id": "airtable-refresh-webhook",
+  "name": "Refresh Webhook in Airtable",
+  "description": "Extend the expiration time of an Airtable webhook. Webhooks expire after 7 days and must be refreshed to continue receiving notifications.",
+  "category": "api-integration",
+  "app": "airtable",
+  "appName": "Airtable",
+  "icon": "🔄",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "airtable",
+    "database",
+    "webhook",
+    "refresh",
+    "extend",
+    "api"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Extend webhook expiration",
+    "Keep webhooks active",
+    "Maintain long-running integrations"
+  ],
+  "requiredCredentials": [
+    "HTTP Header Auth"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://airtable.com/developers/web/api/refresh-a-webhook"
+}

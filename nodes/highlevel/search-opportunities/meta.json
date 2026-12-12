@@ -1,0 +1,35 @@
+{
+  "id": "ghl-search-opportunities",
+  "name": "Search Opportunities",
+  "description": "Search opportunities based on combinations of advanced filters including location, pipeline, status, and contact.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "🔍",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "opportunities",
+    "search",
+    "filter",
+    "pipeline",
+    "crm"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Find opportunities by criteria",
+    "Filter pipeline deals",
+    "Export opportunity data"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2 API"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/opportunities/search-opportunities"
+}

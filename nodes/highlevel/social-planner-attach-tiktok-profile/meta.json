@@ -1,0 +1,35 @@
+{
+  "id": "ghl-social-planner-attach-tiktok-profile",
+  "name": "Social Planner - Attach TikTok Profile",
+  "description": "Enables TikTok profile for social posting in GoHighLevel.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "📎",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "social-planner",
+    "tiktok",
+    "profile",
+    "attach",
+    "enable"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Enable TikTok profile",
+    "Configure posting destination",
+    "Set up TikTok account"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel Private Token"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/social-media-posting/social-planner-attach-tiktok-profile"
+}

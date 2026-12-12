@@ -1,0 +1,25 @@
+{
+  "id": "notion-create-database",
+  "name": "Create Notion Database",
+  "description": "Create a new database as a subpage of a Notion page with a defined property schema.",
+  "category": "api-integration",
+  "app": "notion",
+  "appName": "Notion",
+  "icon": "📝",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": ["notion", "database", "create", "table", "schema"],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Create a new project tracking database",
+    "Set up a CRM database with custom properties",
+    "Create inventory management databases",
+    "Build dynamic databases from templates"
+  ],
+  "requiredCredentials": ["Notion API Key"],
+  "documentationUrl": "https://developers.notion.com/reference/create-a-database",
+  "platforms": {
+    "n8n": "./node.json"
+  }
+}

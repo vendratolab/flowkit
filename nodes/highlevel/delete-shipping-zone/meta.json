@@ -1,0 +1,34 @@
+{
+  "id": "ghl-delete-shipping-zone",
+  "name": "Shipping Zone - Delete",
+  "description": "Permanently delete a specific shipping zone and its associated rates.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "🗑️",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "shipping",
+    "store",
+    "zones",
+    "delete"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Remove shipping zones",
+    "Delete unused zones",
+    "Clean up zones"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/store/delete-shipping-zone"
+}

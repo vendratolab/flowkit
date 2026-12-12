@@ -1,0 +1,83 @@
+{
+  "name": "Support Ticket Router",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "support-ticket",
+        "responseMode": "onReceived"
+      },
+      "id": "webhook-1",
+      "name": "Ticket Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1.1,
+      "position": [250, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "const items = $input.all();\nreturn items.map(item => {\n  const subject = (item.json.body.subject || '').toLowerCase();\n  const message = (item.json.body.message || '').toLowerCase();\n  const combined = subject + ' ' + message;\n  let category = 'general';\n  let priority = 'normal';\n  let team = '#support-general';\n  if (combined.includes('billing') || combined.includes('payment') || combined.includes('invoice') || combined.includes('charge')) {\n    category = 'billing';\n    team = '#support-billing';\n  } else if (combined.includes('bug') || combined.includes('error') || combined.includes('broken') || combined.includes('crash')) {\n    category = 'technical';\n    team = '#support-engineering';\n    priority = 'high';\n  } else if (combined.includes('cancel') || combined.includes('refund') || combined.includes('downgrade')) {\n    category = 'retention';\n    team = '#support-retention';\n    priority = 'high';\n  } else if (combined.includes('feature') || combined.includes('request') || combined.includes('suggestion')) {\n    category = 'feature-request';\n    team = '#product-feedback';\n  }\n  if (combined.includes('urgent') || combined.includes('asap') || combined.includes('critical')) {\n    priority = 'urgent';\n  }\n  return {\n    json: {\n      ...item.json.body,\n      category,\n      priority,\n      team,\n      ticketId: 'TK-' + Date.now().toString(36).toUpperCase()\n    }\n  };\n});"
+      },
+      "id": "code-1",
+      "name": "Classify Ticket",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [470, 300]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": { "__rl": true, "mode": "list", "value": "" },
+        "sheetName": { "__rl": true, "mode": "list", "value": "" },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Ticket ID": "={{ $json.ticketId }}",
+            "Subject": "={{ $json.subject }}",
+            "Category": "={{ $json.category }}",
+            "Priority": "={{ $json.priority }}",
+            "Email": "={{ $json.email }}",
+            "Created": "={{ $now.toISO() }}"
+          }
+        }
+      },
+      "id": "sheets-1",
+      "name": "Log Ticket",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.1,
+      "position": [690, 300],
+      "credentials": { "googleSheetsOAuth2Api": { "id": "", "name": "" } }
+    },
+    {
+      "parameters": {
+        "channel": "={{ $json.team }}",
+        "text": "🎫 *New Support Ticket*\n• ID: {{ $json.ticketId }}\n• Subject: {{ $json.subject }}\n• Category: {{ $json.category }}\n• Priority: {{ $json.priority }}\n• From: {{ $json.email }}\n\n{{ $json.message?.substring(0, 300) || '' }}",
+        "otherOptions": {}
+      },
+      "id": "slack-1",
+      "name": "Notify Team",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.1,
+      "position": [910, 300],
+      "credentials": { "slackOAuth2Api": { "id": "", "name": "" } }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json.email }}",
+        "subject": "Ticket Received: {{ $json.ticketId }}",
+        "message": "Hi,\n\nWe've received your support request ({{ $json.ticketId }}).\n\nCategory: {{ $json.category }}\nPriority: {{ $json.priority }}\n\nOur team will get back to you shortly.\n\nBest,\nSupport Team"
+      },
+      "id": "email-1",
+      "name": "Confirmation Email",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [910, 500],
+      "credentials": { "smtp": { "id": "", "name": "" } }
+    }
+  ],
+  "connections": {
+    "Ticket Webhook": { "main": [[{ "node": "Classify Ticket", "type": "main", "index": 0 }]] },
+    "Classify Ticket": { "main": [[{ "node": "Log Ticket", "type": "main", "index": 0 }]] },
+    "Log Ticket": { "main": [[{ "node": "Notify Team", "type": "main", "index": 0 }, { "node": "Confirmation Email", "type": "main", "index": 0 }]] }
+  },
+  "settings": { "executionOrder": "v1" }
+}

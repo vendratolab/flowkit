@@ -1,0 +1,70 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 📱 GET Top Posts from Subreddit\n\nFetches top-rated posts from any subreddit with time period filtering.\n\n**Required Parameters:**\n- `subreddit`: Name of the subreddit (without r/ prefix)\n\n**Optional Parameters:**\n- `time`: Time period - hour, day, week, month, year, all (default: day)\n- `limit`: Number of posts to fetch (default: 25, max: 100)\n\n**No Authentication Needed:**\nUses Reddit's public JSON API.\n\n**Output:**\nReturns top posts with title, author, score, URL, and engagement metrics.",
+        "height": 238,
+        "width": 389,
+        "color": 4
+      },
+      "id": "sticky-reddit-top-001",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [96, 332]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "=https://www.reddit.com/r/{{ $json.subreddit }}/top.json?t={{ $json.time || 'day' }}&limit={{ $json.limit || 25 }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "User-Agent",
+              "value": "n8n-workflow-automation/1.0"
+            }
+          ]
+        },
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "json",
+              "fullResponse": false
+            }
+          }
+        }
+      },
+      "id": "reddit-top-001",
+      "name": "Get Reddit Top Posts",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [368, 400]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "// Extract and format Reddit post data\nconst posts = $input.item.json.data.children;\n\nconst formatted = posts.map(post => {\n  const data = post.data;\n  return {\n    title: data.title,\n    author: data.author,\n    score: data.score,\n    upvoteRatio: data.upvote_ratio,\n    url: `https://reddit.com${data.permalink}`,\n    created: new Date(data.created_utc * 1000).toISOString(),\n    numComments: data.num_comments,\n    thumbnail: data.thumbnail,\n    selftext: data.selftext || '',\n    flair: data.link_flair_text || 'None',\n    isVideo: data.is_video,\n    awards: data.total_awards_received || 0\n  };\n});\n\nreturn formatted.map(item => ({ json: item }));"
+      },
+      "id": "reddit-top-transform-001",
+      "name": "Transform Reddit Data",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [550, 400]
+    }
+  ],
+  "connections": {
+    "Get Reddit Top Posts": {
+      "main": [
+        [
+          {
+            "node": "Transform Reddit Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {}
+}

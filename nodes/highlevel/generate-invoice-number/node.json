@@ -1,0 +1,48 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 🔢 Generate Invoice Number\n\n**Usage:**\nGenerates the next sequential invoice number for a location.\n\n**Required Input:**\n- `altId`: Location ID\n- `altType`: Must be \"location\"\n\n**Setup:**\n1. Configure GoHighLevel OAuth2 or HTTP Header Auth\n2. Pass locationId as altId in query parameters\n3. Node returns next available invoice number\n\n**Output:**\nReturns: `{ \"invoiceNumber\": \"INV-0001\" }`\n\n**Credential Setup (HTTP Header Auth):**\n1. In n8n, go to Credentials → Add Credential\n2. Select \"Header Auth\"\n3. Set Name: `Authorization`\n4. Set Value: `Bearer YOUR_ACCESS_TOKEN`\n5. Get your token from GHL Settings → Integrations → Private Integrations",
+        "height": 238,
+        "width": 389,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        96,
+        332
+      ],
+      "typeVersion": 1,
+      "id": "sticky-ghl-generate-invoice-number",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "=https://services.leadconnectorhq.com/invoices/generate-invoice-number?altId={{ $json.altId }}&altType={{ $json.altType || 'location' }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Version",
+              "value": "2021-07-28"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "ghl-api-generate-invoice-number-001",
+      "name": "GHL Generate Invoice Number",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        368,
+        400
+      ]
+    }
+  ],
+  "connections": {},
+  "pinData": {}
+}

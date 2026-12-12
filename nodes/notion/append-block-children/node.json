@@ -1,0 +1,49 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 📝 Append Notion Block Children\n\n**Usage:**\nAppend new content blocks to a Notion page or block.\n\n**Required Input:**\n- `block_id`: The ID of the page or block to append to\n- `children`: Array of block objects to append\n\n**Optional Fields:**\n- `after`: Block ID to append after (default: end of page)\n\n**Example Children Array:**\n```json\n[{\n  \"type\": \"paragraph\",\n  \"paragraph\": {\n    \"rich_text\": [{\n      \"type\": \"text\",\n      \"text\": { \"content\": \"Hello!\" }\n    }]\n  }\n}]\n```\n\n**Setup:**\n1. Create a Notion integration at notion.so/my-integrations\n2. Share the page with the integration\n3. Configure HTTP Header Auth with your API key\n\n**Output:**\nReturns the newly created block objects.\n\n**Limits:** Max 100 blocks per request, 2 levels of nesting.",
+        "height": 238,
+        "width": 389,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [96, 332],
+      "typeVersion": 1,
+      "id": "notion-append-blocks-sticky",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "method": "PATCH",
+        "url": "=https://api.notion.com/v1/blocks/{{ $json.block_id }}/children",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Notion-Version",
+              "value": "2022-06-28"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"children\": {{ JSON.stringify($json.children) }}\n  {{ $json.after ? ', \"after\": \"' + $json.after + '\"' : '' }}\n}",
+        "options": {}
+      },
+      "id": "notion-append-blocks-node",
+      "name": "Append Notion Block Children",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [368, 400]
+    }
+  ],
+  "connections": {},
+  "pinData": {}
+}

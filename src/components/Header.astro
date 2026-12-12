@@ -1,0 +1,39 @@
+---
+import { ArrowUpRight, Bookmark, Menu, X } from '@lucide/astro';
+import { siGithub } from 'simple-icons';
+import { repo } from '../lib/library';
+const path = Astro.url.pathname;
+const links = [['/', 'Library'], ['/skills/', 'AI skills'], ['/apps/', 'Apps'], ['/blog/', 'Guides']];
+const current = (href:string) => href === '/' ? /^\/$|^\/(nodes|workflows|category)\//.test(path) : path.startsWith(href) || href === '/blog/' && path.startsWith('/guides/');
+---
+<header class="site-header">
+  <div class="wrap bar">
+    <div class="brand">
+      <a href="/"><img src="/favicon.svg" alt="" width="36" height="33"/>FlowKit</a>
+      <a class="by" href="https://vendrato.com/">by Vendrato</a>
+    </div>
+    <nav aria-label="Main" id="navigation">
+      {links.map(([href, text]) => <a href={href} aria-current={current(href) ? 'page' : undefined}>{text}</a>)}
+      <a class="mobile-link" href="/submit/">Contribute</a>
+    </nav>
+    <div class="actions">
+      <a class="saved-link" href="/collections/" aria-label="Saved items" aria-current={current('/collections/') ? 'page' : undefined}><Bookmark size={18} /><span>Saved</span></a>
+      <a class="github" href={repo}><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d={siGithub.path} /></svg>GitHub<ArrowUpRight size={15}/></a>
+      <button class="menu" aria-controls="navigation" aria-expanded="false" aria-label="Menu"><Menu/><X/></button>
+    </div>
+  </div>
+</header>
+<script>
+  const button = document.querySelector<HTMLButtonElement>('.menu')!;
+  const setMenu = (isOpen:boolean) => {
+    button.setAttribute('aria-expanded', String(isOpen));
+    document.querySelector('#navigation')?.classList.toggle('open', isOpen);
+  };
+  button.onclick = () => setMenu(button.getAttribute('aria-expanded') !== 'true');
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && button.getAttribute('aria-expanded') === 'true') {
+      setMenu(false); button.focus();
+    }
+  });
+  document.addEventListener('click', e => { if (!(e.target as Element).closest('.site-header')) setMenu(false) });
+</script>

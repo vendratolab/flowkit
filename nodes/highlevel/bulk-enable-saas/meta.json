@@ -1,0 +1,35 @@
+{
+  "id": "ghl-bulk-enable-saas",
+  "name": "Bulk Enable SaaS",
+  "description": "Enables SaaS mode for multiple locations with support for SaaS v1 and v2.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "✅",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "saas",
+    "enable",
+    "bulk",
+    "locations",
+    "crm"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Mass activate SaaS billing",
+    "Bulk location onboarding",
+    "Enable SaaS for multiple locations"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2 API (Agency-Access)"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/saas-api/bulk-enable-saas"
+}

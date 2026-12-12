@@ -1,0 +1,74 @@
+---
+import { ArrowLeft } from '@lucide/astro';
+import BaseLayout from './BaseLayout.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  datePublished?: string;
+}
+
+const { title, description, datePublished } = Astro.props;
+const guide = Boolean(datePublished);
+const back = guide ? '/blog/' : '/';
+const label = guide ? 'All guides' : 'Library';
+const schema = guide ? {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: title,
+  description,
+  datePublished,
+  url: new URL(Astro.url.pathname, Astro.site).href,
+  author: { '@type': 'Organization', name: 'FlowKit', url: Astro.site?.href },
+  publisher: { '@type': 'Organization', name: 'Vendrato', url: 'https://vendrato.com/' },
+} : undefined;
+---
+
+<BaseLayout title={title + ' | FlowKit'} description={description} ogType={guide ? 'article' : 'website'} schema={schema}>
+  <article>
+    {guide && <div class="read-progress" aria-hidden="true"></div>}
+    <header class="intro">
+      <div class="wrap">
+        <a class="back" href={back}><ArrowLeft size={17} aria-hidden="true" /> {label}</a>
+        <h1>{title}</h1>
+        <p>{description}</p>
+      </div>
+    </header>
+    <div class="wrap content">
+      <div class="prose reading">
+        <slot />
+        {guide && (
+          <footer>
+            <a href={back}><ArrowLeft size={17} aria-hidden="true" /> {label}</a>
+            <span>Originally published <time datetime={datePublished}>{datePublished}</time></span>
+          </footer>
+        )}
+      </div>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  @supports (animation-timeline: scroll()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .read-progress {position: fixed; top: 0; inset-inline: 0; height: 3px; z-index: 6; background: var(--orange); transform-origin: left; animation: progress linear both; animation-timeline: scroll(root);}
+      @keyframes progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+    }
+  }
+  .intro h1 {max-width: 24ch; text-wrap: balance;}
+  .reading {max-width: 740px; margin-inline: auto; overflow-wrap: anywhere;}
+  .reading :global(:is(h2,h3):first-child) {margin-top: 0;}
+  .reading :global(h3) {font-size: 1.25rem; line-height: 1.35; margin: 2rem 0 .75rem; font-weight: 600; letter-spacing: -.025em;}
+  .reading :global(a:not(.button)) {text-decoration: underline; text-underline-offset: .22em; color: inherit; text-decoration-color: var(--orange);}
+  .reading :global(a:not(.button):hover) {text-decoration-thickness: 2px;}
+  .reading :global(.highlight-box) {margin-block: 2rem; border-inline-start: 3px solid var(--orange); padding: .5rem 0 .5rem 1.4rem;}
+  .reading :global(.step-box) {margin-block: 1.5rem; overflow-x: auto;}
+  .reading :global(.highlight-box > :last-child), .reading :global(.step-box > :last-child) {margin-bottom: 0;}
+  .reading :global(.code-example) {margin-block: 1.75rem; padding: clamp(16px, 4vw, 28px); background: var(--black); color: var(--paper);}
+  .reading :global(.code-example :is(p,li,strong)) {color: inherit;}
+  .reading :global(.step-box > code), .reading :global(.code-example > code) {display: block; background: var(--black); color: var(--paper); padding: 1rem; white-space: pre-wrap; font-size: .94rem;}
+  .reading :global(.inline) {font-size: .94em;}
+  .reading :global(.cta-center) {margin-block: 2.25rem;}
+  footer {margin-top: 4rem; border-top: 1px solid #a7a59e; padding-top: 1.75rem; display:flex; gap: 1rem; align-items: center; flex-wrap: wrap; justify-content: space-between; font-size: .95rem;}
+  footer a {display: inline-flex; align-items: center; gap: .5rem; min-height: 44px;}
+</style>

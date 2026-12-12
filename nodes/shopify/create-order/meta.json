@@ -1,0 +1,34 @@
+{
+  "id": "shopify-create-order",
+  "name": "Shopify - Create Order",
+  "description": "Create a new order in your Shopify store with line items, customer information, and shipping details.",
+  "category": "api-integration",
+  "app": "shopify",
+  "appName": "Shopify",
+  "icon": "🛍️",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "shopify",
+    "ecommerce",
+    "orders",
+    "create",
+    "sales"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Create orders from external systems",
+    "Manual order entry automation",
+    "Import orders from other platforms"
+  ],
+  "requiredCredentials": [
+    "Shopify Private App"
+  ],
+  "documentationUrl": "https://shopify.dev/docs/api/admin-rest/2024-01/resources/order#post-orders",
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  }
+}

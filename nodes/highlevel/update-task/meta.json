@@ -1,0 +1,34 @@
+{
+  "id": "ghl-update-task",
+  "name": "GoHighLevel - Update Task",
+  "description": "Update task details including title, description, assignments, and due dates. Modify tasks programmatically for dynamic project management.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "✏️",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "tasks",
+    "project-management",
+    "update",
+    "productivity"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Update task assignments based on workflow triggers",
+    "Modify task details from external systems",
+    "Adjust due dates automatically"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/contacts/update-task"
+}

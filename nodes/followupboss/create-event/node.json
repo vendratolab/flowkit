@@ -1,0 +1,51 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 📊 Create Event\n\n**Usage:**\nCreate or update a contact in Follow Up Boss with event tracking. This is the recommended method for adding contacts to your CRM.\n\n**Required Input:**\n- `firstName`: Contact's first name\n- `lastName`: Contact's last name\n- `email`: Contact's email address\n- `source`: Event source (e.g., \"Website Form\", \"IDX Portal\")\n- `type`: Event type (e.g., \"General Inquiry\", \"Property View\")\n- `message`: Event message/description\n\n**Optional Fields:**\n- `phone`: Contact's phone number\n- `system`: System name generating the event\n\n**Setup:**\n1. Configure HTTP Basic Auth credentials with your Follow Up Boss API key as username (leave password blank)\n2. Pass required contact and event fields in incoming data\n3. Node creates/updates contact and logs the event\n\n**Output:**\nReturns the created/updated contact object with person ID and event details",
+        "height": 238,
+        "width": 389,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        96,
+        332
+      ],
+      "typeVersion": 1,
+      "id": "cd0bf26ce72f3cf3966d2ad363ec5cec",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.followupboss.com/v1/events",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBasicAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"source\": \"{{ $json.source }}\",\n  \"system\": \"{{ $json.system || 'n8n Workflow' }}\",\n  \"type\": \"{{ $json.type }}\",\n  \"message\": \"{{ $json.message }}\",\n  \"person\": {\n    \"firstName\": \"{{ $json.firstName }}\",\n    \"lastName\": \"{{ $json.lastName }}\",\n    \"emails\": [{\"value\": \"{{ $json.email }}\"}],\n    \"phones\": [{\"value\": \"{{ $json.phone }}\"}]\n  }\n}",
+        "options": {}
+      },
+      "id": "76fc88f7cfefe1ecba3dfe12c6c8b934",
+      "name": "Create Event",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        368,
+        400
+      ]
+    }
+  ],
+  "connections": {},
+  "pinData": {}
+}

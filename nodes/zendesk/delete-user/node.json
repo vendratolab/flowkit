@@ -1,0 +1,42 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 👤 Delete User from Zendesk\n\n**Usage:**\nDeletes a user from Zendesk (soft delete).\n\n**Required Input:**\n- `userId`: The ID of the user to delete\n\n**Setup:**\n1. Configure HTTP Header Auth credentials\n2. Replace `your-subdomain` with your Zendesk subdomain\n3. Pass userId in incoming data\n\n**Warning:**\nThis action soft-deletes the user. They can be recovered within 30 days. Use permanent delete endpoint for GDPR compliance.\n\n**Output:**\nReturns the deleted user object.",
+        "height": 238,
+        "width": 389,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [96, 332],
+      "typeVersion": 1,
+      "id": "zendesk-delete-user-sticky",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "method": "DELETE",
+        "url": "=https://your-subdomain.zendesk.com/api/v2/users/{{ $json.userId }}.json",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "zendesk-delete-user-node",
+      "name": "Delete User from Zendesk",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [368, 400]
+    }
+  ],
+  "connections": {},
+  "pinData": {}
+}

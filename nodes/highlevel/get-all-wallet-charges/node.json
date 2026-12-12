@@ -1,0 +1,48 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 💳 Get All Wallet Charges\n\n**Usage:**\nRetrieves all wallet charges for a location in GoHighLevel.\n\n**Required Input:**\n- `locationId`: Location ID\n\n**Optional Fields:**\n- `limit`: Number of records to return (default: 20)\n- `offset`: Number of records to skip (default: 0)\n\n**Setup:**\n1. Configure HTTP Header Auth with GHL Private Token\n2. Pass locationId in incoming data\n3. Node returns paginated list of charges\n\n**Output:**\nReturns array of wallet charge objects with pagination info\n\n**Credential Setup (HTTP Header Auth):**\n1. In n8n, go to Credentials → Add Credential\n2. Select \"Header Auth\"\n3. Set Name: `Authorization`\n4. Set Value: `Bearer YOUR_ACCESS_TOKEN`\n5. Get your token from GHL Settings → Integrations → Private Integrations",
+        "height": 238,
+        "width": 389,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        96,
+        332
+      ],
+      "typeVersion": 1,
+      "id": "sticky-ghl-get-all-wallet-charges",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "=https://services.leadconnectorhq.com/payments/orders/wallet-charges?locationId={{ $json.locationId }}&limit={{ $json.limit || 20 }}&offset={{ $json.offset || 0 }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Version",
+              "value": "2021-07-28"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "ghl-api-get-all-wallet-charges-001",
+      "name": "GHL Get All Wallet Charges",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        368,
+        400
+      ]
+    }
+  ],
+  "connections": {},
+  "pinData": {}
+}

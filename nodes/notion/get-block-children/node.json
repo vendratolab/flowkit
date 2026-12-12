@@ -1,0 +1,42 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 📝 Get Notion Block Children\n\n**Usage:**\nRetrieve all child blocks of a page or block to get page content.\n\n**Required Input:**\n- `block_id`: The ID of the page or block (page IDs work as block IDs)\n\n**Optional Fields:**\n- `page_size`: Number of results per page (max 100)\n- `start_cursor`: Pagination cursor for more results\n\n**Setup:**\n1. Create a Notion integration at notion.so/my-integrations\n2. Share the page with the integration\n3. Configure HTTP Header Auth with your API key\n\n**Output:**\nReturns a list of block objects (paragraphs, headings, lists, etc.)\n\n**Note:**\nFor nested blocks (like toggles with children), call this endpoint again with the child block's ID.",
+        "height": 238,
+        "width": 389,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [96, 332],
+      "typeVersion": 1,
+      "id": "notion-get-blocks-sticky",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "=https://api.notion.com/v1/blocks/{{ $json.block_id }}/children{{ $json.page_size ? '?page_size=' + $json.page_size : '' }}{{ $json.start_cursor ? ($json.page_size ? '&' : '?') + 'start_cursor=' + $json.start_cursor : '' }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Notion-Version",
+              "value": "2022-06-28"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "notion-get-blocks-node",
+      "name": "Get Notion Block Children",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [368, 400]
+    }
+  ],
+  "connections": {},
+  "pinData": {}
+}

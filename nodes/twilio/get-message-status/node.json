@@ -1,0 +1,33 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 🔍 Get Message Status with Twilio\n\n**Usage:**\nFetch the current status and full details of a specific Twilio message by its unique SID.\n\n**Required Input:**\n- `accountSid`: Your Twilio Account SID (starts with 'AC')\n- `messageSid`: The Twilio message SID to look up (starts with 'SM' for SMS)\n\n**Setup:**\n1. Create HTTP Header Auth credential in n8n\n2. Set Name: `Authorization`\n3. Set Value: `Basic YOUR_BASE64_CREDENTIALS`\n4. To encode: `btoa('YOUR_ACCOUNT_SID:YOUR_AUTH_TOKEN')` in browser console\n\n**Message Status Values:**\n- `queued` → accepted but not yet sent\n- `sent` → dispatched to carrier\n- `delivered` → confirmed delivery\n- `undelivered` → carrier rejected\n- `failed` → could not send\n\n**Output:**\nReturns full message object with `sid`, `status`, `to`, `from`, `body`, `date_sent`, `price`, and more",
+        "height": 320,
+        "width": 389,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [96, 332],
+      "typeVersion": 1,
+      "id": "sticky-twilio-get-message-status",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "=https://api.twilio.com/2010-04-01/Accounts/{{ $json.accountSid }}/Messages/{{ $json.messageSid }}.json",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {}
+      },
+      "id": "twilio-get-message-status-node",
+      "name": "Get Message Status with Twilio",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [368, 400]
+    }
+  ],
+  "connections": {},
+  "pinData": {}
+}

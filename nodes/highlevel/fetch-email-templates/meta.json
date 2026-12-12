@@ -1,0 +1,34 @@
+{
+  "id": "ghl-fetch-email-templates",
+  "name": "Fetch Email Templates",
+  "description": "Retrieves email templates by location ID with category and search filtering.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "📚",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "email",
+    "templates",
+    "marketing",
+    "crm"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "List all email templates",
+    "Find specific templates",
+    "Export template library"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2 API"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/locations/fetch-email-templates"
+}

@@ -1,0 +1,33 @@
+{
+  "id": "ghl-get-transcription-by-message-id",
+  "name": "Get Transcription by Message ID",
+  "description": "Retrieves call transcription for a message.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "📝",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "transcriptions",
+    "calls",
+    "crm"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Read call transcriptions",
+    "Search call content",
+    "Analyze customer conversations"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2 API"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/phone-system/get-transcription-by-message-id"
+}

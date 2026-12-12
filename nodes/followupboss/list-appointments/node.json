@@ -1,0 +1,37 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 📅 List Appointments\n\n**Usage:**\nRetrieve appointments from Follow Up Boss.\n\n**Optional Input:**\n- `personId`: Filter by person (comma-separated)\n- `userId`: Filter by user ID\n- `start`: Start of date range (ISO 8601)\n- `end`: End of date range (ISO 8601)\n- `limit`, `offset`: Pagination\n\n**Note:**\nOnly returns appointments created in FUB by users sharing their calendar.\n\n**Setup:**\n1. Configure HTTP Basic Auth with your API key\n\n**Output:**\nReturns `_metadata` and `appointments` array",
+        "height": 238,
+        "width": 389,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [96, 332],
+      "typeVersion": 1,
+      "id": "sticky-list-appointments-001",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "https://api.followupboss.com/v1/appointments",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBasicAuth",
+        "sendHeaders": true,
+        "headerParameters": {"parameters": [{"name": "Content-Type", "value": "application/json"}]},
+        "sendQuery": true,
+        "queryParameters": {"parameters": [{"name": "limit", "value": "={{ $json.limit || 100 }}"}, {"name": "offset", "value": "={{ $json.offset || 0 }}"}]},
+        "options": {}
+      },
+      "id": "node-list-appointments-001",
+      "name": "List Appointments",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [368, 400]
+    }
+  ],
+  "connections": {},
+  "pinData": {}
+}

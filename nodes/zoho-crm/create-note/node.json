@@ -1,0 +1,51 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 📝 Create Note in Zoho CRM\n\n**Usage:**\nAdd a note to any record in Zoho CRM.\n\n**Required Input:**\n- `module`: Module API name (Leads, Contacts, Accounts, Deals, etc.)\n- `recordId`: ID of the record to add note to\n- `Note_Title`: Title of the note\n- `Note_Content`: Content/body of the note\n\n**Example:**\n```json\n{\n  \"module\": \"Contacts\",\n  \"recordId\": \"3652397000009851001\",\n  \"Note_Title\": \"Follow-up Call\",\n  \"Note_Content\": \"Discussed project timeline...\"\n}\n```\n\n**Setup:**\n1. Configure Zoho OAuth2 credentials\n2. Provide module, record ID, and note content\n\n**Output:**\nReturns created note ID and details",
+        "height": 238,
+        "width": 389,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [96, 332],
+      "typeVersion": 1,
+      "id": "sticky-zoho-crm-create-note",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://www.zohoapis.com/crm/v8/{{ $json.module }}/{{ $json.recordId }}/Notes",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "oAuth2Api",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"data\": [\n    {\n      \"Note_Title\": \"{{ $json.Note_Title }}\",\n      \"Note_Content\": \"{{ $json.Note_Content }}\"\n    }\n  ]\n}",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "node-zoho-crm-create-note",
+      "name": "Create Zoho CRM Note",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [368, 400]
+    }
+  ],
+  "connections": {},
+  "pinData": {}
+}

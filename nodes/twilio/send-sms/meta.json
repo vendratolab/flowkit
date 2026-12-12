@@ -1,0 +1,35 @@
+{
+  "id": "twilio-send-sms",
+  "name": "Send SMS with Twilio",
+  "description": "Send an SMS message to any phone number using the Twilio API. Supports dynamic message content and sender numbers.",
+  "category": "api-integration",
+  "app": "twilio",
+  "appName": "Twilio",
+  "icon": "📱",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "twilio",
+    "sms",
+    "messaging",
+    "phone",
+    "communication"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Send SMS notification",
+    "Send order confirmation via text",
+    "Send OTP/verification code",
+    "Alert on workflow completion"
+  ],
+  "requiredCredentials": [
+    "HTTP Header Auth"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://www.twilio.com/docs/sms/api"
+}

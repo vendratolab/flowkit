@@ -1,0 +1,24 @@
+{
+  "id": "zendesk-add-ticket-comment",
+  "name": "Add Comment to Zendesk Ticket",
+  "description": "Adds a public or internal comment to an existing ticket in Zendesk Support.",
+  "category": "api-integration",
+  "app": "zendesk",
+  "appName": "Zendesk",
+  "icon": "💬",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": ["zendesk", "ticket", "comment", "support", "helpdesk", "customer-service"],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Add automated responses to tickets",
+    "Log internal notes on tickets",
+    "Send updates to customers"
+  ],
+  "requiredCredentials": ["HTTP Header Auth (API Token)"],
+  "documentationUrl": "https://developer.zendesk.com/api-reference/ticketing/tickets/ticket_comments/",
+  "platforms": {
+    "n8n": "./node.json"
+  }
+}

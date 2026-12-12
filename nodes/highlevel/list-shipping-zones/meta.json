@@ -1,0 +1,34 @@
+{
+  "id": "ghl-list-shipping-zones",
+  "name": "Shipping Zone - List",
+  "description": "Retrieve a paginated list of all shipping zones for a location.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "📋",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "shipping",
+    "store",
+    "zones",
+    "list"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "List shipping zones",
+    "View all zones",
+    "Manage shipping areas"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/store/list-shipping-zones"
+}

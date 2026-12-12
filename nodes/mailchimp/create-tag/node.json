@@ -1,0 +1,49 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 🐵 Create Mailchimp Tag (Segment)\n\n**Usage:**\nCreate a new static segment (tag) in a Mailchimp audience and seed it with an email address.\n\n**Required Input:**\n- `datacenter`: Your Mailchimp data center (e.g., `us1`, `us14`)\n- `listId`: The audience/list ID\n- `tagName`: Name for the new tag/segment\n- `email`: Email address to add to the segment\n\n**Auth Setup:**\n1. Get your API key from Mailchimp Account > Extras > API Keys.\n2. Create HTTP Header Auth credential.\n3. Name: `Authorization`\n4. Value: `Basic BASE64(anystring:YOUR_API_KEY)`\n5. Encode at https://www.base64encode.org\n\n**Output:**\nReturns the created segment with `id`, `name`, `member_count`, and `type`.",
+        "height": 280,
+        "width": 389,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [96, 332],
+      "typeVersion": 1,
+      "id": "sticky-mailchimp-create-tag",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://{{ $json.datacenter }}.api.mailchimp.com/3.0/lists/{{ $json.listId }}/segments",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Basic {{ $json.mailchimpApiKeyBase64 }}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"name\": \"{{ $json.tagName }}\",\n  \"static_segment\": [\n    \"{{ $json.email }}\"\n  ]\n}",
+        "options": {}
+      },
+      "id": "mailchimp-create-tag-node",
+      "name": "Create Mailchimp Tag",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [368, 400]
+    }
+  ],
+  "connections": {},
+  "pinData": {}
+}

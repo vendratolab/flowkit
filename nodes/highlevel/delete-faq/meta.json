@@ -1,0 +1,34 @@
+{
+  "id": "ghl-delete-faq",
+  "name": "FAQs - Delete FAQ",
+  "description": "Permanently delete an existing knowledge base FAQ by its ID.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "🗑️",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "faqs",
+    "knowledge-base",
+    "ai",
+    "delete"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Remove outdated FAQs",
+    "Delete knowledge base entries",
+    "Clean up FAQ content"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/conversations/delete-faq"
+}

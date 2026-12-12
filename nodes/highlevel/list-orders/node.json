@@ -1,0 +1,48 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 📦 List Orders\n\n**Usage:**\nRetrieves a paginated list of orders with advanced filtering options.\n\n**Required Input:**\n- `altId`: Location ID (agency or location)\n- `altType`: 'location' or 'agency'\n\n**Optional Fields:**\n- `locationId`: Filter by location ID\n- `status`: Order status filter\n- `paymentMode`: Payment method filter\n- `startAt`: Start date for date range filter\n- `endAt`: End date for date range filter\n- `search`: Search by order details\n- `contactId`: Filter by contact ID\n- `funnelProductIds`: Filter by funnel product IDs\n- `limit`, `offset`: Pagination controls\n\n**Setup:**\n1. Configure GoHighLevel OAuth2 API credentials\n2. Pass required fields and optional filters\n3. Node returns paginated order list\n\n**Output:**\nReturns `data` array with orders and `totalCount` for pagination\n\n**Credential Setup (HTTP Header Auth):**\n1. In n8n, go to Credentials → Add Credential\n2. Select \"Header Auth\"\n3. Set Name: `Authorization`\n4. Set Value: `Bearer YOUR_ACCESS_TOKEN`\n5. Get your token from GHL Settings → Integrations → Private Integrations",
+        "height": 238,
+        "width": 389,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        96,
+        332
+      ],
+      "typeVersion": 1,
+      "id": "sticky-list-orders",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "=https://services.leadconnectorhq.com/payments/orders?altId={{ $json.altId }}&altType={{ $json.altType }}{{ $json.locationId ? '&locationId=' + $json.locationId : '' }}{{ $json.status ? '&status=' + $json.status : '' }}{{ $json.paymentMode ? '&paymentMode=' + $json.paymentMode : '' }}{{ $json.startAt ? '&startAt=' + $json.startAt : '' }}{{ $json.endAt ? '&endAt=' + $json.endAt : '' }}{{ $json.search ? '&search=' + $json.search : '' }}{{ $json.contactId ? '&contactId=' + $json.contactId : '' }}{{ $json.funnelProductIds ? '&funnelProductIds=' + $json.funnelProductIds : '' }}{{ $json.limit ? '&limit=' + $json.limit : '' }}{{ $json.offset ? '&offset=' + $json.offset : '' }}",
+        "authentication": "genericCredentialType",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Version",
+              "value": "2021-07-28"
+            }
+          ]
+        },
+        "options": {},
+        "genericAuthType": "httpHeaderAuth"
+      },
+      "id": "list-orders-node",
+      "name": "List Orders",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        368,
+        400
+      ]
+    }
+  ],
+  "connections": {},
+  "pinData": {}
+}

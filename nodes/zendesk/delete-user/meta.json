@@ -1,0 +1,24 @@
+{
+  "id": "zendesk-delete-user",
+  "name": "Delete User from Zendesk",
+  "description": "Deletes a user from Zendesk by user ID. The user is moved to a deleted state and can be recovered within 30 days.",
+  "category": "api-integration",
+  "app": "zendesk",
+  "appName": "Zendesk",
+  "icon": "👤",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": ["zendesk", "user", "delete", "remove", "support", "helpdesk"],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Remove inactive users",
+    "Delete test accounts",
+    "Process user deletion requests (GDPR)"
+  ],
+  "requiredCredentials": ["HTTP Header Auth (API Token)"],
+  "documentationUrl": "https://developer.zendesk.com/api-reference/ticketing/users/users/#delete-user",
+  "platforms": {
+    "n8n": "./node.json"
+  }
+}

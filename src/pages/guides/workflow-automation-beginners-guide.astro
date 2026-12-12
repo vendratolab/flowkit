@@ -1,0 +1,230 @@
+---
+import GuideLayout from '../../layouts/GuideLayout.astro';
+
+export const guide = {
+  title: "Your first automation",
+  description: "Turn an incoming email into a Google Sheets row and a Slack notification.",
+  topic: "Fundamentals",
+  order: 2,
+};
+---
+
+<GuideLayout title={guide.title} description={guide.description} datePublished="2025-11-09">
+  <h2>What is Workflow Automation?</h2>
+
+  <p>
+    <strong>Workflow automation</strong> is the process of using technology to perform repetitive tasks without human intervention. Instead of manually copying data between apps, sending emails, or updating spreadsheets, you create automated workflows that do this work for you.
+  </p>
+
+  <p>
+    Think of it like setting up dominos. Once you knock over the first one (trigger), all the others fall automatically (actions). For example:
+  </p>
+
+  <ul>
+    <li>When someone fills out a form → Automatically add them to your CRM → Send a welcome email → Notify your sales team</li>
+    <li>When you receive an email attachment → Save it to Google Drive → Extract key data → Update a spreadsheet</li>
+    <li>When a customer makes a purchase → Create an invoice → Send a receipt → Update inventory</li>
+  </ul>
+
+  <h2>Which tasks should you automate?</h2>
+  <p>Write down the last five times you handled a task. Which fields did you copy every time? Which decisions depended on a conversation? Automate the predictable steps and leave space for someone to review exceptions.</p>
+  <p>For an onboarding workflow, you could create a project folder and draft a welcome message as soon as a contract is signed. Have the account manager check the agreed scope before sending the message.</p>
+
+  <h2>Choosing a platform</h2>
+  <ul>
+    <li><a href="/guides/getting-started-with-n8n/">n8n</a> lets you connect triggers and actions on a visual canvas and add custom logic.</li>
+    <li><a href="/guides/buildship-starter-guide/">BuildShip</a> is useful for building backend endpoints and processing incoming requests.</li>
+    <li><a href="/guides/make-tutorial/">Make</a> lets you map fields visually and route records between connected apps.</li>
+  </ul>
+
+  <h2>Your First Automation: Step-by-Step</h2>
+
+  <p>Let's build a simple but powerful automation together. We'll create a workflow that:</p>
+  <ol>
+    <li>Monitors a Gmail inbox for new emails</li>
+    <li>Extracts important information</li>
+    <li>Saves it to a Google Sheet</li>
+    <li>Sends you a Slack notification</li>
+  </ol>
+
+  <h3>Step 1: Choose Your Trigger</h3>
+  <p>
+    Every automation starts with a <strong>trigger</strong> - the event that kicks off your workflow. Common triggers include:
+  </p>
+  <ul>
+    <li>New email received</li>
+    <li>Form submission</li>
+    <li>File uploaded</li>
+    <li>New row in spreadsheet</li>
+    <li>Scheduled time (e.g., every day at 9 AM)</li>
+    <li>Webhook received</li>
+  </ul>
+
+  <p>For our example, we'll use <strong>"New email received in Gmail"</strong> as the trigger.</p>
+
+  <h3>Step 2: Add Actions</h3>
+  <p>
+    <strong>Actions</strong> are what happens after the trigger fires. You can chain multiple actions together. For our workflow:
+  </p>
+
+  <ol>
+    <li><strong>Action 1:</strong> Extract data from the email (sender, subject, body)</li>
+    <li><strong>Action 2:</strong> Add a new row to Google Sheets with this data</li>
+    <li><strong>Action 3:</strong> Send a Slack message with the details</li>
+  </ol>
+
+  <h3>Step 3: Test Your Workflow</h3>
+  <p>
+    Send a fictional inquiry to a test inbox. Check the row in a test spreadsheet and the message in a private test channel. Retry the same inquiry to check for duplicate writes.
+  </p>
+
+  <div class="highlight-box">
+    <strong>Pro Tip:</strong> Start simple. Get one basic workflow working perfectly before adding complexity. You can always expand it later.
+  </div>
+
+  <h3>Step 4: Activate and Monitor</h3>
+  <p>
+    Once tested, activate your workflow. Monitor it for the first few days to catch any edge cases or unexpected data formats.
+  </p>
+
+  <h2>Common Automation Use Cases</h2>
+
+  <h3>Marketing Automation</h3>
+  <ul>
+    <li>Auto-add webinar registrants to email campaigns</li>
+    <li>Track social media mentions and save to a database</li>
+    <li>Generate weekly analytics reports automatically</li>
+    <li>Schedule social media posts across platforms</li>
+  </ul>
+
+  <h3>Sales Automation</h3>
+  <ul>
+    <li>Automatically create CRM contacts from form submissions</li>
+    <li>Send personalized follow-up emails based on lead score</li>
+    <li>Update deal stages when specific actions occur</li>
+    <li>Generate quotes and proposals automatically</li>
+  </ul>
+
+  <h3>Operations Automation</h3>
+  <ul>
+    <li>Employee onboarding workflows (create accounts, send resources)</li>
+    <li>Expense report processing and approval</li>
+    <li>Inventory management and reordering</li>
+    <li>Customer support ticket routing</li>
+  </ul>
+
+  <h3>E-commerce Automation</h3>
+  <ul>
+    <li>Order confirmation and shipping notifications</li>
+    <li>Abandoned cart recovery emails</li>
+    <li>Review request sequences</li>
+    <li>Inventory sync across platforms</li>
+  </ul>
+
+  <h2>Automation Best Practices</h2>
+
+  <h3>1. Map Your Process First</h3>
+  <p>
+    Before building, write out your current manual process step-by-step. Identify which steps can be automated and which still need human judgment.
+  </p>
+
+  <h3>2. Handle Errors Gracefully</h3>
+  <p>
+    Things will go wrong. Build in error handling:
+  </p>
+  <ul>
+    <li>Send notifications when workflows fail</li>
+    <li>Add fallback options for missing data</li>
+    <li>Include retry logic for failed API calls</li>
+  </ul>
+
+  <h3>3. Document Your Workflows</h3>
+  <p>
+    Add notes and descriptions to your automation. Your future self (and team members) will thank you when troubleshooting.
+  </p>
+
+  <h3>4. Start with High-Value, Low-Complexity Tasks</h3>
+  <p>
+    Pick your first automation carefully. Choose tasks that:
+  </p>
+  <ul>
+    <li>Happen frequently (daily/weekly)</li>
+    <li>Take 5+ minutes each time</li>
+    <li>Follow predictable patterns</li>
+    <li>Don't require complex decision-making</li>
+  </ul>
+
+  <h3>5. Test with Realistic Samples</h3>
+  <p>
+    Try a missing value, duplicate message and unexpected date format. Use fictional records that reproduce the problem.
+  </p>
+
+  <h2>Common Beginner Mistakes to Avoid</h2>
+
+  <div class="code-example">
+    <p><strong>Mistake #1:</strong> Trying to automate everything at once</p>
+    <p><strong>Solution:</strong> Start with one simple workflow and expand gradually</p>
+    <br>
+    <p><strong>Mistake #2:</strong> Not testing before activating</p>
+    <p><strong>Solution:</strong> Test with realistic sample data</p>
+    <br>
+    <p><strong>Mistake #3:</strong> Ignoring error handling</p>
+    <p><strong>Solution:</strong> Add notifications and fallbacks for when things break</p>
+    <br>
+    <p><strong>Mistake #4:</strong> Making workflows too complex</p>
+    <p><strong>Solution:</strong> Keep workflows simple and focused on one job</p>
+  </div>
+
+  <h2>Next Steps: Your Automation Journey</h2>
+
+  <p>Now that you understand the basics, here's your roadmap:</p>
+
+  <ol>
+    <li><strong>Week 1:</strong> Choose an automation platform (n8n, BuildShip, or Make.com)</li>
+    <li><strong>Week 2:</strong> Build your first simple workflow (start with email → spreadsheet)</li>
+    <li><strong>Week 3:</strong> Add 2-3 more automations for tasks you do daily</li>
+    <li><strong>Month 2:</strong> Explore advanced features like conditional logic and data transformation</li>
+    <li><strong>Month 3:</strong> Automate complex multi-step processes</li>
+  </ol>
+
+  <div class="highlight-box">
+    <strong>Action Item:</strong> Right now, write down 3 repetitive tasks you do every week. These are your first automation candidates.
+  </div>
+
+  <h2>Ready to Start Building?</h2>
+
+  <p>
+    Browse the node library for n8n, BuildShip and Make. Review each configuration before connecting it to your own accounts.
+  </p>
+
+  <p class="cta-center">
+    <a href="/nodes/" class="button">Explore Node Library</a>
+  </p>
+
+  <h2>Frequently Asked Questions</h2>
+
+  <h3>Do I need coding skills for automation?</h3>
+  <p>
+    No! Modern automation platforms like n8n, BuildShip, and Make.com are designed for non-developers. They use visual drag-and-drop interfaces. You connect boxes together instead of writing code.
+  </p>
+
+  <h3>How much does workflow automation cost?</h3>
+  <p>
+    Estimate how many records you process each month and how often each step runs. Compare that volume against the current limits of the plans you’re considering. Include hosting and maintenance if you run the software yourself.
+  </p>
+
+  <h3>What if I break something?</h3>
+  <p>
+    Start by automating non-critical processes. Always test thoroughly before activating. Most platforms let you easily pause or delete workflows if something goes wrong.
+  </p>
+
+  <h3>How long does it take to build an automation?</h3>
+  <p>
+    Allow time to connect accounts, check field mappings and test failures. Review your workflows when an app changes its fields or authentication.
+  </p>
+
+  <h3>Can I automate tasks between different apps?</h3>
+  <p>
+    Yes. An email can trigger a new row in a spreadsheet, and the row ID can become a link in a Slack message.
+  </p>
+</GuideLayout>

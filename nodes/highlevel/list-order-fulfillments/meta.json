@@ -1,0 +1,34 @@
+{
+  "id": "ghl-list-order-fulfillments",
+  "name": "List Order Fulfillments",
+  "description": "Retrieves all fulfillment history for a specific order.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "📦",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "orders",
+    "fulfillment",
+    "shipping",
+    "crm"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "View fulfillment history",
+    "Track shipments",
+    "Monitor delivery status"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2 API"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/store/list-order-fulfillments"
+}

@@ -1,0 +1,33 @@
+{
+  "id": "followupboss-update-contact",
+  "name": "Update Contact",
+  "description": "Update an existing contact's information in Follow Up Boss by person ID",
+  "category": "api-integration",
+  "app": "followupboss",
+  "appName": "Follow Up Boss",
+  "icon": "📊",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "followupboss",
+    "crm",
+    "contacts",
+    "update",
+    "real-estate"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Update contact information",
+    "Change contact status or stage",
+    "Add or modify custom fields",
+    "Update contact address or phone"
+  ],
+  "requiredCredentials": [
+    "HTTP Basic Auth (API Key)"
+  ],
+  "platforms": {
+    "n8n": "./node.json"
+  },
+  "documentationUrl": "https://docs.followupboss.com/reference/people-id-put"
+}

@@ -1,0 +1,34 @@
+{
+  "id": "ghl-create-appointment",
+  "name": "GoHighLevel - Create Appointment",
+  "description": "Book appointments directly via API with contact assignment, time slots, and notifications. Automate appointment scheduling workflows.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "🎯",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "appointments",
+    "booking",
+    "scheduling",
+    "calendar-events"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Auto-book appointments from form submissions",
+    "Schedule follow-up meetings based on triggers",
+    "Integrate external booking systems with HighLevel"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/calendars/create-appointment"
+}

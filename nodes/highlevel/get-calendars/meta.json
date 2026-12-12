@@ -1,0 +1,34 @@
+{
+  "id": "ghl-get-calendars",
+  "name": "GoHighLevel - Get All Calendars",
+  "description": "Retrieve all calendars in a location. List and manage multiple calendars for scheduling and appointment workflows.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "📋",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "calendar",
+    "list",
+    "scheduling",
+    "management"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "List all available calendars in a location",
+    "Sync calendar configurations to external systems",
+    "Build custom calendar selection interfaces"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/calendars/get-calendars"
+}

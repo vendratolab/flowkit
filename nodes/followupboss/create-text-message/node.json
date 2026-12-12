@@ -1,0 +1,38 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 📝 Create Text Message Log\n\n**Usage:**\nLog an externally sent text message in Follow Up Boss. Does NOT send actual SMS.\n\n**Required Input:**\n- `personId`: Associated person ID\n- `message`: Message content\n- `toNumber`: Recipient phone number\n- `fromNumber`: Sender phone number\n\n**Optional Fields:**\n- `isIncoming`: true if message was incoming\n- `externalLabel`: App name for byline\n- `externalUrl`: Link to external app\n\n**Note:**\nRequires X-System headers for registered systems.\n\n**Output:**\nReturns created message log object",
+        "height": 238,
+        "width": 389,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [96, 332],
+      "typeVersion": 1,
+      "id": "sticky-create-text-message-001",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.followupboss.com/v1/textMessages",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBasicAuth",
+        "sendHeaders": true,
+        "headerParameters": {"parameters": [{"name": "Content-Type", "value": "application/json"}]},
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"personId\": {{ $json.personId }},\n  \"message\": \"{{ $json.message }}\",\n  \"toNumber\": \"{{ $json.toNumber }}\",\n  \"fromNumber\": \"{{ $json.fromNumber }}\",\n  \"isIncoming\": {{ $json.isIncoming || false }}\n}",
+        "options": {}
+      },
+      "id": "node-create-text-message-001",
+      "name": "Create Text Message Log",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [368, 400]
+    }
+  ],
+  "connections": {},
+  "pinData": {}
+}

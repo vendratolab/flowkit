@@ -1,0 +1,35 @@
+{
+  "id": "ghl-upload-file-to-media-storage",
+  "name": "Upload File to Media Storage",
+  "description": "Uploads a file to media storage. Supports direct file upload or hosted URL. Maximum file size: 25 MB.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "📤",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "media",
+    "files",
+    "upload",
+    "storage",
+    "crm"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Upload documents",
+    "Store images",
+    "Import hosted files"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2 API"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/medias/upload-file-to-media-storage"
+}

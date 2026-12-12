@@ -1,0 +1,27 @@
+{
+  "id": "zoho-crm-upsert-record",
+  "name": "Upsert Record in Zoho CRM",
+  "description": "Insert a new record or update an existing one based on duplicate check fields",
+  "category": "api-integration",
+  "app": "zoho-crm",
+  "appName": "Zoho CRM",
+  "icon": "🔀",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": ["zoho", "crm", "record", "upsert", "insert", "update", "sync"],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Sync contacts from external systems",
+    "Import leads without duplicates",
+    "Update or create accounts based on email",
+    "Bulk data synchronization"
+  ],
+  "requiredCredentials": ["Zoho OAuth2 API"],
+  "documentationUrl": "https://www.zoho.com/crm/developer/docs/api/v8/upsert-records.html",
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  }
+}

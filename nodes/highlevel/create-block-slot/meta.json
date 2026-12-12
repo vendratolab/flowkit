@@ -1,0 +1,34 @@
+{
+  "id": "ghl-create-block-slot",
+  "name": "GoHighLevel - Create Block Slot",
+  "description": "Block calendar time slots to prevent bookings during specific periods. Create blocked slots for holidays, breaks, or unavailable time.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "🔒",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "calendar",
+    "calendar-events",
+    "blocked-slots",
+    "availability"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Block calendar time for holidays automatically",
+    "Create unavailable periods for team members",
+    "Prevent bookings during maintenance windows"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/calendars/create-block-slot"
+}

@@ -1,0 +1,34 @@
+{
+  "id": "ghl-get-tasks",
+  "name": "GoHighLevel - Get Tasks",
+  "description": "Retrieve all tasks with filtering and pagination. Access task lists for project management and workflow automation.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "✅",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "tasks",
+    "project-management",
+    "list",
+    "productivity"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "List all tasks for reporting and dashboards",
+    "Filter tasks by status or assignee",
+    "Sync tasks to external project management tools"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/contacts/get-tasks"
+}

@@ -1,0 +1,33 @@
+{
+  "id": "ghl-get-messages-by-conversation",
+  "name": "Get Messages by Conversation",
+  "description": "Retrieves all messages from a conversation with pagination support.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "💬",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "messages",
+    "conversations",
+    "crm"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "View conversation message history",
+    "Display chat threads",
+    "Export conversation data"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2 API"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/conversations/get-messages-by-conversation"
+}

@@ -1,0 +1,35 @@
+{
+  "id": "ghl-social-planner-attach-linkedin-pages",
+  "name": "Social Planner - Attach LinkedIn Pages",
+  "description": "Enables specific LinkedIn pages and/or personal profile for social posting in GoHighLevel.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "📎",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "social-planner",
+    "linkedin",
+    "pages",
+    "attach",
+    "enable"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Enable LinkedIn pages",
+    "Configure posting destinations",
+    "Set up LinkedIn pages"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel Private Token"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/social-media-posting/social-planner-attach-linkedin-pages"
+}

@@ -1,0 +1,33 @@
+{
+  "id": "ghl-ai-get-generation-details",
+  "name": "AI Generations - Get Generation Details",
+  "description": "Retrieve detailed information about AI responses including system prompt, conversation history, knowledge base chunks, and token usage.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "📊",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "ai-employees",
+    "generations",
+    "analytics"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Analyze AI responses",
+    "Debug agent behavior",
+    "View knowledge sources used"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/conversations/ai-get-generation-details"
+}

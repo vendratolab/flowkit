@@ -1,0 +1,24 @@
+{
+  "id": "zendesk-create-organization",
+  "name": "Create Organization in Zendesk",
+  "description": "Creates a new organization in Zendesk Support with name, domain names, and optional details.",
+  "category": "api-integration",
+  "app": "zendesk",
+  "appName": "Zendesk",
+  "icon": "🏢",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": ["zendesk", "organization", "support", "helpdesk", "customer-service", "create"],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Create organizations from CRM data",
+    "Auto-provision organizations for new customers",
+    "Sync organizations from other systems"
+  ],
+  "requiredCredentials": ["HTTP Header Auth (API Token)"],
+  "documentationUrl": "https://developer.zendesk.com/api-reference/ticketing/organizations/organizations/#create-organization",
+  "platforms": {
+    "n8n": "./node.json"
+  }
+}

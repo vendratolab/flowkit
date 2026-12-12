@@ -1,0 +1,25 @@
+{
+  "id": "notion-get-page",
+  "name": "Get Notion Page",
+  "description": "Retrieve a Notion page by its ID. Returns page properties and metadata, not the page content.",
+  "category": "api-integration",
+  "app": "notion",
+  "appName": "Notion",
+  "icon": "📝",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": ["notion", "page", "get", "retrieve", "read"],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Retrieve task details from a database",
+    "Get page properties for processing",
+    "Fetch page metadata like created time",
+    "Read page icon and cover information"
+  ],
+  "requiredCredentials": ["Notion API Key"],
+  "documentationUrl": "https://developers.notion.com/reference/retrieve-a-page",
+  "platforms": {
+    "n8n": "./node.json"
+  }
+}

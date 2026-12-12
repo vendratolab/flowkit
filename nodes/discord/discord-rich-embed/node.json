@@ -1,0 +1,34 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 🎮 POST Rich Embed Message to Discord\n\nCreates beautifully formatted Discord embed messages with thumbnails, fields, and custom styling.\n\n**Required Parameters:**\n- `webhookUrl`: Discord webhook URL\n- `embed.title`: Embed title text\n- `embed.description`: Main embed description\n- `embed.fields`: Array of field objects (name, value, inline)\n\n**Use Case:**\nSend rich, visually appealing notifications to Discord channels with structured data, thumbnails, custom colors, and multiple fields for better readability.",
+        "height": 238,
+        "width": 389,
+        "color": 4
+      },
+      "id": "sticky-discord-embed-001",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [96, 332]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $json.webhookUrl }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"embeds\": [\n    {\n      \"title\": \"{{ $json.title }}\",\n      \"description\": \"{{ $json.description }}\",\n      \"color\": {{ $json.color || 5814783 }},\n      \"fields\": [\n        {\n          \"name\": \"Status\",\n          \"value\": \"{{ $json.status }}\",\n          \"inline\": true\n        },\n        {\n          \"name\": \"Updated\",\n          \"value\": \"{{ $json.timestamp }}\",\n          \"inline\": true\n        }\n      ],\n      \"thumbnail\": {\n        \"url\": \"{{ $json.thumbnailUrl || '' }}\"\n      },\n      \"footer\": {\n        \"text\": \"Automated by n8n\",\n        \"icon_url\": \"https://n8n.io/favicon.ico\"\n      },\n      \"timestamp\": \"{{ $now.toISOString() }}\"\n    }\n  ]\n}",
+        "options": {}
+      },
+      "id": "discord-embed-001",
+      "name": "Send Discord Rich Embed",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [368, 400]
+    }
+  ],
+  "connections": {},
+  "pinData": {}
+}

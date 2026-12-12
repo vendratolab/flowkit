@@ -1,0 +1,34 @@
+{
+  "id": "ghl-validate-group-slug",
+  "name": "GoHighLevel - Validate Group Slug",
+  "description": "Check if a calendar group slug is available before creating a group. Prevents duplicate slug errors in workflows.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "✅",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "calendar",
+    "groups",
+    "validation",
+    "slug"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Validate slug availability before group creation",
+    "Prevent duplicate slug errors in automation",
+    "Build slug validation into forms"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/contacts/validate-group-slug"
+}

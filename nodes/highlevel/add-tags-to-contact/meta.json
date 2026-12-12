@@ -1,0 +1,34 @@
+{
+  "id": "ghl-add-tags-to-contact",
+  "name": "Add Tags to Contact",
+  "description": "Adds one or more tags to a contact for organization and segmentation.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "🏷️",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "contacts",
+    "tags",
+    "organization",
+    "crm"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Tag contacts based on behavior",
+    "Organize contacts by segments",
+    "Trigger automations with tag changes"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2 API"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/contacts/add-tags-to-contact"
+}

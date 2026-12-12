@@ -1,0 +1,34 @@
+{
+  "id": "ghl-get-order-by-id",
+  "name": "Get Order by ID",
+  "description": "Retrieves detailed information for a specific order.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "📦",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "payments",
+    "orders",
+    "ecommerce",
+    "crm"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "View order details",
+    "Check order status",
+    "Retrieve order items"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2 API"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/store/get-order-by-id"
+}

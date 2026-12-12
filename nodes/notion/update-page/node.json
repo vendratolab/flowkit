@@ -1,0 +1,49 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 📝 Update Notion Page\n\n**Usage:**\nUpdate properties of an existing Notion page or archive/restore it.\n\n**Required Input:**\n- `page_id`: The ID of the Notion page to update\n\n**Optional Fields:**\n- `properties`: Object with properties to update\n- `icon`: New emoji or external URL for page icon\n- `cover`: New external URL for cover image\n- `archived`: Set to true to archive, false to restore\n\n**Setup:**\n1. Create a Notion integration at notion.so/my-integrations\n2. Share the page with the integration\n3. Configure HTTP Header Auth with your API key\n\n**Output:**\nReturns the updated page object with all properties.",
+        "height": 238,
+        "width": 389,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [96, 332],
+      "typeVersion": 1,
+      "id": "notion-update-page-sticky",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "method": "PATCH",
+        "url": "=https://api.notion.com/v1/pages/{{ $json.page_id }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Notion-Version",
+              "value": "2022-06-28"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  {{ $json.properties ? '\"properties\": ' + JSON.stringify($json.properties) : '' }}\n  {{ $json.icon ? ($json.properties ? ', ' : '') + '\"icon\": ' + JSON.stringify($json.icon) : '' }}\n  {{ $json.cover ? (($json.properties || $json.icon) ? ', ' : '') + '\"cover\": ' + JSON.stringify($json.cover) : '' }}\n  {{ $json.archived !== undefined ? (($json.properties || $json.icon || $json.cover) ? ', ' : '') + '\"archived\": ' + $json.archived : '' }}\n}",
+        "options": {}
+      },
+      "id": "notion-update-page-node",
+      "name": "Update Notion Page",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [368, 400]
+    }
+  ],
+  "connections": {},
+  "pinData": {}
+}

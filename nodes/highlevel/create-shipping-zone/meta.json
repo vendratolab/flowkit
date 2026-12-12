@@ -1,0 +1,34 @@
+{
+  "id": "ghl-create-shipping-zone",
+  "name": "Shipping Zone - Create",
+  "description": "Create a new shipping zone with countries and regions for your store.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "🌍",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "shipping",
+    "store",
+    "zones",
+    "create"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Create shipping zones",
+    "Define geographic shipping areas",
+    "Set up regional shipping"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/store/create-shipping-zone"
+}

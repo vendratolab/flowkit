@@ -1,0 +1,32 @@
+{
+  "id": "ghl-filter-users-by-email",
+  "name": "Filter Users by Email",
+  "description": "Filters users by company ID, deleted status, and email addresses.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "📧",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "users",
+    "email",
+    "filter"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Find users by email",
+    "Bulk user lookup"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel Private Token"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/emails/filter-users-by-email"
+}

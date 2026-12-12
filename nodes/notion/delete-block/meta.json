@@ -1,0 +1,25 @@
+{
+  "id": "notion-delete-block",
+  "name": "Delete Notion Block",
+  "description": "Delete (archive) a block from a Notion page. The block is moved to trash and can be restored.",
+  "category": "api-integration",
+  "app": "notion",
+  "appName": "Notion",
+  "icon": "📝",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": ["notion", "block", "delete", "remove", "archive", "trash"],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Remove outdated content from pages",
+    "Delete specific blocks by ID",
+    "Clean up page content programmatically",
+    "Archive blocks instead of permanent deletion"
+  ],
+  "requiredCredentials": ["Notion API Key"],
+  "documentationUrl": "https://developers.notion.com/reference/delete-a-block",
+  "platforms": {
+    "n8n": "./node.json"
+  }
+}

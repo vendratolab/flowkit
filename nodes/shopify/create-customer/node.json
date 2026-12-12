@@ -1,0 +1,55 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 🛍️ Create Shopify Customer\n\nCreates a new customer in your Shopify store.\n\n**Required Input:**\n- `shopDomain`: Your Shopify store domain\n- `email`: Customer email address\n\n**Optional Fields:**\n- `first_name`: Customer first name\n- `last_name`: Customer last name\n- `phone`: Customer phone number\n- `tags`: Comma-separated tags\n- `note`: Internal note about customer\n- `accepts_marketing`: Marketing opt-in (boolean)\n- `addresses`: Array of address objects\n\n**Setup:**\n1. Create HTTP Header Auth credential\n2. Set header name: X-Shopify-Access-Token\n3. Set header value: Your Shopify access token\n\n**Output:**\nCreated customer object with generated ID",
+        "height": 238,
+        "width": 389,
+        "color": 4
+      },
+      "id": "sticky-shopify-create-customer-001",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [96, 332]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://{{ $json.shopDomain }}/admin/api/2024-01/customers.json",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Shopify-Access-Token",
+              "value": "={{ $credentials.accessToken }}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"customer\": {\n    \"email\": \"{{ $json.email }}\",\n    \"first_name\": \"{{ $json.first_name || '' }}\",\n    \"last_name\": \"{{ $json.last_name || '' }}\",\n    \"phone\": \"{{ $json.phone || '' }}\",\n    \"tags\": \"{{ $json.tags || '' }}\",\n    \"note\": \"{{ $json.note || '' }}\",\n    \"accepts_marketing\": {{ $json.accepts_marketing || false }}\n  }\n}",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "shopify-create-customer-001",
+      "name": "Create Customer",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [368, 400]
+    }
+  ],
+  "connections": {},
+  "pinData": {}
+}

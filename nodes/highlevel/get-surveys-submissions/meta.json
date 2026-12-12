@@ -1,0 +1,33 @@
+{
+  "id": "ghl-get-surveys-submissions",
+  "name": "Get Surveys Submissions",
+  "description": "Retrieves submissions for surveys in a location with filtering and pagination options.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "📊",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "surveys",
+    "submissions",
+    "responses"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "View survey responses",
+    "Filter submissions",
+    "Analyze survey data"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel Private Token"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/surveys/get-surveys-submissions"
+}

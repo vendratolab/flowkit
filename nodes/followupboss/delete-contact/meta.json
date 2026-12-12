@@ -1,0 +1,34 @@
+{
+  "id": "followupboss-delete-contact",
+  "name": "Delete Contact",
+  "description": "Delete a contact/person from Follow Up Boss CRM by their ID",
+  "category": "api-integration",
+  "app": "followupboss",
+  "appName": "Follow Up Boss",
+  "icon": "🗑️",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "followupboss",
+    "crm",
+    "contacts",
+    "people",
+    "real-estate",
+    "delete"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Remove duplicate contacts",
+    "Clean up old leads",
+    "GDPR compliance - delete customer data",
+    "Automated contact cleanup workflows"
+  ],
+  "requiredCredentials": [
+    "HTTP Basic Auth (API Key)"
+  ],
+  "platforms": {
+    "n8n": "./node.json"
+  },
+  "documentationUrl": "https://docs.followupboss.com/reference/people-id-delete"
+}

@@ -1,0 +1,35 @@
+{
+  "id": "ghl-social-planner-delete-account",
+  "name": "Social Planner - Delete Account",
+  "description": "Removes a connected social media account from the location and any groups.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "🗑️",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "social-planner",
+    "account",
+    "delete",
+    "disconnect",
+    "social-media"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Disconnect social accounts",
+    "Remove outdated connections",
+    "Manage connected platforms"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel Private Token"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/social-media-posting/social-planner-delete-account"
+}

@@ -1,0 +1,34 @@
+{
+  "id": "ghl-get-shipping-carrier",
+  "name": "Shipping Carrier - Get",
+  "description": "Retrieve a specific shipping carrier by its ID with usage statistics.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "🔍",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "shipping",
+    "store",
+    "carriers",
+    "get"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Get carrier details",
+    "View carrier info",
+    "Check tracking URLs"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/store/get-shipping-carrier"
+}

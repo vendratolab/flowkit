@@ -1,0 +1,33 @@
+{
+  "id": "followupboss-apply-action-plan",
+  "name": "Apply Action Plan",
+  "description": "Apply an action plan to a person in Follow Up Boss",
+  "category": "api-integration",
+  "app": "followupboss",
+  "appName": "Follow Up Boss",
+  "icon": "▶️",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "followupboss",
+    "crm",
+    "action-plans",
+    "automation",
+    "real-estate"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Start automated follow-ups",
+    "Apply drip campaigns",
+    "Trigger lead nurturing",
+    "Automate onboarding sequences"
+  ],
+  "requiredCredentials": [
+    "HTTP Basic Auth (API Key)"
+  ],
+  "platforms": {
+    "n8n": "./node.json"
+  },
+  "documentationUrl": "https://docs.followupboss.com/reference/actionplans-id-apply-post"
+}

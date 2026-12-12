@@ -1,0 +1,51 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 📊 Create Contact\n\n**Usage:**\nDirectly create a new contact (person) in Follow Up Boss CRM.\n\n**Required Input:**\n- `firstName`: Contact's first name\n- `lastName`: Contact's last name\n- `email`: Contact's email address\n\n**Optional Fields:**\n- `phone`: Contact's phone number\n- `address`: Street address\n- `city`, `state`, `zip`: Location details\n- `customFields`: Any custom field data\n\n**Setup:**\n1. Configure HTTP Basic Auth credentials with your Follow Up Boss API key as username (leave password blank)\n2. Pass required contact fields in incoming data\n3. Node creates the contact and returns person ID\n\n**Output:**\nReturns the created contact object with person ID and all contact details",
+        "height": 238,
+        "width": 389,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        96,
+        332
+      ],
+      "typeVersion": 1,
+      "id": "e16e7193a195ccdd935fe3120893bfc2",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.followupboss.com/v1/people",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBasicAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"firstName\": \"{{ $json.firstName }}\",\n  \"lastName\": \"{{ $json.lastName }}\",\n  \"emails\": [{\"value\": \"{{ $json.email }}\"}],\n  \"phones\": [{\"value\": \"{{ $json.phone }}\"}],\n  \"address\": \"{{ $json.address }}\",\n  \"city\": \"{{ $json.city }}\",\n  \"state\": \"{{ $json.state }}\",\n  \"zip\": \"{{ $json.zip }}\"\n}",
+        "options": {}
+      },
+      "id": "391f742e50f130284620ccaf97ebc419",
+      "name": "Create Contact",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        368,
+        400
+      ]
+    }
+  ],
+  "connections": {},
+  "pinData": {}
+}

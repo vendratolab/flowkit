@@ -1,0 +1,24 @@
+{
+  "id": "zendesk-list-tickets",
+  "name": "List Tickets from Zendesk",
+  "description": "Retrieves a list of all tickets from Zendesk Support with optional pagination and sorting.",
+  "category": "api-integration",
+  "app": "zendesk",
+  "appName": "Zendesk",
+  "icon": "🎫",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": ["zendesk", "tickets", "support", "helpdesk", "customer-service", "list"],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Export all tickets for reporting",
+    "Sync tickets with external systems",
+    "Build ticket dashboards"
+  ],
+  "requiredCredentials": ["HTTP Header Auth (API Token)"],
+  "documentationUrl": "https://developer.zendesk.com/api-reference/ticketing/tickets/tickets/#list-tickets",
+  "platforms": {
+    "n8n": "./node.json"
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 🤖 Voice AI - Create Agent\n\n**Usage:**\nCreates a new voice AI agent with configuration and settings.\n\n**Required Input:**\n- `locationId`: Location ID\n- `name`: Agent name\n- `prompt`: Agent prompt/instructions\n- `language`: Language code (e.g., en-US)\n\n**Optional Fields:**\n- `voice`: Voice ID for the agent\n- `model`: AI model to use\n- `temperature`: Response creativity (0-1)\n- `maxTokens`: Maximum response length\n- `webhookUrl`: Webhook for events\n- `transferNumber`: Phone number for transfers\n- `recordCalls`: Enable call recording (true/false)\n\n**Setup:**\n1. Configure HTTP Header Auth with GHL Private Token\n2. Pass required agent configuration\n3. Set optional parameters for behavior\n4. Node creates the voice AI agent\n\n**Output:**\nReturns created agent object with agent ID and full configuration.\n\n**Credential Setup (HTTP Header Auth):**\n1. In n8n, go to Credentials → Add Credential\n2. Select \"Header Auth\"\n3. Set Name: `Authorization`\n4. Set Value: `Bearer YOUR_ACCESS_TOKEN`\n5. Get your token from GHL Settings → Integrations → Private Integrations",
+        "height": 238,
+        "width": 389,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        96,
+        332
+      ],
+      "typeVersion": 1,
+      "id": "sticky-ghl-voice-ai-create-agent",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://services.leadconnectorhq.com/voice-ai/agents",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Version",
+              "value": "2021-07-28"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"locationId\": \"{{ $json.locationId }}\",\n  \"name\": \"{{ $json.name }}\",\n  \"prompt\": \"{{ $json.prompt }}\",\n  \"language\": \"{{ $json.language }}\",\n  \"voice\": \"{{ $json.voice }}\",\n  \"model\": \"{{ $json.model }}\",\n  \"temperature\": {{ $json.temperature }},\n  \"maxTokens\": {{ $json.maxTokens }},\n  \"webhookUrl\": \"{{ $json.webhookUrl }}\",\n  \"transferNumber\": \"{{ $json.transferNumber }}\",\n  \"recordCalls\": {{ $json.recordCalls || false }}\n}",
+        "options": {}
+      },
+      "id": "ghl-voice-ai-create-agent-001",
+      "name": "GHL Voice AI - Create Agent",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        368,
+        400
+      ]
+    }
+  ],
+  "connections": {},
+  "pinData": {}
+}

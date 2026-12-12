@@ -1,0 +1,33 @@
+{
+  "id": "followupboss-list-tasks",
+  "name": "List Tasks",
+  "description": "Retrieve a list of tasks from Follow Up Boss with filtering options",
+  "category": "api-integration",
+  "app": "followupboss",
+  "appName": "Follow Up Boss",
+  "icon": "📝",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "followupboss",
+    "crm",
+    "tasks",
+    "real-estate",
+    "list"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Get all tasks for a contact",
+    "Find overdue or upcoming tasks",
+    "Build task management dashboards",
+    "Export tasks for reporting"
+  ],
+  "requiredCredentials": [
+    "HTTP Basic Auth (API Key)"
+  ],
+  "platforms": {
+    "n8n": "./node.json"
+  },
+  "documentationUrl": "https://docs.followupboss.com/reference/tasks-get"
+}

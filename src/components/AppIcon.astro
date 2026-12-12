@@ -1,0 +1,33 @@
+---
+import { Workflow, FileCheck2, ClipboardList, Sheet, Megaphone, ScanSearch, Webhook, MessagesSquare, Bug, FileCode2, Blocks, ChartNoAxesCombined, PhoneCall, Building2 } from '@lucide/astro';
+import { siAirtable, siDiscord, siGooglesheets, siHubspot, siMailchimp, siMake, siN8n, siNotion, siReddit, siShopify, siStripe, siTelegram, siWoocommerce, siZendesk, siZoho } from 'simple-icons';
+const { name, size = 36 } = Astro.props;
+const logos = {
+  airtable: siAirtable, discord: siDiscord, 'google-sheets': siGooglesheets, hubspot: siHubspot,
+  mailchimp: siMailchimp, make: siMake, n8n: siN8n, notion: siNotion, reddit: siReddit,
+  shopify: siShopify, stripe: siStripe, telegram: siTelegram, woocommerce: siWoocommerce, zendesk: siZendesk, 'zoho-crm': siZoho,
+};
+const logo = logos[name];
+const marks = { 'workflow-blueprint': Workflow, 'csv-cleanup': Sheet, 'meeting-notes-to-tasks': ClipboardList, 'release-notes': FileCheck2,
+  'bug-reproduction': Bug, 'campaign-brief': Megaphone, 'webhook-mapper': Webhook, 'automation-audit': ScanSearch, 'customer-voice': MessagesSquare,
+  highlevel: ChartNoAxesCombined, twilio: PhoneCall, 'followupboss': Building2, general: Blocks };
+const Mark = marks[name] || FileCode2;
+---
+<span aria-hidden="true" class="app-icon" style={`width:${size}px;height:${size}px`}>
+  {name === 'slack' ?
+    <svg viewBox="0 0 36 36" width={size} height={size}>
+      {['#36c5f0','#2eb67d','#ecb22e','#e01e5a'].map((color,i) =>
+        <g transform={`rotate(${i*90} 18 18)`} fill={color}>
+          <rect x="1" y="10" width="16" height="7" rx="3.5"/>
+          <path d="M17 8h-3.5a3.5 3.5 0 1 1 3.5-3.5Z"/>
+        </g>)}
+    </svg>
+  : logo ?
+    <svg viewBox="0 0 24 24" width={size} height={size} fill={'#'+logo.hex}><path d={logo.path} /></svg>
+  : <span class="agent" class:list={{ app: ['twilio','highlevel','followupboss','general'].includes(name) }}><Mark size={size * .66} /></span>}
+</span>
+<style>
+  .app-icon,.agent { display: inline-grid; place-items: center; flex-shrink: 0 }
+  .agent { width: 100%; height: 100%; background: #ff5825; color: #171310; border-radius: 22% }
+  .agent.app { background: #262624; color: #fff }
+</style>

@@ -1,0 +1,34 @@
+{
+  "id": "ghl-ai-update-followup-settings",
+  "name": "AI Actions - Update Followup Settings",
+  "description": "Update the followup settings for an AI action including delay, attempts, and conditions.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "⚙️",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "ai-employees",
+    "actions",
+    "agents",
+    "followup"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Configure followup behavior",
+    "Set followup delays",
+    "Manage followup attempts"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/conversations/ai-update-followup-settings"
+}

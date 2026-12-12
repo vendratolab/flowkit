@@ -1,0 +1,34 @@
+{
+  "id": "ghl-agent-typing-indicator",
+  "name": "Agent/AI-Bot Typing Indicator",
+  "description": "Sends typing indicator for live chat when agent or AI-bot is composing a message.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "⌨️",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "live-chat",
+    "typing",
+    "ai",
+    "crm"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Show typing indicator in live chat",
+    "Improve AI bot user experience",
+    "Indicate agent is responding"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2 API"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/conversations/agent-typing-indicator"
+}

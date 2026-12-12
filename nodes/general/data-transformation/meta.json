@@ -1,0 +1,29 @@
+{
+  "id": "data-transformation",
+  "name": "Transform CSV to JSON",
+  "description": "Convert CSV data to structured JSON format with field mapping and data validation. Essential for data processing pipelines.",
+  "category": "data-processing",
+  "app": "general",
+  "appName": "General Utilities",
+  "icon": "🔄",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "csv",
+    "json",
+    "transform",
+    "data",
+    "conversion"
+  ],
+  "nodeType": "n8n-nodes-base.code",
+  "author": "Community",
+  "useCases": [
+    "Import CSV files into your system",
+    "Clean and structure legacy data",
+    "Prepare data for API consumption"
+  ],
+  "requiredCredentials": [],
+  "platforms": {
+    "n8n": "./node.json"
+  }
+}

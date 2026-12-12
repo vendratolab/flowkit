@@ -1,0 +1,42 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 🏢 Get Organization from Zendesk\n\n**Usage:**\nRetrieves a specific organization by ID from Zendesk.\n\n**Required Input:**\n- `organizationId`: The ID of the organization to retrieve\n\n**Setup:**\n1. Configure HTTP Header Auth with your Zendesk credentials\n2. Replace `your-subdomain` in the URL with your Zendesk subdomain\n3. Pass the organization ID in incoming data\n\n**Output:**\nReturns the complete organization object including name, domain names, notes, tags, and custom fields.",
+        "height": 238,
+        "width": 389,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [96, 332],
+      "typeVersion": 1,
+      "id": "zendesk-get-organization-sticky",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "=https://your-subdomain.zendesk.com/api/v2/organizations/{{ $json.organizationId }}.json",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "zendesk-get-organization-node",
+      "name": "Get Organization from Zendesk",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [368, 400]
+    }
+  ],
+  "connections": {},
+  "pinData": {}
+}

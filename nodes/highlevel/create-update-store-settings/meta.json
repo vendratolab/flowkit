@@ -1,0 +1,33 @@
+{
+  "id": "ghl-create-update-store-settings",
+  "name": "Store Settings - Create/Update",
+  "description": "Create or update store settings including currency, tax, and shipping policies.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "⚙️",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "store",
+    "settings",
+    "configuration"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Configure store settings",
+    "Update store preferences",
+    "Set up store policies"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/store/create-update-store-settings"
+}

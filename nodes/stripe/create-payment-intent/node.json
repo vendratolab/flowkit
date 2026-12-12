@@ -1,0 +1,64 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 💳 Create Payment Intent in Stripe\n\n**Endpoint:** `POST https://api.stripe.com/v1/payment_intents`\n\n**Required Input:**\n- `stripeSecretKey`: Your Stripe secret key\n- `amountInCents`: Payment amount in smallest currency unit (e.g., 1000 = $10.00 USD)\n- `currency`: Three-letter ISO currency code (e.g., `usd`, `eur`, `gbp`)\n\n**Optional Input:**\n- `customerId`: Stripe customer ID (starts with `cus_`)\n- `description`: Description of the payment\n\n**Setup:**\n1. Go to Stripe Dashboard > Developers > API keys\n2. Copy your Secret key (starts with `sk_live_` or `sk_test_`)\n3. Create HTTP Header Auth credential\n4. Set Name: `Authorization`\n5. Set Value: `Bearer YOUR_STRIPE_SECRET_KEY`\n\n**Note:** Amount must be in the smallest currency unit (cents for USD).\n\n**Output:**\nReturns the PaymentIntent object including `id` (starts with `pi_`) and `client_secret` for frontend confirmation.",
+        "height": 300,
+        "width": 400,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [96, 332],
+      "typeVersion": 1,
+      "id": "sticky-stripe-create-payment-intent",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.stripe.com/v1/payment_intents",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $json.stripeSecretKey }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "form",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "amount",
+              "value": "={{ $json.amountInCents }}"
+            },
+            {
+              "name": "currency",
+              "value": "={{ $json.currency }}"
+            },
+            {
+              "name": "customer",
+              "value": "={{ $json.customerId }}"
+            },
+            {
+              "name": "description",
+              "value": "={{ $json.description }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "stripe-create-payment-intent-node",
+      "name": "Create Stripe Payment Intent",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [368, 400]
+    }
+  ],
+  "connections": {},
+  "pinData": {}
+}

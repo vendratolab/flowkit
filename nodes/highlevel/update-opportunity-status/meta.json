@@ -1,0 +1,35 @@
+{
+  "id": "ghl-update-opportunity-status",
+  "name": "Update Opportunity Status",
+  "description": "Update the status of an opportunity. Supports: open, won, lost, abandoned.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "🔄",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "opportunities",
+    "status",
+    "pipeline",
+    "sales",
+    "crm"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Mark opportunities as won",
+    "Close lost deals",
+    "Update deal status"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2 API"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/opportunities/update-opportunity-status"
+}

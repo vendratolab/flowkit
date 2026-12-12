@@ -1,0 +1,55 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 📧 Filter Users by Email\n\n**Usage:**\nFilters users by company ID, deleted status, and email addresses.\n\n**Required Input:**\n- `companyId`: Company ID\n- `emails`: Array of email addresses to filter by\n\n**Optional Fields:**\n- `deleted`: Filter by deleted status (true/false)\n\n**Setup:**\n1. Configure HTTP Header Auth with GHL Private Token\n2. Pass companyId and emails array in incoming data\n3. Optionally specify deleted status\n4. Node returns matching users\n\n**Email Array Format:**\n```json\n{\n  \"emails\": [\n    \"user1@example.com\",\n    \"user2@example.com\"\n  ]\n}\n```\n\n**Output:**\nReturns array of users matching the provided email addresses with their current status and details.\n\n**Credential Setup (HTTP Header Auth):**\n1. In n8n, go to Credentials → Add Credential\n2. Select \"Header Auth\"\n3. Set Name: `Authorization`\n4. Set Value: `Bearer YOUR_ACCESS_TOKEN`\n5. Get your token from GHL Settings → Integrations → Private Integrations",
+        "height": 238,
+        "width": 389,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        96,
+        332
+      ],
+      "typeVersion": 1,
+      "id": "sticky-ghl-filter-users-by-email",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://services.leadconnectorhq.com/users/filter",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Version",
+              "value": "2021-07-28"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"companyId\": \"{{ $json.companyId }}\",\n  \"emails\": {{ $json.emails ? JSON.stringify($json.emails) : '[]' }},\n  \"deleted\": {{ $json.deleted || false }}\n}",
+        "options": {}
+      },
+      "id": "ghl-filter-users-by-email-001",
+      "name": "GHL Filter Users by Email",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        368,
+        400
+      ]
+    }
+  ],
+  "connections": {},
+  "pinData": {}
+}

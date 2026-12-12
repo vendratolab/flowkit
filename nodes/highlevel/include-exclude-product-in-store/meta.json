@@ -1,0 +1,34 @@
+{
+  "id": "ghl-include-exclude-product-in-store",
+  "name": "Include/Exclude Product in Store",
+  "description": "Updates the status of products in a particular store.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "🏪",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "products",
+    "store",
+    "visibility",
+    "crm"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Show/hide products in store",
+    "Manage product visibility",
+    "Control store inventory"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2 API"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/products/include-exclude-product-in-store"
+}

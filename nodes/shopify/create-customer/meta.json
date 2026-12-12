@@ -1,0 +1,34 @@
+{
+  "id": "shopify-create-customer",
+  "name": "Shopify - Create Customer",
+  "description": "Create a new customer in your Shopify store with email, name, address, and optional marketing preferences.",
+  "category": "api-integration",
+  "app": "shopify",
+  "appName": "Shopify",
+  "icon": "🛍️",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "shopify",
+    "ecommerce",
+    "customers",
+    "create",
+    "crm"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Import customers from external CRM",
+    "Create customers from lead forms",
+    "Sync customers from other platforms"
+  ],
+  "requiredCredentials": [
+    "Shopify Private App"
+  ],
+  "documentationUrl": "https://shopify.dev/docs/api/admin-rest/2024-01/resources/customer#post-customers",
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  }
+}

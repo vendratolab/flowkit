@@ -1,0 +1,33 @@
+{
+  "id": "followupboss-list-notes",
+  "name": "List Notes",
+  "description": "Retrieve notes from Follow Up Boss with optional filtering",
+  "category": "api-integration",
+  "app": "followupboss",
+  "appName": "Follow Up Boss",
+  "icon": "📒",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "followupboss",
+    "crm",
+    "notes",
+    "real-estate",
+    "list"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Get all notes for a contact",
+    "Export notes for reporting",
+    "Search through contact history",
+    "Build activity timelines"
+  ],
+  "requiredCredentials": [
+    "HTTP Basic Auth (API Key)"
+  ],
+  "platforms": {
+    "n8n": "./node.json"
+  },
+  "documentationUrl": "https://docs.followupboss.com/reference/notes-get"
+}

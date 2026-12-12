@@ -1,0 +1,32 @@
+{
+  "id": "reddit-user-posts",
+  "name": "Reddit - Get User Posts",
+  "description": "Fetch posts submitted by any Reddit user. Great for analyzing user activity and content patterns. No authentication required.",
+  "category": "data-processing",
+  "app": "reddit",
+  "appName": "Reddit",
+  "icon": "📱",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "reddit",
+    "social-media",
+    "user-posts",
+    "monitoring",
+    "json-api"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Analyze user content patterns",
+    "Monitor influencer activity",
+    "Track competitor posting behavior"
+  ],
+  "requiredCredentials": [],
+  "documentationUrl": "https://www.reddit.com/dev/api/",
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  }
+}

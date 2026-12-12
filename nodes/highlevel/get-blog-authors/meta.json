@@ -1,0 +1,34 @@
+{
+  "id": "ghl-get-blog-authors",
+  "name": "Get Blog Authors",
+  "description": "Get all authors for a given location ID. Retrieve list of blog authors and their details.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "👥",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "blogs",
+    "authors",
+    "users",
+    "crm"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "List blog authors",
+    "Retrieve author information",
+    "Manage blog contributors"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2 API"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/blogs/get-blog-authors"
+}

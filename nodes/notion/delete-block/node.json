@@ -1,0 +1,42 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 📝 Delete Notion Block\n\n**Usage:**\nDelete (archive) a block from a Notion page.\n\n**Required Input:**\n- `block_id`: The ID of the block to delete\n\n**Setup:**\n1. Create a Notion integration at notion.so/my-integrations\n2. Share the page containing the block with the integration\n3. Configure HTTP Header Auth with your API key\n4. Get the block ID from Get Block Children response\n\n**Output:**\nReturns the archived block object with `archived: true`.\n\n**Warning:**\nThis action moves the block to trash. It can be restored from the Notion UI but not via API.\n\n**Note:**\nDeleting a block also deletes all its children.",
+        "height": 238,
+        "width": 389,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [96, 332],
+      "typeVersion": 1,
+      "id": "notion-delete-block-sticky",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "method": "DELETE",
+        "url": "=https://api.notion.com/v1/blocks/{{ $json.block_id }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Notion-Version",
+              "value": "2022-06-28"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "notion-delete-block-node",
+      "name": "Delete Notion Block",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [368, 400]
+    }
+  ],
+  "connections": {},
+  "pinData": {}
+}

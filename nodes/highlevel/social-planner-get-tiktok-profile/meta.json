@@ -1,0 +1,34 @@
+{
+  "id": "ghl-social-planner-get-tiktok-profile",
+  "name": "Social Planner - Get TikTok Profile",
+  "description": "Retrieves TikTok profile information for the connected account.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "📄",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "social-planner",
+    "tiktok",
+    "profile",
+    "get"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Get TikTok profile",
+    "View account information",
+    "Retrieve profile details"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel Private Token"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/social-media-posting/social-planner-get-tiktok-profile"
+}

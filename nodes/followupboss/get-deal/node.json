@@ -1,0 +1,42 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 📋 Get Deal\n\n**Usage:**\nRetrieve a specific deal by its ID from Follow Up Boss.\n\n**Required Input:**\n- `dealId`: The ID of the deal to retrieve\n\n**Setup:**\n1. Configure HTTP Basic Auth with your API key\n2. Pass the dealId in incoming data\n\n**Output:**\nReturns deal object with:\n- id, name, description\n- pipelineId, stageId\n- price, projectedCloseDate\n- people and users arrays\n- Custom fields\n- Commission settings",
+        "height": 238,
+        "width": 389,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [96, 332],
+      "typeVersion": 1,
+      "id": "sticky-get-deal-001",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "=https://api.followupboss.com/v1/deals/{{ $json.dealId }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBasicAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "node-get-deal-001",
+      "name": "Get Deal",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [368, 400]
+    }
+  ],
+  "connections": {},
+  "pinData": {}
+}

@@ -1,0 +1,35 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 💬 Get Text Message\n\n**Usage:**\nRetrieve a specific text message by ID from Follow Up Boss.\n\n**Required Input:**\n- `textMessageId`: The ID of the text message\n\n**Note:**\nSome data may be restricted and only visible in the FUB app.\n\n**Setup:**\n1. Configure HTTP Basic Auth with your API key\n2. Pass the textMessageId\n\n**Output:**\nReturns text message object with content, from/to numbers, timestamp, and status",
+        "height": 238,
+        "width": 389,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [96, 332],
+      "typeVersion": 1,
+      "id": "sticky-get-text-message-001",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "=https://api.followupboss.com/v1/textMessages/{{ $json.textMessageId }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBasicAuth",
+        "sendHeaders": true,
+        "headerParameters": {"parameters": [{"name": "Content-Type", "value": "application/json"}]},
+        "options": {}
+      },
+      "id": "node-get-text-message-001",
+      "name": "Get Text Message",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [368, 400]
+    }
+  ],
+  "connections": {},
+  "pinData": {}
+}

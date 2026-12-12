@@ -1,0 +1,34 @@
+{
+  "id": "ghl-get-calendar-events",
+  "name": "GoHighLevel - Get Calendar Events",
+  "description": "Get all calendar events within a specified date range. Retrieve scheduled appointments and blocked slots for calendar management and reporting.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "📆",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "calendar",
+    "calendar-events",
+    "appointments",
+    "date-range"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Generate calendar reports for specific date ranges",
+    "Sync calendar events to external systems",
+    "Monitor upcoming appointments and availability"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/calendars/get-calendar-events"
+}

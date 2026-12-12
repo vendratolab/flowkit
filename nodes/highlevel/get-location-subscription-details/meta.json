@@ -1,0 +1,35 @@
+{
+  "id": "ghl-get-location-subscription-details",
+  "name": "Get Location Subscription Details",
+  "description": "Fetches subscription details for a specific location from metadata.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "📄",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "saas",
+    "subscription",
+    "location",
+    "details",
+    "crm"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Check subscription status",
+    "View billing details",
+    "Retrieve plan information"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2 API (Agency-Access)"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/payments/get-location-subscription-details"
+}

@@ -1,0 +1,42 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 📋 Get Task\n\n**Usage:**\nRetrieve a specific task by its ID from Follow Up Boss.\n\n**Required Input:**\n- `taskId`: The ID of the task to retrieve\n\n**Setup:**\n1. Configure HTTP Basic Auth with your API key\n2. Pass the taskId in incoming data\n\n**Output:**\nReturns task object with:\n- id, name, type\n- personId (associated contact)\n- assignedTo, assignedUserId\n- dueDate, dueDateTime\n- isCompleted, completed timestamp\n- person object with id and name",
+        "height": 238,
+        "width": 389,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [96, 332],
+      "typeVersion": 1,
+      "id": "sticky-get-task-001",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "=https://api.followupboss.com/v1/tasks/{{ $json.taskId }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBasicAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "node-get-task-001",
+      "name": "Get Task",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [368, 400]
+    }
+  ],
+  "connections": {},
+  "pinData": {}
+}

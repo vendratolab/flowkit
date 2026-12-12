@@ -1,0 +1,45 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## ➕ Create Field in Airtable\n\n**Usage:**\nCreate a new field (column) in an Airtable table.\n\n**Required Input:**\n- `baseId`: Your Airtable base ID (starts with 'app')\n- `tableId`: Table ID (starts with 'tbl')\n- `name`: Field name\n- `type`: Field type\n\n**Request Body Format:**\n```json\n{\n  \"name\": \"Priority\",\n  \"type\": \"singleSelect\",\n  \"description\": \"Task priority\",\n  \"options\": {\n    \"choices\": [\n      { \"name\": \"High\", \"color\": \"redLight2\" },\n      { \"name\": \"Medium\", \"color\": \"yellowLight2\" },\n      { \"name\": \"Low\", \"color\": \"greenLight2\" }\n    ]\n  }\n}\n```\n\n**Common Field Types:**\nsingleLineText, multilineText, number, checkbox, singleSelect, multipleSelects, date, dateTime, email, url, phoneNumber, rating\n\n**Setup:**\nSet Authorization header with Bearer token",
+        "height": 238,
+        "width": 389,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [96, 332],
+      "typeVersion": 1,
+      "id": "sticky-airtable-create-field",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://api.airtable.com/v0/meta/bases/{{ $json.baseId }}/tables/{{ $json.tableId }}/fields",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"name\": \"{{ $json.fieldName }}\",\n  \"type\": \"{{ $json.fieldType }}\",\n  \"description\": \"{{ $json.fieldDescription }}\"\n}",
+        "options": {}
+      },
+      "id": "airtable-create-field-node",
+      "name": "Create Airtable Field",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [368, 400]
+    }
+  ],
+  "connections": {},
+  "pinData": {}
+}

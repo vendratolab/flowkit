@@ -1,0 +1,45 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 👍 Slack Add Reaction\n\n**Usage:**\nAdd an emoji reaction to a message in Slack using the reactions.add API.\n\n**Required Input:**\n- `channel`: Channel ID containing the message\n- `timestamp`: Message timestamp (ts) to react to\n- `name`: Emoji name without colons (e.g., thumbsup, white_check_mark)\n\n**Setup:**\n1. Configure Slack OAuth2 credentials with `reactions:write` scope\n2. Pass channel ID, message timestamp, and emoji name\n3. Use standard or custom workspace emoji names\n\n**Output:**\nReturns ok: true on success",
+        "height": 238,
+        "width": 389,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [96, 332],
+      "typeVersion": 1,
+      "id": "sticky-slack-add-reaction-001",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://slack.com/api/reactions.add",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "oAuth2Api",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"channel\": \"{{ $json.channel }}\",\n  \"timestamp\": \"{{ $json.timestamp }}\",\n  \"name\": \"{{ $json.name }}\"\n}",
+        "options": {}
+      },
+      "id": "slack-add-reaction-001",
+      "name": "Slack Add Reaction",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [368, 400]
+    }
+  ],
+  "connections": {},
+  "pinData": {}
+}

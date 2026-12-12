@@ -1,0 +1,34 @@
+{
+  "id": "ghl-get-blog-categories",
+  "name": "Get Blog Categories",
+  "description": "Get all blog categories for a given location ID. Retrieve organized taxonomy for blog content.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "🏷️",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "blogs",
+    "categories",
+    "taxonomy",
+    "crm"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "List blog categories",
+    "Retrieve content taxonomy",
+    "Organize blog structure"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2 API"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/blogs/get-blog-categories"
+}

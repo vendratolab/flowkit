@@ -1,0 +1,34 @@
+{
+  "id": "ghl-get-appointment",
+  "name": "GoHighLevel - Get Appointment",
+  "description": "Retrieve appointment details by appointment ID. Access complete appointment information including contact, calendar, and time slot data.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "🔍",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "appointments",
+    "calendar-events",
+    "lookup",
+    "scheduling"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Retrieve appointment details for validation",
+    "Fetch appointment data for processing workflows",
+    "Lookup appointment information by ID"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/calendars/get-appointment"
+}

@@ -1,0 +1,34 @@
+{
+  "id": "ghl-get-campaigns",
+  "name": "GoHighLevel - Get Campaigns",
+  "description": "Retrieve all marketing campaigns in a location. Access campaign data for marketing automation and reporting workflows.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "📢",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "campaigns",
+    "marketing",
+    "automation",
+    "list"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "List all marketing campaigns for reporting",
+    "Sync campaign data to external analytics",
+    "Build campaign selection interfaces"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/campaigns/get-campaigns"
+}

@@ -1,0 +1,34 @@
+{
+  "id": "ghl-update-appointment",
+  "name": "GoHighLevel - Update Appointment",
+  "description": "Update appointment details including time, contact, calendar, and status. Modify existing appointments programmatically for dynamic scheduling workflows.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "📝",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "appointments",
+    "calendar-events",
+    "update",
+    "scheduling"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Reschedule appointments based on availability changes",
+    "Update appointment details from external systems",
+    "Modify appointment status in automated workflows"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/calendars/update-appointment"
+}

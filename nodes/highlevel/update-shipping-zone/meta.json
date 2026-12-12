@@ -1,0 +1,34 @@
+{
+  "id": "ghl-update-shipping-zone",
+  "name": "Shipping Zone - Update",
+  "description": "Update an existing shipping zone's name, countries, or regions.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "✏️",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "shipping",
+    "store",
+    "zones",
+    "update"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Update zone settings",
+    "Modify zone countries",
+    "Change zone regions"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/store/update-shipping-zone"
+}

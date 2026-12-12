@@ -1,0 +1,55 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 📊 Update Opportunity Status\n\n**Usage:**\nUpdates the status of an existing opportunity (won, lost, abandoned, or open).\n\n**Required Input:**\n- `opportunityId`: The unique ID of the opportunity to update\n- `status`: New status value (open, won, lost, or abandoned)\n\n**Optional Fields:**\nNone - only opportunityId and status are needed\n\n**Setup:**\n1. Configure HTTP Header Auth with GHL Private Token\n2. Pass opportunityId and status in incoming data\n3. Node returns updated opportunity details\n\n**Output:**\nUpdated opportunity object with new status applied\n\n**Credential Setup (HTTP Header Auth):**\n1. In n8n, go to Credentials → Add Credential\n2. Select \"Header Auth\"\n3. Set Name: `Authorization`\n4. Set Value: `Bearer YOUR_ACCESS_TOKEN`\n5. Get your token from GHL Settings → Integrations → Private Integrations",
+        "height": 238,
+        "width": 389,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        96,
+        332
+      ],
+      "typeVersion": 1,
+      "id": "sticky-ghl-update-opportunity-status",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "method": "PUT",
+        "url": "=https://services.leadconnectorhq.com/opportunities/{{ $json.opportunityId }}/status",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Version",
+              "value": "2021-07-28"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"status\": \"{{ $json.status }}\"\n}",
+        "options": {}
+      },
+      "id": "ghl-api-update-opportunity-status-001",
+      "name": "GHL Update Opportunity Status",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        368,
+        400
+      ]
+    }
+  ],
+  "connections": {},
+  "pinData": {}
+}

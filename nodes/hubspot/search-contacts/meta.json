@@ -1,0 +1,34 @@
+{
+  "id": "hubspot-search-contacts",
+  "name": "Search Contacts in HubSpot",
+  "description": "Search HubSpot CRM contacts using filter groups, such as finding a contact by email address.",
+  "category": "api-integration",
+  "app": "hubspot",
+  "appName": "HubSpot",
+  "icon": "🟠",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "hubspot",
+    "crm",
+    "contact",
+    "search",
+    "api"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Find contacts by email",
+    "Check if contact exists",
+    "De-duplicate leads"
+  ],
+  "requiredCredentials": [
+    "HTTP Header Auth"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://developers.hubspot.com/docs/api/crm/contacts"
+}

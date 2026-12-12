@@ -1,0 +1,34 @@
+{
+  "id": "airtable-create-base",
+  "name": "Create Base in Airtable",
+  "description": "Create a new Airtable base with specified tables and fields. Requires workspace ID and at least one table definition.",
+  "category": "api-integration",
+  "app": "airtable",
+  "appName": "Airtable",
+  "icon": "🆕",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "airtable",
+    "database",
+    "base",
+    "create",
+    "api"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Programmatically create new bases",
+    "Set up project templates",
+    "Automate base provisioning"
+  ],
+  "requiredCredentials": [
+    "HTTP Header Auth"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://airtable.com/developers/web/api/create-base"
+}

@@ -1,0 +1,34 @@
+{
+  "id": "airtable-update-record",
+  "name": "Update Record in Airtable",
+  "description": "Update a single record in an Airtable table. Use PATCH for partial updates or PUT for complete replacement.",
+  "category": "api-integration",
+  "app": "airtable",
+  "appName": "Airtable",
+  "icon": "✏️",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "airtable",
+    "database",
+    "record",
+    "update",
+    "api"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Update existing records",
+    "Modify record field values",
+    "Sync changes from external systems"
+  ],
+  "requiredCredentials": [
+    "HTTP Header Auth"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://airtable.com/developers/web/api/update-record"
+}

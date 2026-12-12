@@ -1,0 +1,32 @@
+{
+  "id": "ghl-list-active-numbers",
+  "name": "Phone Numbers - List Active Numbers",
+  "description": "Retrieve a paginated list of active phone numbers for a specific location with filtering and exclusion options.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "📞",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "phone-numbers",
+    "list"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "List phone numbers",
+    "View active numbers",
+    "Manage phone inventory"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/phone-system/list-active-numbers"
+}

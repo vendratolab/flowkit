@@ -1,0 +1,24 @@
+{
+  "id": "zendesk-get-ticket",
+  "name": "Get Ticket from Zendesk",
+  "description": "Retrieves a specific ticket by ID from Zendesk Support including all ticket details, comments, and metadata.",
+  "category": "api-integration",
+  "app": "zendesk",
+  "appName": "Zendesk",
+  "icon": "🎫",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": ["zendesk", "ticket", "support", "helpdesk", "customer-service", "get"],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Retrieve ticket details for processing",
+    "Check ticket status in workflows",
+    "Sync ticket data with other systems"
+  ],
+  "requiredCredentials": ["HTTP Header Auth (API Token)"],
+  "documentationUrl": "https://developer.zendesk.com/api-reference/ticketing/tickets/tickets/#show-ticket",
+  "platforms": {
+    "n8n": "./node.json"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 📊 Create Task\n\n**Usage:**\nCreate a task or to-do item for a contact in Follow Up Boss to manage follow-ups and activities.\n\n**Required Input:**\n- `personId`: The ID of the contact for this task\n- `description`: Task description/title\n- `dueDate`: When the task is due (ISO 8601 format)\n\n**Optional Fields:**\n- `assignedTo`: User ID to assign task to\n- `priority`: Task priority level\n- `completed`: Mark as completed (true/false)\n\n**Setup:**\n1. Configure HTTP Basic Auth credentials with your Follow Up Boss API key as username (leave password blank)\n2. Pass personId, description, and dueDate in incoming data\n3. Node creates the task and assigns it\n\n**Output:**\nReturns the created task object with task ID and details",
+        "height": 238,
+        "width": 389,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        96,
+        332
+      ],
+      "typeVersion": 1,
+      "id": "3c4af773c6c755eb1a4b05aa233fbcfe",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.followupboss.com/v1/tasks",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBasicAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"personId\": \"{{ $json.personId }}\",\n  \"description\": \"{{ $json.description }}\",\n  \"dueDate\": \"{{ $json.dueDate }}\",\n  \"assignedTo\": \"{{ $json.assignedTo }}\",\n  \"priority\": \"{{ $json.priority }}\",\n  \"completed\": {{ $json.completed || false }}\n}",
+        "options": {}
+      },
+      "id": "997cc12ee2ba6c0b0c2fd3d3e3992ef0",
+      "name": "Create Task",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        368,
+        400
+      ]
+    }
+  ],
+  "connections": {},
+  "pinData": {}
+}

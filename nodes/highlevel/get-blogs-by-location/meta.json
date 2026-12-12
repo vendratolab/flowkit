@@ -1,0 +1,34 @@
+{
+  "id": "ghl-get-blogs-by-location",
+  "name": "Get Blogs by Location ID",
+  "description": "Get blogs using Location ID. Retrieve all blog sites associated with a specific location.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "📖",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "blogs",
+    "location",
+    "sites",
+    "crm"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "List all blog sites",
+    "Retrieve location blogs",
+    "Manage multiple blogs"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2 API"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/locations/get-blogs-by-location"
+}

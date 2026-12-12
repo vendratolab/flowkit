@@ -1,0 +1,45 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## ✏️ Update Team\n\n**Usage:**\nUpdate an existing team in Follow Up Boss.\n\n**Required Input:**\n- `teamId`: The ID of the team to update\n\n**Optional Fields:**\n- `userIds`: Complete list of member user IDs\n- `leaderIds`: Complete list of team leader user IDs\n\n**Important:**\nAlways send the COMPLETE list of userIds/leaderIds. To remove a user, get current list first, modify it, then send back.\n\n**Setup:**\n1. Configure HTTP Basic Auth with your API key\n2. Pass teamId and updated arrays\n\n**Output:**\nReturns updated team object",
+        "height": 238,
+        "width": 389,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [96, 332],
+      "typeVersion": 1,
+      "id": "sticky-update-team-001",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "method": "PUT",
+        "url": "=https://api.followupboss.com/v1/teams/{{ $json.teamId }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBasicAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"userIds\": {{ JSON.stringify($json.userIds || []) }},\n  \"leaderIds\": {{ JSON.stringify($json.leaderIds || []) }}\n}",
+        "options": {}
+      },
+      "id": "node-update-team-001",
+      "name": "Update Team",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [368, 400]
+    }
+  ],
+  "connections": {},
+  "pinData": {}
+}

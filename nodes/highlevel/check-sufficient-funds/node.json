@@ -1,0 +1,48 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 💳 Check Sufficient Funds\n\n**Usage:**\nChecks if a GoHighLevel wallet has sufficient funds for a transaction.\n\n**Required Input:**\n- `locationId`: Location ID\n- `amount`: Amount to check\n\n**Setup:**\n1. Configure HTTP Header Auth with GHL Private Token\n2. Pass locationId and amount in incoming data\n3. Node returns fund availability status\n\n**Output:**\nReturns boolean indicating if funds are sufficient and current balance information\n\n**Credential Setup (HTTP Header Auth):**\n1. In n8n, go to Credentials → Add Credential\n2. Select \"Header Auth\"\n3. Set Name: `Authorization`\n4. Set Value: `Bearer YOUR_ACCESS_TOKEN`\n5. Get your token from GHL Settings → Integrations → Private Integrations",
+        "height": 238,
+        "width": 389,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        96,
+        332
+      ],
+      "typeVersion": 1,
+      "id": "sticky-ghl-check-sufficient-funds",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "=https://services.leadconnectorhq.com/payments/wallet/check-funds?locationId={{ $json.locationId }}&amount={{ $json.amount }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Version",
+              "value": "2021-07-28"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "ghl-api-check-sufficient-funds-001",
+      "name": "GHL Check Sufficient Funds",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        368,
+        400
+      ]
+    }
+  ],
+  "connections": {},
+  "pinData": {}
+}

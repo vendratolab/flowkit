@@ -1,0 +1,70 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 📱 GET Subreddit Information\n\nFetches detailed information about any subreddit.\n\n**Required Parameters:**\n- `subreddit`: Name of the subreddit (without r/ prefix)\n\n**No Authentication Needed:**\nUses Reddit's public JSON API.\n\n**Output:**\nReturns subreddit details including:\n- Subscriber count and active users\n- Description and public description\n- Creation date\n- NSFW status\n- Subreddit type (public/private/restricted)",
+        "height": 238,
+        "width": 389,
+        "color": 4
+      },
+      "id": "sticky-reddit-subinfo-001",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [96, 332]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "=https://www.reddit.com/r/{{ $json.subreddit }}/about.json",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "User-Agent",
+              "value": "n8n-workflow-automation/1.0"
+            }
+          ]
+        },
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "json",
+              "fullResponse": false
+            }
+          }
+        }
+      },
+      "id": "reddit-subinfo-001",
+      "name": "Get Subreddit Info",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [368, 400]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "// Extract and format subreddit information\nconst data = $input.item.json.data;\n\nconst formatted = {\n  name: data.display_name,\n  title: data.title,\n  description: data.public_description || data.description || '',\n  subscribers: data.subscribers,\n  activeUsers: data.accounts_active || 0,\n  created: new Date(data.created_utc * 1000).toISOString(),\n  url: `https://reddit.com${data.url}`,\n  isNSFW: data.over18,\n  subredditType: data.subreddit_type,\n  language: data.lang || 'en',\n  icon: data.icon_img || data.community_icon || '',\n  banner: data.banner_background_image || '',\n  primaryColor: data.primary_color || '',\n  allowImages: data.allow_images,\n  allowVideos: data.allow_videos\n};\n\nreturn [{ json: formatted }];"
+      },
+      "id": "reddit-subinfo-transform-001",
+      "name": "Transform Subreddit Data",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [550, 400]
+    }
+  ],
+  "connections": {
+    "Get Subreddit Info": {
+      "main": [
+        [
+          {
+            "node": "Transform Subreddit Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {}
+}

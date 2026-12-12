@@ -1,0 +1,33 @@
+{
+  "id": "ghl-get-funnels-list",
+  "name": "Get Funnels List",
+  "description": "Fetch list of all funnels based on query parameters. Retrieve funnels with filtering and pagination.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "🎯",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "funnels",
+    "list",
+    "crm"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "List all funnels",
+    "Filter funnels by category",
+    "Manage funnel library"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2 API"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/funnels/get-funnels-list"
+}

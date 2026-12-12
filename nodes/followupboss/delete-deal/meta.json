@@ -1,0 +1,34 @@
+{
+  "id": "followupboss-delete-deal",
+  "name": "Delete Deal",
+  "description": "Delete a deal from Follow Up Boss by its ID",
+  "category": "api-integration",
+  "app": "followupboss",
+  "appName": "Follow Up Boss",
+  "icon": "🗑️",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "followupboss",
+    "crm",
+    "deals",
+    "real-estate",
+    "delete",
+    "pipeline"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Remove lost deals",
+    "Clean up test deals",
+    "Delete duplicate deals",
+    "Automated deal cleanup"
+  ],
+  "requiredCredentials": [
+    "HTTP Basic Auth (API Key)"
+  ],
+  "platforms": {
+    "n8n": "./node.json"
+  },
+  "documentationUrl": "https://docs.followupboss.com/reference/deals-id-delete"
+}

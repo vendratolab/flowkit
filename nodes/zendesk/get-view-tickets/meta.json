@@ -1,0 +1,24 @@
+{
+  "id": "zendesk-get-view-tickets",
+  "name": "Get Tickets from View in Zendesk",
+  "description": "Executes a view and returns the tickets that match its conditions.",
+  "category": "api-integration",
+  "app": "zendesk",
+  "appName": "Zendesk",
+  "icon": "📋",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": ["zendesk", "views", "tickets", "filter", "support", "helpdesk", "execute"],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Get tickets matching a saved view",
+    "Execute custom ticket filters",
+    "Build automated ticket processing workflows"
+  ],
+  "requiredCredentials": ["HTTP Header Auth (API Token)"],
+  "documentationUrl": "https://developer.zendesk.com/api-reference/ticketing/business-rules/views/#execute-view",
+  "platforms": {
+    "n8n": "./node.json"
+  }
+}

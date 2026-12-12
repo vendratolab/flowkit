@@ -1,0 +1,55 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 🔄 Update Scheduled Recurring Invoice\n\n**Usage:**\nUpdates a specific occurrence in a recurring invoice schedule.\n\n**Required Input:**\n- `scheduleId`: Schedule ID\n- `occurrenceId`: Specific occurrence ID to update\n\n**Optional Fields:**\n- `amount`, `items`, `dueDate`, `notes`\n\n**Setup:**\n1. Configure GoHighLevel OAuth2 or HTTP Header Auth with \"invoices.write\" permission\n2. Pass scheduleId, occurrenceId, and update data\n3. Only affects the specific occurrence, not the entire schedule\n\n**Output:**\nReturns updated occurrence details\n\n**Credential Setup (HTTP Header Auth):**\n1. In n8n, go to Credentials → Add Credential\n2. Select \"Header Auth\"\n3. Set Name: `Authorization`\n4. Set Value: `Bearer YOUR_ACCESS_TOKEN`\n5. Get your token from GHL Settings → Integrations → Private Integrations",
+        "height": 238,
+        "width": 389,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        96,
+        332
+      ],
+      "typeVersion": 1,
+      "id": "sticky-ghl-update-scheduled-recurring-invoice",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "method": "PUT",
+        "url": "=https://services.leadconnectorhq.com/invoices/schedule/{{ $json.scheduleId }}/recurring",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Version",
+              "value": "2021-07-28"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ $json.recurringData || $json }}",
+        "options": {}
+      },
+      "id": "ghl-api-update-scheduled-recurring-invoice-001",
+      "name": "GHL Update Scheduled Recurring Invoice",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        368,
+        400
+      ]
+    }
+  ],
+  "connections": {},
+  "pinData": {}
+}

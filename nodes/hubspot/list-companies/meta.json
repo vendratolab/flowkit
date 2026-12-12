@@ -1,0 +1,33 @@
+{
+  "id": "hubspot-list-companies",
+  "name": "List Companies in HubSpot",
+  "description": "Retrieve a list of companies from HubSpot CRM with properties like name, domain, and industry.",
+  "category": "api-integration",
+  "app": "hubspot",
+  "appName": "HubSpot",
+  "icon": "🟠",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "hubspot",
+    "crm",
+    "company",
+    "list",
+    "api"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "List all companies in HubSpot",
+    "Sync company data to other systems"
+  ],
+  "requiredCredentials": [
+    "HTTP Header Auth"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://developers.hubspot.com/docs/api/crm/companies"
+}

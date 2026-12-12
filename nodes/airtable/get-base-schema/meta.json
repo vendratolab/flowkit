@@ -1,0 +1,35 @@
+{
+  "id": "airtable-get-base-schema",
+  "name": "Get Base Schema from Airtable",
+  "description": "Retrieve the complete schema of an Airtable base including all tables, fields, and views. Essential for dynamic integrations.",
+  "category": "api-integration",
+  "app": "airtable",
+  "appName": "Airtable",
+  "icon": "🏗️",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "airtable",
+    "database",
+    "schema",
+    "tables",
+    "fields",
+    "api"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Discover base structure",
+    "Build dynamic field mappings",
+    "Generate documentation for bases"
+  ],
+  "requiredCredentials": [
+    "HTTP Header Auth"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://airtable.com/developers/web/api/get-base-schema"
+}

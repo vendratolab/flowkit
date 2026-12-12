@@ -1,0 +1,42 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 👁️ List Views from Airtable\n\n**Usage:**\nRetrieve all views from an Airtable base.\n\n**Required Input:**\n- `baseId`: Your Airtable base ID (starts with 'app')\n\n**Optional Parameters:**\n- `include`: Add 'visibleFieldIds' for grid view field visibility\n\n**Setup:**\n1. Create HTTP Header Auth credential\n2. Set Name: `Authorization`\n3. Set Value: `Bearer YOUR_PERSONAL_ACCESS_TOKEN`\n4. Ensure token has `schema.bases:read` scope\n\n**Output:**\nReturns views array:\n```json\n{\n  \"views\": [\n    {\n      \"id\": \"viwXXX\",\n      \"name\": \"Grid view\",\n      \"type\": \"grid\"\n    },\n    {\n      \"id\": \"viwYYY\",\n      \"name\": \"Kanban\",\n      \"type\": \"kanban\"\n    }\n  ]\n}\n```\n\n**View Types:**\ngrid, form, calendar, gallery, kanban, timeline, block (Gantt)",
+        "height": 238,
+        "width": 389,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [96, 332],
+      "typeVersion": 1,
+      "id": "sticky-airtable-list-views",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "=https://api.airtable.com/v0/meta/bases/{{ $json.baseId }}/views",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "airtable-list-views-node",
+      "name": "List Airtable Views",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [368, 400]
+    }
+  ],
+  "connections": {},
+  "pinData": {}
+}

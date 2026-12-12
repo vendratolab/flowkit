@@ -1,0 +1,35 @@
+{
+  "id": "ghl-social-planner-attach-facebook-pages",
+  "name": "Social Planner - Attach Facebook Pages",
+  "description": "Enables specific Facebook pages for social posting in GoHighLevel.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "📎",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "social-planner",
+    "facebook",
+    "pages",
+    "attach",
+    "enable"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Enable Facebook pages",
+    "Configure posting destinations",
+    "Set up Facebook pages"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel Private Token"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/social-media-posting/social-planner-attach-facebook-pages"
+}

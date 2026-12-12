@@ -1,0 +1,34 @@
+{
+  "id": "ghl-get-blog-posts-by-blog-id",
+  "name": "Get Blog Posts by Blog ID",
+  "description": "Get blog posts for any given blog site using blog ID. Retrieve all posts with pagination support.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "📚",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "blogs",
+    "posts",
+    "list",
+    "crm"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "List all blog posts",
+    "Retrieve blog content",
+    "Export blog data"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2 API"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/blogs/get-blog-posts-by-blog-id"
+}

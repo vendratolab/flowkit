@@ -1,0 +1,15 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Library from '../../components/Library.astro';
+import { categories, items } from '../../lib/library';
+import { nodes } from '../../lib/nodes';
+export function getStaticPaths() {
+  return Object.entries(categories).map(([slug, label]) => ({ params: {category: slug}, props: {slug, label} }));
+}
+const { slug, label } = Astro.props;
+const ids = new Set(nodes.filter(n => n.category === slug).map(n => n.id));
+const intro = 'Explore ' + label.toLowerCase() + ' templates by app and platform.';
+---
+<BaseLayout title={label + ' | FlowKit'} description={intro}>
+  <Library title={label} intro={intro} subset={items.filter(i => i.kind === 'node' && ids.has(i.id))}/>
+</BaseLayout>

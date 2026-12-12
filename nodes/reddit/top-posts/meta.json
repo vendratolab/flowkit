@@ -1,0 +1,32 @@
+{
+  "id": "reddit-top-posts",
+  "name": "Reddit - Get Top Posts",
+  "description": "Fetch top posts from any subreddit with time filtering (hour, day, week, month, year, all). No authentication required.",
+  "category": "data-processing",
+  "app": "reddit",
+  "appName": "Reddit",
+  "icon": "📱",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "reddit",
+    "social-media",
+    "monitoring",
+    "top-posts",
+    "json-api"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Find best performing content in subreddits",
+    "Analyze trending topics over different time periods",
+    "Curate high-quality content for newsletters"
+  ],
+  "requiredCredentials": [],
+  "documentationUrl": "https://www.reddit.com/dev/api/",
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  }
+}

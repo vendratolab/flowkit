@@ -1,0 +1,46 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 📜 Slack Get Channel History\n\n**Usage:**\nFetch message history from a Slack channel using the conversations.history API.\n\n**Required Input:**\n- `channel`: Channel ID to fetch history from\n\n**Optional Fields:**\n- `limit`: Number of messages to return (default 100)\n- `oldest`: Start of time range (Unix timestamp)\n- `latest`: End of time range (Unix timestamp)\n- `cursor`: Pagination cursor\n\n**Setup:**\n1. Configure Slack OAuth2 credentials with `channels:history` scope\n2. Pass the channel ID\n3. Use oldest/latest for time-based filtering\n\n**Output:**\nReturns array of message objects with text, user, ts, reactions, etc.",
+        "height": 238,
+        "width": 389,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [96, 332],
+      "typeVersion": 1,
+      "id": "sticky-slack-get-channel-history-001",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "https://slack.com/api/conversations.history",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "oAuth2Api",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "channel",
+              "value": "={{ $json.channel }}"
+            },
+            {
+              "name": "limit",
+              "value": "100"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "slack-get-channel-history-001",
+      "name": "Slack Get Channel History",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [368, 400]
+    }
+  ],
+  "connections": {},
+  "pinData": {}
+}

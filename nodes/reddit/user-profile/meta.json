@@ -1,0 +1,32 @@
+{
+  "id": "reddit-user-profile",
+  "name": "Reddit - Get User Profile",
+  "description": "Get public profile information for any Reddit user including karma, account age, and trophy count. No authentication required.",
+  "category": "data-processing",
+  "app": "reddit",
+  "appName": "Reddit",
+  "icon": "📱",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "reddit",
+    "social-media",
+    "user-profile",
+    "analytics",
+    "json-api"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Verify user credibility before engagement",
+    "Analyze influencer metrics",
+    "Build user research databases"
+  ],
+  "requiredCredentials": [],
+  "documentationUrl": "https://www.reddit.com/dev/api/",
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  }
+}

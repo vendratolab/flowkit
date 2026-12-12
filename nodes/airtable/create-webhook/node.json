@@ -1,0 +1,45 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 🔔 Create Webhook in Airtable\n\n**Usage:**\nCreate a webhook to receive notifications on record changes.\n\n**Required Input:**\n- `baseId`: Your Airtable base ID (starts with 'app')\n- `notificationUrl`: URL to receive webhook payloads\n- `specification`: Webhook configuration object\n\n**Request Body Format:**\n```json\n{\n  \"notificationUrl\": \"https://your-endpoint.com/webhook\",\n  \"specification\": {\n    \"options\": {\n      \"filters\": {\n        \"dataTypes\": [\"tableData\"],\n        \"recordChangeScope\": \"tblXXX\"\n      }\n    }\n  }\n}\n```\n\n**Data Types:**\n- tableData: Record changes\n- tableFields: Field changes\n- tableMetadata: Table changes\n\n**Setup:**\nSet Authorization header with Bearer token\nEnsure token has `webhook:manage` scope\n\n**Note:** Webhooks expire after 7 days",
+        "height": 238,
+        "width": 389,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [96, 332],
+      "typeVersion": 1,
+      "id": "sticky-airtable-create-webhook",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://api.airtable.com/v0/bases/{{ $json.baseId }}/webhooks",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"notificationUrl\": \"{{ $json.notificationUrl }}\",\n  \"specification\": {\n    \"options\": {\n      \"filters\": {\n        \"dataTypes\": [\"tableData\"],\n        \"recordChangeScope\": \"{{ $json.tableId }}\"\n      }\n    }\n  }\n}",
+        "options": {}
+      },
+      "id": "airtable-create-webhook-node",
+      "name": "Create Airtable Webhook",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [368, 400]
+    }
+  ],
+  "connections": {},
+  "pinData": {}
+}

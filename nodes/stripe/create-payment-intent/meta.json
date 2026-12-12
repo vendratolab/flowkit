@@ -1,0 +1,26 @@
+{
+  "id": "stripe-create-payment-intent",
+  "name": "Create Payment Intent in Stripe",
+  "description": "Create a Stripe PaymentIntent to initiate a payment flow for a specific amount and currency.",
+  "category": "api-integration",
+  "app": "stripe",
+  "appName": "Stripe",
+  "icon": "💳",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": ["stripe", "payment", "payment-intent", "charge", "checkout", "billing"],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Initiate a payment",
+    "Charge a customer",
+    "Accept payment on checkout"
+  ],
+  "requiredCredentials": ["HTTP Header Auth"],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://stripe.com/docs/api/payment_intents/create"
+}

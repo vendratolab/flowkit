@@ -1,0 +1,64 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 💳 Create Customer in Stripe\n\n**Endpoint:** `POST https://api.stripe.com/v1/customers`\n\n**Required Input:**\n- `stripeSecretKey`: Your Stripe secret key\n- `email`: Customer email address\n- `name`: Customer full name\n- `phone`: Customer phone number (optional)\n- `description`: Internal description (optional)\n\n**Setup:**\n1. Go to Stripe Dashboard > Developers > API keys\n2. Copy your Secret key (starts with `sk_live_` or `sk_test_`)\n3. Create HTTP Header Auth credential\n4. Set Name: `Authorization`\n5. Set Value: `Bearer YOUR_STRIPE_SECRET_KEY`\n\n**Note:** Stripe uses `application/x-www-form-urlencoded` encoding, not JSON.\n\n**Output:**\nReturns the created customer object including `id` (starts with `cus_`)",
+        "height": 280,
+        "width": 400,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [96, 332],
+      "typeVersion": 1,
+      "id": "sticky-stripe-create-customer",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.stripe.com/v1/customers",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $json.stripeSecretKey }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "form",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "email",
+              "value": "={{ $json.email }}"
+            },
+            {
+              "name": "name",
+              "value": "={{ $json.name }}"
+            },
+            {
+              "name": "phone",
+              "value": "={{ $json.phone }}"
+            },
+            {
+              "name": "description",
+              "value": "={{ $json.description }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "stripe-create-customer-node",
+      "name": "Create Stripe Customer",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [368, 400]
+    }
+  ],
+  "connections": {},
+  "pinData": {}
+}

@@ -1,0 +1,34 @@
+{
+  "id": "ghl-update-appointment-note",
+  "name": "GoHighLevel - Update Appointment Note",
+  "description": "Update existing appointment notes. Modify note content for corrections, additions, or updates to appointment documentation.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "📝",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "appointments",
+    "notes",
+    "documentation",
+    "update"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Modify appointment notes based on new information",
+    "Update meeting documentation automatically",
+    "Correct or enhance existing appointment notes"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/calendars/update-appointment-note"
+}

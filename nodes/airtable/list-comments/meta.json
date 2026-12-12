@@ -1,0 +1,34 @@
+{
+  "id": "airtable-list-comments",
+  "name": "List Comments from Airtable",
+  "description": "Retrieve all comments from an Airtable record. Includes comment text, author, and timestamps.",
+  "category": "api-integration",
+  "app": "airtable",
+  "appName": "Airtable",
+  "icon": "💬",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "airtable",
+    "database",
+    "comments",
+    "list",
+    "api"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Fetch record discussions",
+    "Track comment history",
+    "Export comments for reporting"
+  ],
+  "requiredCredentials": [
+    "HTTP Header Auth"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://airtable.com/developers/web/api/list-comments"
+}

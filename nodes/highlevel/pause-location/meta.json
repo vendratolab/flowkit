@@ -1,0 +1,35 @@
+{
+  "id": "ghl-pause-location",
+  "name": "Pause Location",
+  "description": "Pauses or unpauses a sub-account for a given location ID.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "⏸️",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "saas",
+    "pause",
+    "location",
+    "management",
+    "crm"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Pause location access",
+    "Temporarily disable sub-accounts",
+    "Manage location status"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2 API (Agency-Access)"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/locations/pause-location"
+}

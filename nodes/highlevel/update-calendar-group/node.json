@@ -1,0 +1,55 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## ✏️ Update Calendar Group\n\n**Usage:**\nUpdates an existing calendar group by ID.\n\n**Required Input:**\n- `groupId`: Calendar group ID to update\n\n**Optional Fields:**\n- `name`: Update group name\n- `slug`: Update URL slug\n- `description`: Update description\n- `isActive`: Enable/disable group\n- `calendarIds`: Update calendar list\n\n**Setup:**\n1. Configure GoHighLevel OAuth2 credentials\n2. Pass groupId and fields to update\n3. Node returns updated group object\n\n**Credential Setup (HTTP Header Auth):**\n1. In n8n, go to Credentials → Add Credential\n2. Select \"Header Auth\"\n3. Set Name: `Authorization`\n4. Set Value: `Bearer YOUR_ACCESS_TOKEN`\n5. Get your token from GHL Settings → Integrations → Private Integrations",
+        "height": 238,
+        "width": 389,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        96,
+        332
+      ],
+      "typeVersion": 1,
+      "id": "sticky-ghl-update-calendar-group",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "method": "PUT",
+        "url": "=https://services.leadconnectorhq.com/calendars/groups/{{ $json.groupId }}",
+        "authentication": "genericCredentialType",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Version",
+              "value": "2021-07-28"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"name\": \"{{ $json.name }}\",\n  \"slug\": \"{{ $json.slug }}\",\n  \"description\": \"{{ $json.description }}\",\n  \"isActive\": {{ $json.isActive }}\n}",
+        "options": {},
+        "genericAuthType": "httpHeaderAuth"
+      },
+      "id": "ghl-update-calendar-group-001",
+      "name": "GHL Update Calendar Group",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        368,
+        400
+      ]
+    }
+  ],
+  "connections": {},
+  "pinData": {}
+}

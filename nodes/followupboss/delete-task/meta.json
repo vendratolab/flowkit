@@ -1,0 +1,33 @@
+{
+  "id": "followupboss-delete-task",
+  "name": "Delete Task",
+  "description": "Delete a task from Follow Up Boss by its ID",
+  "category": "api-integration",
+  "app": "followupboss",
+  "appName": "Follow Up Boss",
+  "icon": "🗑️",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "followupboss",
+    "crm",
+    "tasks",
+    "real-estate",
+    "delete"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Remove completed tasks",
+    "Clean up duplicate tasks",
+    "Cancel scheduled follow-ups",
+    "Automated task cleanup"
+  ],
+  "requiredCredentials": [
+    "HTTP Basic Auth (API Key)"
+  ],
+  "platforms": {
+    "n8n": "./node.json"
+  },
+  "documentationUrl": "https://docs.followupboss.com/reference/tasks-id-delete"
+}

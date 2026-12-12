@@ -1,0 +1,34 @@
+{
+  "id": "shopify-get-inventory",
+  "name": "Shopify - Get Inventory Levels",
+  "description": "Retrieve inventory levels for products at a specific location. Track stock quantities across your Shopify store.",
+  "category": "api-integration",
+  "app": "shopify",
+  "appName": "Shopify",
+  "icon": "🛍️",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "shopify",
+    "ecommerce",
+    "inventory",
+    "stock",
+    "warehouse"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Monitor stock levels",
+    "Sync inventory to external systems",
+    "Low stock alerts"
+  ],
+  "requiredCredentials": [
+    "Shopify Private App"
+  ],
+  "documentationUrl": "https://shopify.dev/docs/api/admin-rest/2024-01/resources/inventorylevel#get-inventory-levels",
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  }
+}

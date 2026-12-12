@@ -1,0 +1,33 @@
+{
+  "id": "ghl-get-association-by-id",
+  "name": "Get Association by ID",
+  "description": "Retrieves SYSTEM_DEFINED or USER_DEFINED association by ID.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "🔍",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "associations",
+    "search",
+    "crm"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Retrieve specific association",
+    "View association details",
+    "Inspect relationship configuration"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2 API"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/associations/get-association-by-id"
+}

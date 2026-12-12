@@ -1,0 +1,34 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## ✈️ POST Telegram Message with Custom Keyboard\n\nSends Telegram messages with interactive inline keyboards and custom button layouts.\n\n**Required Parameters:**\n- `botToken`: Telegram Bot API token\n- `chatId`: Target chat or user ID\n- `text`: Message text content\n- `keyboard.buttons`: Array of button objects with text and callback_data or URL\n\n**Use Case:**\nCreate interactive Telegram bots with approval workflows, menu navigation, or quick action buttons. Supports both callback buttons and URL buttons for external links.",
+        "height": 238,
+        "width": 389,
+        "color": 4
+      },
+      "id": "sticky-telegram-keyboard-001",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [96, 332]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://api.telegram.org/bot{{ $credentials.botToken }}/sendMessage",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"chat_id\": \"{{ $json.chatId }}\",\n  \"text\": \"{{ $json.message }}\",\n  \"parse_mode\": \"Markdown\",\n  \"reply_markup\": {\n    \"inline_keyboard\": [\n      [\n        {\n          \"text\": \"✅ Approve\",\n          \"callback_data\": \"approve_{{ $json.requestId }}\"\n        },\n        {\n          \"text\": \"❌ Reject\",\n          \"callback_data\": \"reject_{{ $json.requestId }}\"\n        }\n      ],\n      [\n        {\n          \"text\": \"📊 View Details\",\n          \"url\": \"{{ $json.detailsUrl }}\"\n        }\n      ]\n    ]\n  }\n}",
+        "options": {}
+      },
+      "id": "telegram-keyboard-001",
+      "name": "Send Telegram Message with Keyboard",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [368, 400]
+    }
+  ],
+  "connections": {},
+  "pinData": {}
+}

@@ -1,0 +1,34 @@
+{
+  "id": "ghl-get-calendar",
+  "name": "GoHighLevel - Get Calendar Details",
+  "description": "Retrieve complete calendar configuration and settings by calendar ID. Access calendar metadata for advanced scheduling workflows.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "🗓️",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "calendar",
+    "configuration",
+    "settings",
+    "metadata"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Retrieve calendar settings for validation",
+    "Check calendar configuration before booking",
+    "Sync calendar metadata to external systems"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/calendars/get-calendar"
+}

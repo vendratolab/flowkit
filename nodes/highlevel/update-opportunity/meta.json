@@ -1,0 +1,34 @@
+{
+  "id": "ghl-update-opportunity",
+  "name": "GoHighLevel - Update Opportunity",
+  "description": "Update opportunity status, stage, value, and assignments. Essential for automated pipeline management and deal progression workflows.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "🔄",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "crm",
+    "opportunities",
+    "pipeline",
+    "sales"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Move opportunities through pipeline stages automatically",
+    "Update deal values based on external data",
+    "Reassign opportunities based on criteria"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/opportunities/update-opportunity"
+}

@@ -1,0 +1,55 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## ✏️ Update Object Schema By Key/ID\n\n**Usage:**\nUpdates custom object schema or standard object's searchable fields.\n\n**Required Input:**\n- `locationId`: Location ID\n- `objectKey`: Object schema key or ID\n- Schema update fields (name, fields, searchable fields, etc.)\n\n**Supported Objects:**\ncontact, opportunity, business, and custom objects\n\n**Setup:**\n1. Configure GoHighLevel OAuth2 credentials\n2. Pass locationId, objectKey, and schema updates\n3. Node returns updated object schema\n\n**Credential Setup (HTTP Header Auth):**\n1. In n8n, go to Credentials → Add Credential\n2. Select \"Header Auth\"\n3. Set Name: `Authorization`\n4. Set Value: `Bearer YOUR_ACCESS_TOKEN`\n5. Get your token from GHL Settings → Integrations → Private Integrations",
+        "height": 238,
+        "width": 389,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        96,
+        332
+      ],
+      "typeVersion": 1,
+      "id": "sticky-ghl-update-object-schema",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "method": "PUT",
+        "url": "=https://services.leadconnectorhq.com/locations/{{ $json.locationId }}/objects/{{ $json.objectKey }}",
+        "authentication": "genericCredentialType",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Version",
+              "value": "2021-07-28"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"name\": \"{{ $json.name }}\",\n  \"fields\": {{ $json.fields }},\n  \"searchableFields\": {{ $json.searchableFields }}\n}",
+        "options": {},
+        "genericAuthType": "httpHeaderAuth"
+      },
+      "id": "ghl-update-object-schema-001",
+      "name": "GHL Update Object Schema",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        368,
+        400
+      ]
+    }
+  ],
+  "connections": {},
+  "pinData": {}
+}

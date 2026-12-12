@@ -1,0 +1,38 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## ✏️ Update Pipeline\n\n**Usage:**\nUpdate an existing pipeline in Follow Up Boss.\n\n**Required Input:**\n- `pipelineId`: The ID of the pipeline\n\n**Optional Fields:**\n- `name`: Pipeline name\n- `description`: Pipeline description\n- `orderWeight`: Sort order\n- `stages`: Array of stage objects (include id for existing stages)\n\n**Setup:**\n1. Configure HTTP Basic Auth with your API key\n2. Pass pipelineId and updated fields\n\n**Output:**\nReturns updated pipeline object",
+        "height": 238,
+        "width": 389,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [96, 332],
+      "typeVersion": 1,
+      "id": "sticky-update-pipeline-001",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "method": "PUT",
+        "url": "=https://api.followupboss.com/v1/pipelines/{{ $json.pipelineId }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBasicAuth",
+        "sendHeaders": true,
+        "headerParameters": {"parameters": [{"name": "Content-Type", "value": "application/json"}]},
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"name\": \"{{ $json.name }}\",\n  \"description\": \"{{ $json.description || '' }}\",\n  \"stages\": {{ JSON.stringify($json.stages || []) }}\n}",
+        "options": {}
+      },
+      "id": "node-update-pipeline-001",
+      "name": "Update Pipeline",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [368, 400]
+    }
+  ],
+  "connections": {},
+  "pinData": {}
+}

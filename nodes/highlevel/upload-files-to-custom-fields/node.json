@@ -1,0 +1,58 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 📎 Upload Files to Custom Fields\n\n**Usage:**\nUploads files to custom fields. Multiple file uploads supported.\n\n**Required Input:**\n- File buffer with key format: `<custom_field_id>_<file_id>`\n\n**Supported File Types:**\nPDF, DOCX, DOC, JPG, JPEG, PNG, GIF, CSV, XLSX, XLS, MP4, MPEG, ZIP, RAR, TXT, SVG\n\n**File Size Limit:** 50 MB\n\n**Setup:**\n1. Configure GoHighLevel OAuth2 credentials\n2. Upload file buffers with proper naming\n3. Node returns updated contact object\n\n**Credential Setup (HTTP Header Auth):**\n1. In n8n, go to Credentials → Add Credential\n2. Select \"Header Auth\"\n3. Set Name: `Authorization`\n4. Set Value: `Bearer YOUR_ACCESS_TOKEN`\n5. Get your token from GHL Settings → Integrations → Private Integrations",
+        "height": 238,
+        "width": 389,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        96,
+        332
+      ],
+      "typeVersion": 1,
+      "id": "sticky-ghl-upload-files-to-custom-fields",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://services.leadconnectorhq.com/forms/upload-custom-files",
+        "authentication": "genericCredentialType",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Version",
+              "value": "2021-07-28"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "multipartFormData",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "={{ $json.fieldKey }}",
+              "value": "={{ $json.fileData }}"
+            }
+          ]
+        },
+        "options": {},
+        "genericAuthType": "httpHeaderAuth"
+      },
+      "id": "ghl-upload-files-to-custom-fields-001",
+      "name": "GHL Upload Files to Custom Fields",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        368,
+        400
+      ]
+    }
+  ],
+  "connections": {},
+  "pinData": {}
+}

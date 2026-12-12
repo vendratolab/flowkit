@@ -1,0 +1,34 @@
+{
+  "id": "ghl-create-faq",
+  "name": "FAQs - Create FAQ",
+  "description": "Create a new FAQ inside a knowledge base with question, answer, tags, and category.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "➕",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "faqs",
+    "knowledge-base",
+    "ai",
+    "create"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Add new FAQ",
+    "Create knowledge base entry",
+    "Automate FAQ creation"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/conversations/create-faq"
+}

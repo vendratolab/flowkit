@@ -1,0 +1,35 @@
+{
+  "id": "ghl-create-opportunity",
+  "name": "Create Opportunity",
+  "description": "Create a new opportunity in a pipeline with name, stage, contact, and monetary value.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "➕",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "opportunities",
+    "create",
+    "pipeline",
+    "sales",
+    "crm"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Add new opportunities to pipeline",
+    "Create deals from leads",
+    "Track sales opportunities"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2 API"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/opportunities/create-opportunity"
+}

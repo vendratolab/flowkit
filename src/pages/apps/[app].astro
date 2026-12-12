@@ -1,0 +1,14 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Library from '../../components/Library.astro';
+import { apps } from '../../lib/nodes';
+import { items } from '../../lib/library';
+export function getStaticPaths() {
+  return apps.map(app => ({ params: {app: app.app}, props: {app} }));
+}
+const { app } = Astro.props;
+const intro = `Explore ${app.nodeCount} automation ${app.nodeCount === 1 ? 'node' : 'nodes'} for ${app.appName}. Choose a template to review the configuration and platform options.`;
+---
+<BaseLayout title={app.appName + ' workflow nodes | FlowKit'} description={intro}>
+  <Library title={app.appName} intro={intro} subset={items.filter(i => i.kind === 'node' && i.icon === app.app)}/>
+</BaseLayout>

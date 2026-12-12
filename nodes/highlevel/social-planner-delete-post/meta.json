@@ -1,0 +1,35 @@
+{
+  "id": "ghl-social-planner-delete-post",
+  "name": "Social Planner - Delete Post",
+  "description": "Permanently deletes a social media post. This action cannot be undone.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "🗑️",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "social-planner",
+    "post",
+    "delete",
+    "remove",
+    "social-media"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Delete scheduled posts",
+    "Remove draft posts",
+    "Cancel scheduled content"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel Private Token"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/social-media-posting/social-planner-delete-post"
+}

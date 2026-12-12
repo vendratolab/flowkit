@@ -1,0 +1,141 @@
+{
+  "name": "Support Escalation Pipeline",
+  "flow": [
+    {
+      "id": 1,
+      "module": "gateway:CustomWebHook",
+      "version": 1,
+      "parameters": {
+        "hook": "{{webhook_id}}",
+        "maxResults": 1
+      },
+      "mapper": {},
+      "metadata": {
+        "designer": { "x": 0, "y": 0 },
+        "restore": {},
+        "parameters": [
+          {
+            "name": "hook",
+            "type": "hook:gateway-webhook",
+            "label": "Support Ticket Webhook",
+            "required": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "module": "builtin:BasicRouter",
+      "version": 1,
+      "parameters": {},
+      "mapper": {},
+      "metadata": {
+        "designer": { "x": 300, "y": 0 },
+        "restore": {}
+      },
+      "routes": [
+        {
+          "flow": [
+            {
+              "id": 3,
+              "module": "slack:ActionCreateMessage",
+              "version": 2,
+              "parameters": {
+                "token": "{{slack_token}}"
+              },
+              "mapper": {
+                "channel": "{{slack_urgent_channel}}",
+                "text": "🚨 *URGENT Support Ticket*\n*Subject:* {{1.subject}}\n*From:* {{1.customerName}} ({{1.customerEmail}})\n*Priority:* {{1.priority}}\n*Description:* {{1.description}}"
+              },
+              "metadata": {
+                "designer": { "x": 600, "y": -150 },
+                "restore": {}
+              }
+            },
+            {
+              "id": 4,
+              "module": "email:ActionSendEmail",
+              "version": 3,
+              "parameters": {
+                "account": "{{email_account_id}}"
+              },
+              "mapper": {
+                "to": "{{escalation_email}}",
+                "subject": "🚨 URGENT: {{1.subject}}",
+                "html": "<h2>Urgent Support Escalation</h2><p><strong>Customer:</strong> {{1.customerName}}</p><p><strong>Email:</strong> {{1.customerEmail}}</p><p><strong>Priority:</strong> {{1.priority}}</p><p><strong>Description:</strong></p><p>{{1.description}}</p>",
+                "from": "{{support_email}}"
+              },
+              "metadata": {
+                "designer": { "x": 900, "y": -150 },
+                "restore": {}
+              }
+            }
+          ],
+          "label": "High Priority",
+          "filter": {
+            "name": "High Priority",
+            "conditions": [
+              {
+                "a": "{{1.priority}}",
+                "b": "high",
+                "o": "text:equal"
+              }
+            ]
+          }
+        },
+        {
+          "flow": [
+            {
+              "id": 5,
+              "module": "google-sheets:ActionAppendRow",
+              "version": 2,
+              "parameters": {
+                "spreadsheetId": "{{spreadsheet_id}}",
+                "sheetId": "{{sheet_id}}"
+              },
+              "mapper": {
+                "values": {
+                  "0": "{{1.ticketId}}",
+                  "1": "{{1.customerName}}",
+                  "2": "{{1.customerEmail}}",
+                  "3": "{{1.subject}}",
+                  "4": "{{1.priority}}",
+                  "5": "{{formatDate(now; \"YYYY-MM-DD HH:mm:ss\")}}"
+                }
+              },
+              "metadata": {
+                "designer": { "x": 600, "y": 150 },
+                "restore": {}
+              }
+            }
+          ],
+          "label": "Low Priority",
+          "filter": {
+            "name": "Low Priority",
+            "conditions": [
+              {
+                "a": "{{1.priority}}",
+                "b": "high",
+                "o": "text:notequal"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "version": 1,
+    "scenario": {
+      "roundtrips": 1,
+      "maxErrors": 3,
+      "autoCommit": true,
+      "autoCommitTriggerLast": true,
+      "sequential": false,
+      "confidential": false,
+      "dataloss": false,
+      "dlq": false
+    },
+    "designer": { "orphans": [] }
+  }
+}

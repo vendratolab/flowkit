@@ -1,0 +1,33 @@
+{
+  "id": "ghl-get-knowledge-base",
+  "name": "Knowledge Base - Get by ID",
+  "description": "Retrieve a specific knowledge base by its ID with complete configuration details.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "🧠",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "knowledge-base",
+    "ai",
+    "get"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Retrieve knowledge base details",
+    "Check knowledge base status",
+    "Get AI training data info"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/conversations/get-knowledge-base"
+}

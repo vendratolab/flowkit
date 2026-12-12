@@ -1,0 +1,34 @@
+{
+  "id": "mailchimp-get-campaign-stats",
+  "name": "Get Mailchimp Campaign Stats",
+  "description": "Retrieve performance statistics for a Mailchimp campaign including open rates, click rates, and bounce data.",
+  "category": "api-integration",
+  "app": "mailchimp",
+  "appName": "Mailchimp",
+  "icon": "🐵",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "mailchimp",
+    "email",
+    "marketing",
+    "campaign",
+    "analytics"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Get email open/click rates",
+    "Analyze campaign performance",
+    "Pull campaign metrics into dashboard"
+  ],
+  "requiredCredentials": [
+    "HTTP Header Auth"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://mailchimp.com/developer/marketing/api/reports/get-campaign-report/"
+}

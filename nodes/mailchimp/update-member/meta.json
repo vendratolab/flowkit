@@ -1,0 +1,34 @@
+{
+  "id": "mailchimp-update-member",
+  "name": "Update Mailchimp List Member",
+  "description": "Update an existing Mailchimp subscriber's status, first name, or last name using their MD5-hashed email address.",
+  "category": "api-integration",
+  "app": "mailchimp",
+  "appName": "Mailchimp",
+  "icon": "🐵",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "mailchimp",
+    "email",
+    "marketing",
+    "subscriber",
+    "update"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Update subscriber status",
+    "Unsubscribe user",
+    "Update contact details in email list"
+  ],
+  "requiredCredentials": [
+    "HTTP Header Auth"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://mailchimp.com/developer/marketing/api/list-members/update-list-member/"
+}

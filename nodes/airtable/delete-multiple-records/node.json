@@ -1,0 +1,55 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 🗑️ Delete Multiple Records from Airtable\n\n**WARNING:** This action permanently deletes records!\n\n**Usage:**\nDelete up to 10 records in a single request.\n\n**Required Input:**\n- `baseId`: Your Airtable base ID (starts with 'app')\n- `tableIdOrName`: Table ID or name\n- `records[]`: Array of record IDs to delete\n\n**URL Format:**\n```\n?records[]=recXXX&records[]=recYYY\n```\n\n**Setup:**\n1. Create HTTP Header Auth credential\n2. Set Name: `Authorization`\n3. Set Value: `Bearer YOUR_PERSONAL_ACCESS_TOKEN`\n\n**Output:**\nReturns array of deleted records:\n```json\n{\n  \"records\": [\n    { \"id\": \"recXXX\", \"deleted\": true },\n    { \"id\": \"recYYY\", \"deleted\": true }\n  ]\n}\n```\n\n**Note:**\nDeleted records cannot be recovered via API.",
+        "height": 238,
+        "width": 389,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [96, 332],
+      "typeVersion": 1,
+      "id": "sticky-airtable-delete-multiple",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "method": "DELETE",
+        "url": "=https://api.airtable.com/v0/{{ $json.baseId }}/{{ $json.tableIdOrName }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "records[]",
+              "value": "={{ $json.recordId1 }}"
+            },
+            {
+              "name": "records[]",
+              "value": "={{ $json.recordId2 }}"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "airtable-delete-multiple-node",
+      "name": "Delete Multiple Airtable Records",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [368, 400]
+    }
+  ],
+  "connections": {},
+  "pinData": {}
+}

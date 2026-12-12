@@ -1,0 +1,33 @@
+{
+  "id": "followupboss-delete-note",
+  "name": "Delete Note",
+  "description": "Delete a note from Follow Up Boss by its ID",
+  "category": "api-integration",
+  "app": "followupboss",
+  "appName": "Follow Up Boss",
+  "icon": "🗑️",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "followupboss",
+    "crm",
+    "notes",
+    "real-estate",
+    "delete"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Remove outdated notes",
+    "Clean up contact history",
+    "Delete duplicate notes",
+    "Automated note cleanup"
+  ],
+  "requiredCredentials": [
+    "HTTP Basic Auth (API Key)"
+  ],
+  "platforms": {
+    "n8n": "./node.json"
+  },
+  "documentationUrl": "https://docs.followupboss.com/reference/notes-id-delete"
+}

@@ -1,0 +1,33 @@
+{
+  "id": "ghl-ai-get-agent",
+  "name": "AI Agents - Get Agent",
+  "description": "Retrieve a specific AI agent by its ID with complete configuration and performance metrics.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "🤖",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "ai-employees",
+    "agents",
+    "get"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Get agent details",
+    "View agent configuration",
+    "Check agent status"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/conversations/ai-get-agent"
+}

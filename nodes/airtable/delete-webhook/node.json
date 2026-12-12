@@ -1,0 +1,42 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 🗑️ Delete Webhook from Airtable\n\n**WARNING:** This stops all webhook notifications!\n\n**Usage:**\nDelete a webhook from an Airtable base.\n\n**Required Input:**\n- `baseId`: Your Airtable base ID (starts with 'app')\n- `webhookId`: Webhook ID (starts with 'ach')\n\n**Setup:**\n1. Create HTTP Header Auth credential\n2. Set Name: `Authorization`\n3. Set Value: `Bearer YOUR_PERSONAL_ACCESS_TOKEN`\n4. Ensure token has `webhook:manage` scope\n\n**Output:**\nReturns empty response on success (HTTP 200)\n\n**Note:**\nDeleted webhooks cannot be recovered. You'll need to create a new webhook if needed.",
+        "height": 238,
+        "width": 389,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [96, 332],
+      "typeVersion": 1,
+      "id": "sticky-airtable-delete-webhook",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "method": "DELETE",
+        "url": "=https://api.airtable.com/v0/bases/{{ $json.baseId }}/webhooks/{{ $json.webhookId }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "airtable-delete-webhook-node",
+      "name": "Delete Airtable Webhook",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [368, 400]
+    }
+  ],
+  "connections": {},
+  "pinData": {}
+}

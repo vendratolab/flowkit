@@ -1,0 +1,51 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 📚 Create Product Collection\n\n**Usage:**\nCreates a new product collection for a location.\n\n**Required Input:**\n- `collectionData`: Collection configuration\n  - `name`: Collection name\n  - `locationId`: Location ID\n\n**Optional Fields:**\n- `description`, `slug`, `productIds`\n\n**Setup:**\n1. Configure GoHighLevel OAuth2 API credentials\n2. Pass collection data\n3. Node creates new collection\n\n**Output:**\nCreated collection object with ID\n\n**Credential Setup (HTTP Header Auth):**\n1. In n8n, go to Credentials → Add Credential\n2. Select \"Header Auth\"\n3. Set Name: `Authorization`\n4. Set Value: `Bearer YOUR_ACCESS_TOKEN`\n5. Get your token from GHL Settings → Integrations → Private Integrations",
+        "height": 238,
+        "width": 389,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        96,
+        332
+      ],
+      "typeVersion": 1,
+      "id": "sticky-create-collection",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://services.leadconnectorhq.com/products/collections",
+        "authentication": "genericCredentialType",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Version",
+              "value": "2021-07-28"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ $json.collectionData }}",
+        "options": {},
+        "genericAuthType": "httpHeaderAuth"
+      },
+      "id": "create-collection-node",
+      "name": "Create Product Collection",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        368,
+        400
+      ]
+    }
+  ],
+  "connections": {},
+  "pinData": {}
+}

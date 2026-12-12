@@ -1,0 +1,32 @@
+{
+  "id": "ghl-voice-ai-delete-agent",
+  "name": "Voice AI - Delete Agent",
+  "description": "Deletes a voice AI agent and all its configurations permanently.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "🗑️",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "voice-ai",
+    "agent",
+    "delete"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Remove agents",
+    "Delete voice AI"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel Private Token"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/voice-ai/voice-ai-delete-agent"
+}

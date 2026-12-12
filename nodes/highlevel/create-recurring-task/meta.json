@@ -1,0 +1,35 @@
+{
+  "id": "ghl-create-recurring-task",
+  "name": "Create Recurring Task",
+  "description": "Creates a new recurring task for automated task generation.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "➕",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "tasks",
+    "recurring",
+    "create",
+    "automation",
+    "crm"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Automate task creation",
+    "Setup recurring workflows",
+    "Schedule repeating tasks"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2 API"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/contacts/create-recurring-task"
+}

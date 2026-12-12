@@ -1,0 +1,33 @@
+{
+  "id": "ghl-delete-knowledge-base",
+  "name": "Knowledge Base - Delete",
+  "description": "Permanently delete a knowledge base and all its trained data, FAQs, and web crawler content.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "🗑️",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "knowledge-base",
+    "ai",
+    "delete"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Remove unused knowledge bases",
+    "Clean up AI training data",
+    "Delete knowledge base"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/conversations/delete-knowledge-base"
+}

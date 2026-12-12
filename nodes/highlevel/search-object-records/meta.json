@@ -1,0 +1,34 @@
+{
+  "id": "ghl-search-object-records",
+  "name": "Search Object Records",
+  "description": "Search records within custom objects or standard objects like business. Filter and find records by criteria.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "🔍",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "search",
+    "records",
+    "custom-objects",
+    "crm"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Search custom object records",
+    "Filter business records",
+    "Find records by criteria"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2 API"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/objects/search-object-records"
+}

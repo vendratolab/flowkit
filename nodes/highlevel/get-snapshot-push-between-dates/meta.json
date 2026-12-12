@@ -1,0 +1,34 @@
+{
+  "id": "ghl-get-snapshot-push-between-dates",
+  "name": "Get Snapshot Push Between Dates",
+  "description": "Retrieves a list of sub-accounts where the snapshot was pushed within a specific time period.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "📊",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "snapshots",
+    "history",
+    "tracking",
+    "crm"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Track snapshot deployment history",
+    "View push activity by date range",
+    "Monitor snapshot distribution"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2 API (Agency-Access)"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/snapshots/get-snapshot-push-between-dates"
+}

@@ -1,0 +1,35 @@
+{
+  "id": "ghl-disable-saas-for-locations",
+  "name": "Disable SaaS for Locations",
+  "description": "Bulk disables SaaS mode for multiple locations.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "🚫",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "saas",
+    "disable",
+    "bulk",
+    "locations",
+    "crm"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Bulk disable SaaS billing",
+    "Deactivate locations",
+    "Mass SaaS management"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2 API (Agency-Access)"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/locations/disable-saas-for-locations"
+}

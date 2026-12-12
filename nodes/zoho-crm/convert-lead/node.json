@@ -1,0 +1,51 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 🔄 Convert Lead in Zoho CRM\n\n**Usage:**\nConvert a lead into a contact, account, and optionally a deal.\n\n**Required Input:**\n- `leadId`: ID of the lead to convert\n\n**Optional Fields:**\n- `overwrite`: Overwrite existing records (default: false)\n- `notify_lead_owner`: Notify lead owner (default: true)\n- `notify_new_entity_owner`: Notify new entity owner\n- `Deals`: Deal object to create (Deal_Name, Amount, Stage, Closing_Date)\n- `Accounts`: Account details override\n- `Contacts`: Contact details override\n\n**Setup:**\n1. Configure Zoho OAuth2 credentials\n2. Provide the lead ID\n3. Optionally configure deal creation\n\n**Output:**\nReturns IDs of created Contact, Account, and Deal",
+        "height": 238,
+        "width": 389,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [96, 332],
+      "typeVersion": 1,
+      "id": "sticky-zoho-crm-convert-lead",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://www.zohoapis.com/crm/v8/Leads/{{ $json.leadId }}/actions/convert",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "oAuth2Api",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"data\": [\n    {\n      \"overwrite\": {{ $json.overwrite || false }},\n      \"notify_lead_owner\": {{ $json.notify_lead_owner !== false }},\n      \"notify_new_entity_owner\": {{ $json.notify_new_entity_owner || false }}{{ $json.Deals ? ',\\n      \"Deals\": ' + JSON.stringify($json.Deals) : '' }}{{ $json.Accounts ? ',\\n      \"Accounts\": ' + JSON.stringify($json.Accounts) : '' }}{{ $json.Contacts ? ',\\n      \"Contacts\": ' + JSON.stringify($json.Contacts) : '' }}\n    }\n  ]\n}",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "node-zoho-crm-convert-lead",
+      "name": "Convert Zoho CRM Lead",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [368, 400]
+    }
+  ],
+  "connections": {},
+  "pinData": {}
+}

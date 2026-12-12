@@ -1,0 +1,83 @@
+{
+  "name": "Daily Report Generator",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": { "interval": [{ "triggerAtHour": 8 }] }
+      },
+      "id": "schedule-1",
+      "name": "Daily 8 AM",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.1,
+      "position": [250, 300]
+    },
+    {
+      "parameters": {
+        "url": "https://api.example.com/metrics/daily",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {}
+      },
+      "id": "http-1",
+      "name": "Fetch Sales Data",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [470, 200]
+    },
+    {
+      "parameters": {
+        "url": "https://api.example.com/analytics/daily",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {}
+      },
+      "id": "http-2",
+      "name": "Fetch Analytics",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [470, 400]
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combinationMode": "mergeByPosition"
+      },
+      "id": "merge-1",
+      "name": "Merge Data",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 2.1,
+      "position": [690, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "const items = $input.all();\nconst sales = items[0]?.json || {};\nconst analytics = items[1]?.json || {};\nconst today = new Date().toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });\nconst report = `📊 Daily Report — ${today}\\n\\n` +\n  `💰 Sales Summary\\n` +\n  `• Revenue: $${sales.revenue || 'N/A'}\\n` +\n  `• Orders: ${sales.orders || 'N/A'}\\n` +\n  `• Avg Order: $${sales.avgOrder || 'N/A'}\\n\\n` +\n  `📈 Analytics\\n` +\n  `• Visitors: ${analytics.visitors || 'N/A'}\\n` +\n  `• Page Views: ${analytics.pageViews || 'N/A'}\\n` +\n  `• Bounce Rate: ${analytics.bounceRate || 'N/A'}%\\n\\n` +\n  `Generated automatically by n8n`;\nreturn [{ json: { report, subject: `Daily Report — ${today}` } }];"
+      },
+      "id": "code-1",
+      "name": "Format Report",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [910, 300]
+    },
+    {
+      "parameters": {
+        "sendTo": "team@example.com",
+        "subject": "={{ $json.subject }}",
+        "message": "={{ $json.report }}"
+      },
+      "id": "email-1",
+      "name": "Email Report",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [1130, 300],
+      "credentials": { "smtp": { "id": "", "name": "" } }
+    }
+  ],
+  "connections": {
+    "Daily 8 AM": { "main": [[{ "node": "Fetch Sales Data", "type": "main", "index": 0 }, { "node": "Fetch Analytics", "type": "main", "index": 0 }]] },
+    "Fetch Sales Data": { "main": [[{ "node": "Merge Data", "type": "main", "index": 0 }]] },
+    "Fetch Analytics": { "main": [[{ "node": "Merge Data", "type": "main", "index": 1 }]] },
+    "Merge Data": { "main": [[{ "node": "Format Report", "type": "main", "index": 0 }]] },
+    "Format Report": { "main": [[{ "node": "Email Report", "type": "main", "index": 0 }]] }
+  },
+  "settings": { "executionOrder": "v1" }
+}

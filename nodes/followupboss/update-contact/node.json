@@ -1,0 +1,51 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 📊 Update Contact\n\n**Usage:**\nUpdate an existing contact's information in Follow Up Boss using their person ID.\n\n**Required Input:**\n- `personId`: The ID of the contact to update\n\n**Optional Fields (update any):**\n- `firstName`, `lastName`: Name fields\n- `email`, `phone`: Contact information\n- `address`, `city`, `state`, `zip`: Location\n- `status`: Contact status\n- Any custom fields\n\n**Setup:**\n1. Configure HTTP Basic Auth credentials with your Follow Up Boss API key as username (leave password blank)\n2. Pass personId and fields to update in incoming data\n3. Node updates the contact and returns updated information\n\n**Output:**\nReturns the updated contact object with all current contact details",
+        "height": 238,
+        "width": 389,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        96,
+        332
+      ],
+      "typeVersion": 1,
+      "id": "a2e8c3fa0c4ebf23c3db04996c3f26c0",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "method": "PUT",
+        "url": "=https://api.followupboss.com/v1/people/{{ $json.personId }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBasicAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"firstName\": \"{{ $json.firstName }}\",\n  \"lastName\": \"{{ $json.lastName }}\",\n  \"emails\": [{\"value\": \"{{ $json.email }}\"}],\n  \"phones\": [{\"value\": \"{{ $json.phone }}\"}],\n  \"address\": \"{{ $json.address }}\",\n  \"city\": \"{{ $json.city }}\",\n  \"state\": \"{{ $json.state }}\",\n  \"zip\": \"{{ $json.zip }}\",\n  \"status\": \"{{ $json.status }}\"\n}",
+        "options": {}
+      },
+      "id": "d5d4f29753dd39d9b3d65654692ad630",
+      "name": "Update Contact",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        368,
+        400
+      ]
+    }
+  ],
+  "connections": {},
+  "pinData": {}
+}

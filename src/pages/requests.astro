@@ -1,0 +1,20 @@
+---
+import { repo } from '../lib/library';
+import GuideLayout from '../layouts/GuideLayout.astro';
+
+const issues = repo + '/issues';
+const body = [
+  'What are you trying to do?',
+  'Which app, agent or platform are you using?',
+  'What sample input and output would show that it works?',
+  'If something went wrong, how can we reproduce it with fictional data?',
+].join('\n\n');
+---
+
+<GuideLayout title="Request a resource" description="Suggest an AI skill, workflow or node, or report a problem with an existing one.">
+  <h2>Start with the task</h2>
+  <p>Check the <a href={issues}>existing issues</a> first. If someone has already described your use case, add an example to that discussion.</p>
+  <p>For a new request, name the app or agent and describe what you want to happen. For example, “When two rows share the same email address, flag both for review and keep the original row IDs.”</p>
+  <p>GitHub issues are public. Use fictional examples and leave out credentials, personal information and private links.</p>
+  <a class="button" href={issues + '/new?body=' + encodeURIComponent(body)}>Draft an issue on GitHub</a>
+</GuideLayout>

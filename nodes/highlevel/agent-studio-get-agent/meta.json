@@ -1,0 +1,34 @@
+{
+  "id": "ghl-agent-studio-get-agent",
+  "name": "Agent Studio - Get Agent",
+  "description": "Get a specific agent by its ID with complete configuration and prompts.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "🔍",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "agent-studio",
+    "agents",
+    "get",
+    "ai"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Get agent details",
+    "View agent configuration",
+    "Inspect agent prompts"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/conversations/agent-studio-get-agent"
+}

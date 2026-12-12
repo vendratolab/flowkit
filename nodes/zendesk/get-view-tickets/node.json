@@ -1,0 +1,42 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 📋 Get Tickets from View in Zendesk\n\n**Usage:**\nExecutes a view and returns matching tickets.\n\n**Required Input:**\n- `viewId`: The ID of the view to execute\n\n**Optional Query Parameters:**\n- `page`: Page number for pagination\n- `per_page`: Results per page (max 100)\n- `sort_by`: Field to sort by\n- `sort_order`: asc or desc\n\n**Setup:**\n1. Configure HTTP Header Auth credentials\n2. Replace `your-subdomain` with your Zendesk subdomain\n3. Pass viewId in incoming data\n\n**Output:**\nReturns array of ticket objects matching the view conditions.",
+        "height": 238,
+        "width": 389,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [96, 332],
+      "typeVersion": 1,
+      "id": "zendesk-get-view-tickets-sticky",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "=https://your-subdomain.zendesk.com/api/v2/views/{{ $json.viewId }}/tickets.json",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "zendesk-get-view-tickets-node",
+      "name": "Get Tickets from View",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [368, 400]
+    }
+  ],
+  "connections": {},
+  "pinData": {}
+}

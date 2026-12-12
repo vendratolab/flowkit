@@ -1,0 +1,34 @@
+{
+  "id": "airtable-delete-webhook",
+  "name": "Delete Webhook from Airtable",
+  "description": "Delete a webhook from an Airtable base. Stops all notifications for the specified webhook.",
+  "category": "api-integration",
+  "app": "airtable",
+  "appName": "Airtable",
+  "icon": "🗑️",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "airtable",
+    "database",
+    "webhook",
+    "delete",
+    "api"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Remove unused webhooks",
+    "Clean up expired webhooks",
+    "Disable integrations"
+  ],
+  "requiredCredentials": [
+    "HTTP Header Auth"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://airtable.com/developers/web/api/delete-a-webhook"
+}

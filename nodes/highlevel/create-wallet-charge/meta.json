@@ -1,0 +1,34 @@
+{
+  "id": "ghl-create-wallet-charge",
+  "name": "Create Wallet Charge",
+  "description": "Create a new wallet charge for a location. Allows charging a specific amount to the wallet with a description.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "💳",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "wallet",
+    "charges",
+    "payments",
+    "crm"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Charge location wallet for services",
+    "Create billing entries",
+    "Process marketplace fees"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2 API"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/payments/create-wallet-charge"
+}

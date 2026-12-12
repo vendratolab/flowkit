@@ -1,0 +1,42 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 📝 Get Notion Page\n\n**Usage:**\nRetrieve a Notion page by its ID. Returns page properties, not content.\n\n**Required Input:**\n- `page_id`: The ID of the Notion page to retrieve\n\n**Optional Fields:**\n- `filter_properties`: Array of property IDs to include in response\n\n**Setup:**\n1. Create a Notion integration at notion.so/my-integrations\n2. Share the page with the integration\n3. Configure HTTP Header Auth with your API key\n4. Pass the page ID from the page URL or previous API calls\n\n**Output:**\nReturns the page object with properties, metadata, icon, and cover.\n\n**Note:**\nTo get page content (blocks), use the Get Block Children node.",
+        "height": 238,
+        "width": 389,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [96, 332],
+      "typeVersion": 1,
+      "id": "notion-get-page-sticky",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "=https://api.notion.com/v1/pages/{{ $json.page_id }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Notion-Version",
+              "value": "2022-06-28"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "notion-get-page-node",
+      "name": "Get Notion Page",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [368, 400]
+    }
+  ],
+  "connections": {},
+  "pinData": {}
+}

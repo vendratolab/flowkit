@@ -1,0 +1,34 @@
+{
+  "id": "ghl-search-sub-accounts",
+  "name": "Search Sub-Accounts",
+  "description": "Searches for sub-accounts (formerly locations) with advanced filtering.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "🔍",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "locations",
+    "sub-accounts",
+    "search",
+    "crm"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Find sub-accounts",
+    "Filter locations",
+    "Search agency accounts"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2 API"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/locations/search-sub-accounts"
+}

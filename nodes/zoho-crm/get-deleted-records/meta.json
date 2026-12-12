@@ -1,0 +1,27 @@
+{
+  "id": "zoho-crm-get-deleted-records",
+  "name": "Get Deleted Records from Zoho CRM",
+  "description": "Retrieve a list of deleted records from the recycle bin in any Zoho CRM module",
+  "category": "api-integration",
+  "app": "zoho-crm",
+  "appName": "Zoho CRM",
+  "icon": "🗑️",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": ["zoho", "crm", "deleted", "recycle", "bin", "trash", "recover"],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Audit deleted records",
+    "Recover accidentally deleted data",
+    "Track deletion history",
+    "Compliance and data governance"
+  ],
+  "requiredCredentials": ["Zoho OAuth2 API"],
+  "documentationUrl": "https://www.zoho.com/crm/developer/docs/api/v8/get-deleted-records.html",
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  }
+}

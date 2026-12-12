@@ -1,0 +1,241 @@
+---
+import GuideLayout from '../../layouts/GuideLayout.astro';
+
+export const guide = {
+  title: "Connect a webhook to Slack",
+  description: "Receive a test inquiry in n8n, read its fields and format a message for a Slack channel.",
+  topic: "n8n",
+  order: 3,
+};
+---
+
+<GuideLayout title={guide.title} description={guide.description} datePublished="2025-11-09">
+  <h2>What is n8n?</h2>
+
+  <p>n8n connects apps and services in a visual editor. A trigger starts the workflow. Each following node reads information from an earlier step and performs an action.</p>
+
+  <h2>Set up a workspace</h2>
+  <p>Use a test workspace on n8n Cloud or a local instance. If you already use Docker, this example runs a local instance on your machine.</p>
+
+  <div class="step-box">
+    <code>docker run -it --rm --name n8n -p 127.0.0.1:5678:5678 -v n8n_data:/home/node/.n8n n8nio/n8n</code>
+    <p>Open <code class="inline">http://localhost:5678</code> in a browser and create a workflow.</p>
+  </div>
+
+  <h2>Key Concepts You Need to Know</h2>
+
+  <h3>1. Workflows</h3>
+  <p>
+    A workflow is a series of connected nodes that automate a specific process. Each workflow has one or more starting points (triggers) and one or more actions.
+  </p>
+
+  <h3>2. Nodes</h3>
+  <p>
+    Nodes are the building blocks of workflows. There are three types:
+  </p>
+
+  <ul>
+    <li><strong>Trigger Nodes</strong> - Start a workflow (e.g., "When new email arrives", "Every day at 9 AM", "When webhook receives data")</li>
+    <li><strong>Regular Nodes</strong> - Perform actions (e.g., "Send Slack message", "Add row to Google Sheets", "Make HTTP request")</li>
+    <li><strong>Core Nodes</strong> - Data manipulation (e.g., "Filter", "Merge", "Split", "Set")</li>
+  </ul>
+
+  <h3>3. Connections</h3>
+  <p>
+    Connections are the lines between nodes. They pass data from one node to the next. Data flows left to right in n8n.
+  </p>
+
+  <h3>4. Executions</h3>
+  <p>
+    An execution is when your workflow runs. You can see the data flowing through each node and debug any issues.
+  </p>
+
+  <h2>Your First Workflow: Webhook to Slack</h2>
+
+  <p>
+    Let's build a simple but practical workflow: When data is sent to a webhook URL, post a message to Slack. This teaches the core concepts and is useful for real-world integrations.
+  </p>
+
+  <div class="highlight-box">
+    <strong>What we'll build:</strong> A webhook that receives customer inquiries from your website and posts them to a Slack channel so your team is instantly notified.
+  </div>
+
+  <h3>Step 1: Add a Webhook Trigger</h3>
+
+  <div class="step-box">
+    <ol>
+      <li>Click the <strong>"+"</strong> button on the canvas</li>
+      <li>Search for "Webhook" and select <strong>"Webhook" trigger</strong></li>
+      <li>Set HTTP Method to <strong>"POST"</strong></li>
+      <li>Set Path to <strong>"customer-inquiry"</strong></li>
+      <li>Click <strong>"Listen for Test Event"</strong></li>
+    </ol>
+    <p>Copy the test URL shown in the Webhook node.</p>
+  </div>
+
+  <h3>Step 2: Test the Webhook</h3>
+  <p>Use an HTTP client to send a POST request to that test URL with a JSON body. Use fictional contact details and a dedicated test channel for the Slack message.</p>
+  <div class="code-example">
+    <code>{`{
+  "name": "Sam",
+  "email": "sam@example.com",
+  "message": "Please send the sample catalogue."
+}`}</code>
+  </div>
+  <p>Check the Webhook node’s output. You should see the three fields inside <code class="inline">body</code>.</p>
+
+  <h3>Step 3: Add a Slack Node</h3>
+
+  <div class="step-box">
+    <ol>
+      <li>Click the <strong>"+"</strong> after your webhook node</li>
+      <li>Search for "Slack" and select it</li>
+      <li>Click <strong>"Create New Credential"</strong></li>
+      <li>Click <strong>"Connect my account"</strong> and authorize n8n</li>
+      <li>Select your Slack workspace</li>
+      <li>Choose <strong>"Post Message"</strong> as the operation</li>
+      <li>Select a private test channel</li>
+    </ol>
+  </div>
+
+  <h3>Step 4: Customize the Slack Message</h3>
+
+  <p>
+    Now let's use the data from the webhook in our Slack message. In the Message field, we'll use n8n's expression syntax:
+  </p>
+
+  <div class="step-box">
+    <p><strong>Message Template:</strong></p>
+    <code>New Customer Inquiry
+
+Name: &#123;&#123; $json.body.name &#125;&#125;
+Email: &#123;&#123; $json.body.email &#125;&#125;
+Message: &#123;&#123; $json.body.message &#125;&#125;
+
+Time: &#123;&#123; $now &#125;&#125;</code>
+    <p><strong>Note:</strong> The <code class="inline">&#123;&#123; &#125;&#125;</code> syntax lets you reference data from previous nodes!</p>
+  </div>
+
+  <h3>Step 5: Test Your Workflow</h3>
+
+  <div class="step-box">
+    <ol>
+      <li>Click <strong>"Execute Workflow"</strong> in the top right</li>
+      <li>Send another test request to your webhook URL</li>
+      <li>Watch the data flow through each node</li>
+      <li>Check your Slack channel - you should see the formatted message!</li>
+    </ol>
+  </div>
+
+  <h3>Step 6: Activate Your Workflow</h3>
+
+  <p>
+    Verify that a test submission creates exactly one message. Check the sender’s identity and restrict access to the webhook before you connect a live form or send real contact data. Switch the form to the production URL when the workflow is live.
+  </p>
+
+  <h2>Common n8n Workflow Patterns</h2>
+
+  <h3>1. Scheduled Automation</h3>
+  <p><strong>Use Case:</strong> Send a daily report every morning at 9 AM</p>
+  <p><strong>Pattern:</strong> Schedule Trigger → Fetch Data (API/Database) → Format Data → Send Email</p>
+
+  <h3>2. Data Sync</h3>
+  <p><strong>Use Case:</strong> Keep your CRM and email marketing platform in sync</p>
+  <p><strong>Pattern:</strong> Webhook/Polling Trigger → Transform Data → Update Record → Send Confirmation</p>
+
+  <h3>3. Multi-Step Approval</h3>
+  <p><strong>Use Case:</strong> Route expense reports for manager approval</p>
+  <p><strong>Pattern:</strong> Form Trigger → IF Node (Check Amount) → Send to Manager → Wait for Webhook → Update Status</p>
+
+  <h3>4. Data Aggregation</h3>
+  <p><strong>Use Case:</strong> Collect data from multiple sources into one report</p>
+  <p><strong>Pattern:</strong> Schedule → Fetch from API 1 → Fetch from API 2 → Merge → Google Sheets</p>
+
+  <h2>Essential n8n Features</h2>
+
+  <h3>Expressions (Dynamic Data)</h3>
+  <p>
+    Use <code class="inline">&#123;&#123; &#125;&#125;</code> to reference data from previous nodes or use functions:
+  </p>
+
+  <ul>
+    <li><code class="inline">&#123;&#123; $json.fieldName &#125;&#125;</code> - Access data from the previous node</li>
+    <li><code class="inline">&#123;&#123; $now &#125;&#125;</code> - Current date/time</li>
+    <li><code class="inline">&#123;&#123; $workflow.id &#125;&#125;</code> - Current workflow ID</li>
+    <li><code class="inline">&#123;&#123; Math.random() &#125;&#125;</code> - Use JavaScript functions</li>
+  </ul>
+
+  <h3>Error Handling</h3>
+  <p>
+    Add error handling to make your workflows robust:
+  </p>
+
+  <ul>
+    <li>Click the <strong>three dots</strong> on any node → <strong>"On error"</strong></li>
+    <li>Choose <strong>"Continue with next items"</strong> or <strong>"Stop and error"</strong></li>
+    <li>Add an Error Trigger node to handle failures</li>
+  </ul>
+
+  <h3>IF Nodes (Conditional Logic)</h3>
+  <p>
+    Use IF nodes to create different paths based on conditions:
+  </p>
+
+  <div class="step-box">
+    <p><strong>Example:</strong> Only send high-priority alerts to Slack</p>
+    <ol>
+      <li>Add an IF node after your trigger</li>
+      <li>Set condition: <code class="inline">&#123;&#123; $json.priority &#125;&#125;</code> equals "high"</li>
+      <li>Connect true path to Slack</li>
+      <li>Connect false path to email or different handling</li>
+    </ol>
+  </div>
+
+  <h2>Tips for n8n Beginners</h2>
+
+  <ul>
+    <li><strong>Use the Test Execution feature</strong> - Always test with real data before activating</li>
+    <li><strong>Check the node documentation</strong> - Click "?" on any node to see examples and parameters</li>
+    <li><strong>Start simple</strong> - Build basic workflows first, then add complexity</li>
+    <li><strong>Use the FlowKit library</strong> - Review examples of common actions</li>
+    <li><strong>Enable workflow error notifications</strong> - Get alerted when workflows fail</li>
+    <li><strong>Name your nodes descriptively</strong> - Makes debugging much easier</li>
+    <li><strong>Version your workflows</strong> - Duplicate before making major changes</li>
+  </ul>
+
+  <h2>Common Issues & Solutions</h2>
+
+  <div class="step-box">
+    <p><strong>Issue:</strong> "Cannot connect to app"</p>
+    <p><strong>Solution:</strong> Re-authenticate the credential. Click credentials → reconnect</p>
+    <br>
+    <p><strong>Issue:</strong> "No data returned"</p>
+    <p><strong>Solution:</strong> Check if the previous node has data. Run a test execution to see actual data flow</p>
+    <br>
+    <p><strong>Issue:</strong> "Expression error"</p>
+    <p><strong>Solution:</strong> Verify the field path. Use the dropdown to select fields instead of typing manually</p>
+  </div>
+
+  <h2>Next Steps</h2>
+
+  <p>Now that you know the basics, expand your n8n skills:</p>
+
+  <ol>
+    <li><strong>Build 3-5 simple workflows</strong> to internalize the patterns</li>
+    <li><strong>Explore the node library</strong> - Try connecting apps you use daily</li>
+    <li><strong>Join the n8n community</strong> - Forum and Discord for help and ideas</li>
+    <li><strong>Learn advanced features</strong> - Code node, SubWorkflows, Webhooks</li>
+    <li><strong>Browse FlowKit's n8n library</strong> - Start with a node template and configure the account</li>
+  </ol>
+
+  <p class="cta-center">
+    <a href="/nodes/?platform=n8n" class="button">Browse n8n Node Library</a>
+  </p>
+
+  <h2>FAQs</h2>
+
+  <h3>Can I use n8n without coding?</h3>
+  <p>Yes. For the example above, you can select the values from the Webhook output using the visual editor.</p>
+  <h3>What if an app is missing?</h3>
+  <p>If the app offers an API, check its documentation and try an <a href="/guides/api-integration-for-non-developers/">HTTP request</a> in a test workspace.</p>
+</GuideLayout>

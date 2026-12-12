@@ -1,0 +1,31 @@
+{
+  "id": "slack-notification",
+  "name": "Slack Channel Notification",
+  "description": "Send formatted messages to Slack channels with rich formatting, mentions, and attachments. Ideal for team notifications and alerts.",
+  "category": "automation",
+  "app": "slack",
+  "appName": "Slack",
+  "icon": "💬",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "slack",
+    "notifications",
+    "messaging",
+    "team",
+    "communication"
+  ],
+  "nodeType": "n8n-nodes-base.slack",
+  "author": "Community",
+  "useCases": [
+    "Send error alerts to team channels",
+    "Notify team of completed workflows",
+    "Share daily summaries and reports"
+  ],
+  "requiredCredentials": [
+    "Slack API"
+  ],
+  "platforms": {
+    "n8n": "./node.json"
+  }
+}

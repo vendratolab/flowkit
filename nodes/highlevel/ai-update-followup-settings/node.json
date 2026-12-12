@@ -1,0 +1,51 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## ⚙️ Update Followup Settings\n\n**Usage:**\nUpdate the followup settings for an AI action.\n\n**Required Input:**\n- `actionId`: The action ID to update followup settings for\n\n**Optional Fields:**\n- `enabled`: Enable/disable followup (boolean)\n- `delay`: Delay before followup (in minutes)\n- `maxAttempts`: Maximum number of followup attempts\n- `message`: Followup message template\n- `conditions`: Conditions for triggering followup\n\n**Setup:**\n1. Configure GoHighLevel OAuth2 credentials\n2. Pass actionId and followup settings\n3. Node updates followup configuration\n\n**Output:**\nReturns updated followup settings\n\n**Credential Setup (HTTP Header Auth):**\n1. In n8n, go to Credentials → Add Credential\n2. Select \"Header Auth\"\n3. Set Name: `Authorization`\n4. Set Value: `Bearer YOUR_ACCESS_TOKEN`\n5. Get your token from GHL Settings → Integrations → Private Integrations",
+        "height": 238,
+        "width": 389,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        96,
+        332
+      ],
+      "typeVersion": 1,
+      "id": "sticky-ghl-ai-update-followup",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "method": "PUT",
+        "url": "=https://services.leadconnectorhq.com/ai-agents/actions/{{ $json.actionId }}/followup-settings",
+        "authentication": "genericCredentialType",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Version",
+              "value": "2021-07-28"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"enabled\": {{ $json.enabled || false }},\n  \"delay\": {{ $json.delay || 'null' }},\n  \"maxAttempts\": {{ $json.maxAttempts || 'null' }},\n  \"message\": \"{{ $json.message || '' }}\",\n  \"conditions\": {{ JSON.stringify($json.conditions || {}) }}\n}",
+        "options": {},
+        "genericAuthType": "httpHeaderAuth"
+      },
+      "id": "ghl-ai-update-followup-001",
+      "name": "GHL AI Update Followup Settings",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        368,
+        400
+      ]
+    }
+  ],
+  "connections": {},
+  "pinData": {}
+}

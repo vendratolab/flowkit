@@ -1,0 +1,48 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## ⭐ Fetch Product Reviews\n\n**Usage:**\nRetrieves product reviews with filtering options.\n\n**Required Input:**\n- `locationId`: Location ID\n\n**Optional Fields:**\n- `limit`, `offset`: Pagination\n- `productId`: Filter by product\n- `status`: Filter by review status\n\n**Setup:**\n1. Configure GoHighLevel OAuth2 API credentials\n2. Pass locationId and optional filters\n3. Node returns reviews list\n\n**Output:**\nPaginated array of review objects with ratings and comments\n\n**Credential Setup (HTTP Header Auth):**\n1. In n8n, go to Credentials → Add Credential\n2. Select \"Header Auth\"\n3. Set Name: `Authorization`\n4. Set Value: `Bearer YOUR_ACCESS_TOKEN`\n5. Get your token from GHL Settings → Integrations → Private Integrations",
+        "height": 238,
+        "width": 389,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        96,
+        332
+      ],
+      "typeVersion": 1,
+      "id": "sticky-fetch-reviews",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "=https://services.leadconnectorhq.com/products/reviews?locationId={{ $json.locationId }}{{ $json.limit ? '&limit=' + $json.limit : '' }}{{ $json.offset ? '&offset=' + $json.offset : '' }}{{ $json.productId ? '&productId=' + $json.productId : '' }}{{ $json.status ? '&status=' + $json.status : '' }}",
+        "authentication": "genericCredentialType",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Version",
+              "value": "2021-07-28"
+            }
+          ]
+        },
+        "options": {},
+        "genericAuthType": "httpHeaderAuth"
+      },
+      "id": "fetch-reviews-node",
+      "name": "Fetch Product Reviews",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        368,
+        400
+      ]
+    }
+  ],
+  "connections": {},
+  "pinData": {}
+}

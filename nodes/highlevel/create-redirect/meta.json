@@ -1,0 +1,34 @@
+{
+  "id": "ghl-create-redirect",
+  "name": "Create Redirect",
+  "description": "Create a new URL redirect to the system. Add redirect rules with source, target, and type.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "➡️",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "redirects",
+    "urls",
+    "create",
+    "crm"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Create URL redirects",
+    "Set up redirect rules",
+    "Manage URL forwarding"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2 API"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/links/create-redirect"
+}

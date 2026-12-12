@@ -1,0 +1,35 @@
+{
+  "id": "airtable-update-multiple-records",
+  "name": "Update Multiple Records in Airtable",
+  "description": "Update multiple records in an Airtable table in a single request. Supports batch updates of up to 10 records.",
+  "category": "api-integration",
+  "app": "airtable",
+  "appName": "Airtable",
+  "icon": "📝",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "airtable",
+    "database",
+    "records",
+    "update",
+    "batch",
+    "api"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Batch update multiple records",
+    "Sync bulk changes efficiently",
+    "Update records in a single API call"
+  ],
+  "requiredCredentials": [
+    "HTTP Header Auth"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://airtable.com/developers/web/api/update-multiple-records"
+}

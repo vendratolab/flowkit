@@ -1,0 +1,25 @@
+{
+  "id": "notion-query-database",
+  "name": "Query Notion Database",
+  "description": "Query pages from a Notion database with optional filters and sorting. Returns matching pages with their properties.",
+  "category": "api-integration",
+  "app": "notion",
+  "appName": "Notion",
+  "icon": "📝",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": ["notion", "database", "query", "filter", "search", "pages"],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Query tasks from a project database",
+    "Filter database entries by status or date",
+    "Retrieve paginated results from large databases",
+    "Search for specific records with complex filters"
+  ],
+  "requiredCredentials": ["Notion API Key"],
+  "documentationUrl": "https://developers.notion.com/reference/post-database-query",
+  "platforms": {
+    "n8n": "./node.json"
+  }
+}

@@ -1,0 +1,89 @@
+---
+import { ArrowRight, Search } from '@lucide/astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+type Guide = { title: string; description: string; order: number; topic: string };
+const articles = import.meta.glob<Guide>('./guides/*.astro', { eager: true, import: 'guide' });
+const guides = Object.entries(articles).map(([file, guide]) => ({
+  ...guide,
+  href: file.slice(1).replace(/\.astro$/, '/'),
+})).sort((a, b) => a.order - b.order);
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'Automation guides',
+  itemListElement: guides.map(({ href, title }, index) => ({
+    '@type': 'ListItem', position: index + 1, name: title,
+    url: new URL(href, Astro.site).href,
+  })),
+};
+---
+
+<BaseLayout title="Automation guides | FlowKit" description="Learn how to use AI skills, connect apps and test your first automation with n8n, BuildShip or Make." schema={schema}>
+  <div class="intro">
+    <div class="wrap">
+      <h1>Automation guides</h1>
+      <p>Start with a task you repeat. Follow an example from the first trigger to a test run.</p>
+    </div>
+  </div>
+  <div class="wrap content">
+    <div class="tools">
+      <label>
+        <Search size={20} aria-hidden="true" />
+        <input id="guide-search" type="search" placeholder="Find a guide" aria-label="Find a guide" />
+      </label>
+      <a href="/user-guide/">How to use FlowKit <ArrowRight size={18} aria-hidden="true" /></a>
+    </div>
+    <ul>
+      {guides.map(({ title, description, href, topic }) => (
+        <li data-guide>
+          <a href={href}>
+            <span>{topic}</span>
+            <h2>{title}</h2>
+            <p>{description}</p>
+            <ArrowRight size={24} aria-hidden="true" />
+          </a>
+        </li>
+      ))}
+    </ul>
+    <p id="no-guides" role="status" hidden>No matching guides. Try an app name or a task like “webhook”.</p>
+  </div>
+</BaseLayout>
+
+<script>
+  const input = document.querySelector<HTMLInputElement>('#guide-search')!;
+  const items = document.querySelectorAll<HTMLElement>('[data-guide]');
+  function updateGuides() {
+    const query = input.value.trim().toLowerCase();
+    let matched = false;
+    for (const item of items) {
+      item.hidden = !item.textContent!.toLowerCase().includes(query);
+      if (!item.hidden) matched = true;
+    }
+    document.getElementById('no-guides')!.hidden = matched;
+  }
+  input.addEventListener('input', updateGuides);
+  updateGuides();
+</script>
+
+<style>
+  .tools, label, .tools a { display: flex; align-items: center; gap: 1rem; }
+  .tools { flex-wrap: wrap; justify-content: space-between; margin-bottom: 2rem; }
+  .tools a { min-height: 44px; }
+  .tools a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  label { padding: 0 1rem; width: min(100%, 400px); border: 1px solid #aaa9a5; background: white; color: #47433c; }
+  label:focus-within { outline: 2px solid var(--orange); outline-offset: 2px; }
+  input { min-width: 0; flex: 1; background: transparent; font: inherit; border: none; font-size: 16px; padding: 14px 0; color: #111; outline: none; }
+  ul { list-style: none; padding: 0; margin: 0; }
+  a { text-decoration: none; color: inherit; }
+  li a { display: grid; grid-template-columns: 1fr 2.5fr 2.7fr auto; gap: clamp(16px,3vw,48px); align-items: center; padding: 2rem 0; border-top: 1px solid #bcbab4; }
+  li a:hover { border-color: var(--orange); box-shadow: 0 -1px var(--orange); }
+  h2 { margin: 0; font-size: clamp(1.4rem,2vw,2rem); font-weight: 500; letter-spacing: -.04em; line-height: 1.15; text-wrap: balance; }
+  li p, li span, #no-guides { color: var(--muted); margin: 0; }
+  span { font-size: 15px; }
+  @media(max-width: 850px) {
+    li a { grid-template-columns: 1fr auto; gap: 12px 24px; padding-block: 1.6rem; }
+    li a :global(svg) { grid-column: 2; grid-row: 2; }
+    li p { grid-column: 1/-1; }
+  }
+</style>

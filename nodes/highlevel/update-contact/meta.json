@@ -1,0 +1,34 @@
+{
+  "id": "ghl-update-contact",
+  "name": "GoHighLevel - Update Contact",
+  "description": "Update contact information including name, email, phone, custom fields, and tags. Modify contact data programmatically for CRM workflows.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "✏️",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "crm",
+    "contacts",
+    "update",
+    "edit"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Update contact information from external sources",
+    "Modify contact details based on workflow triggers",
+    "Sync contact data changes automatically"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/contacts/update-contact"
+}

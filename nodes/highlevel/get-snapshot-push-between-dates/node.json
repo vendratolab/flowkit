@@ -1,0 +1,48 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 📊 Get Snapshot Push Between Dates\n\n**Usage:**\nRetrieves a list of sub-accounts where the snapshot was pushed within a specific time period.\n\n**Required Input:**\n- `snapshotId`: Snapshot identifier (in URL path)\n- `companyId`: Company/Agency ID\n- `from`: Start date/time (ISO format)\n- `to`: End date/time (ISO format)\n- `lastDoc`: Document ID for pagination\n- `limit`: Number of results to return\n\n**Setup:**\n1. Configure GoHighLevel OAuth2 API credentials (Agency-Access)\n2. Pass snapshot ID and date range parameters\n3. Node returns paginated snapshot push history\n\n**Output:**\nArray of snapshot status objects containing:\n- `id`: Status record ID\n- `locationId`: Sub-account ID\n- `status`: Push status\n- `dateAdded`: Push timestamp\n\n**Note:** Requires Agency-level access token. Use pagination with lastDoc for large result sets.\n\n**Credential Setup (HTTP Header Auth):**\n1. In n8n, go to Credentials → Add Credential\n2. Select \"Header Auth\"\n3. Set Name: `Authorization`\n4. Set Value: `Bearer YOUR_ACCESS_TOKEN`\n5. Get your token from GHL Settings → Integrations → Private Integrations",
+        "height": 238,
+        "width": 389,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        96,
+        332
+      ],
+      "typeVersion": 1,
+      "id": "sticky-get-snapshot-push-dates",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "=https://services.leadconnectorhq.com/snapshots/snapshot-status/{{ $json.snapshotId }}?companyId={{ $json.companyId }}&from={{ $json.from }}&to={{ $json.to }}&lastDoc={{ $json.lastDoc }}&limit={{ $json.limit }}",
+        "authentication": "genericCredentialType",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Version",
+              "value": "2021-07-28"
+            }
+          ]
+        },
+        "options": {},
+        "genericAuthType": "httpHeaderAuth"
+      },
+      "id": "get-snapshot-push-dates-node",
+      "name": "Get Snapshot Push Between Dates",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        368,
+        400
+      ]
+    }
+  ],
+  "connections": {},
+  "pinData": {}
+}

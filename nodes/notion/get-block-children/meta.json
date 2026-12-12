@@ -1,0 +1,25 @@
+{
+  "id": "notion-get-block-children",
+  "name": "Get Notion Block Children",
+  "description": "Retrieve all child blocks of a page or block. Use this to get the actual content of a Notion page.",
+  "category": "api-integration",
+  "app": "notion",
+  "appName": "Notion",
+  "icon": "📝",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": ["notion", "blocks", "content", "children", "page content"],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Read the content of a Notion page",
+    "Extract text from paragraphs and headings",
+    "Get nested blocks within toggles",
+    "Retrieve lists and other block content"
+  ],
+  "requiredCredentials": ["Notion API Key"],
+  "documentationUrl": "https://developers.notion.com/reference/get-block-children",
+  "platforms": {
+    "n8n": "./node.json"
+  }
+}

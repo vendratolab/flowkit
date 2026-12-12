@@ -1,0 +1,33 @@
+{
+  "id": "ghl-get-email-by-id",
+  "name": "Get Email by ID",
+  "description": "Retrieves email message details including content, recipients, and delivery status.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "📧",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "email",
+    "messages",
+    "crm"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Retrieve sent email details",
+    "Check email delivery status",
+    "View email content and recipients"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2 API"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/emails/get-email-by-id"
+}

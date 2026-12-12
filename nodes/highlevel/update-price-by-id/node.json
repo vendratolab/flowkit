@@ -1,0 +1,51 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 💰 Update Price by ID for Product\n\n**Usage:**\nModifies an existing price for a product.\n\n**Required Input:**\n- `productId`: Product ID\n- `priceId`: Price ID\n- `priceData`: Price update object\n\n**Setup:**\n1. Configure GoHighLevel OAuth2 API credentials\n2. Pass productId, priceId, and update data\n3. Node updates price\n\n**Output:**\nUpdated price object with modified fields\n\n**Credential Setup (HTTP Header Auth):**\n1. In n8n, go to Credentials → Add Credential\n2. Select \"Header Auth\"\n3. Set Name: `Authorization`\n4. Set Value: `Bearer YOUR_ACCESS_TOKEN`\n5. Get your token from GHL Settings → Integrations → Private Integrations",
+        "height": 238,
+        "width": 389,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        96,
+        332
+      ],
+      "typeVersion": 1,
+      "id": "sticky-update-price",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "method": "PUT",
+        "url": "=https://services.leadconnectorhq.com/products/{{ $json.productId }}/price/{{ $json.priceId }}",
+        "authentication": "genericCredentialType",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Version",
+              "value": "2021-07-28"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ $json.priceData }}",
+        "options": {},
+        "genericAuthType": "httpHeaderAuth"
+      },
+      "id": "update-price-node",
+      "name": "Update Price by ID for Product",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        368,
+        400
+      ]
+    }
+  ],
+  "connections": {},
+  "pinData": {}
+}

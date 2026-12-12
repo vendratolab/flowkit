@@ -1,0 +1,35 @@
+{
+  "id": "ghl-upsert-opportunity",
+  "name": "Upsert Opportunity",
+  "description": "Create or update an opportunity (upsert operation). If opportunity exists, it updates; otherwise creates new.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "🔀",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "opportunities",
+    "upsert",
+    "pipeline",
+    "sales",
+    "crm"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Sync opportunities from external systems",
+    "Create or update deals",
+    "Prevent duplicate opportunities"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2 API"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/opportunities/upsert-opportunity"
+}

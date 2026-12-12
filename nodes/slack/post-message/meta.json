@@ -1,0 +1,34 @@
+{
+  "id": "slack-post-message",
+  "name": "Slack Post Message",
+  "description": "Send a message to a Slack channel or user via the chat.postMessage API. Supports rich formatting, blocks, and attachments.",
+  "category": "api-integration",
+  "app": "slack",
+  "appName": "Slack",
+  "icon": "💬",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "slack",
+    "message",
+    "chat",
+    "post",
+    "communication"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Send notifications to team channels",
+    "Post workflow status updates",
+    "Send direct messages to users"
+  ],
+  "requiredCredentials": [
+    "Slack OAuth2 API"
+  ],
+  "documentationUrl": "https://api.slack.com/methods/chat.postMessage",
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  }
+}

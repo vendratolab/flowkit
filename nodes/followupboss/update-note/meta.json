@@ -1,0 +1,33 @@
+{
+  "id": "followupboss-update-note",
+  "name": "Update Note",
+  "description": "Update an existing note in Follow Up Boss",
+  "category": "api-integration",
+  "app": "followupboss",
+  "appName": "Follow Up Boss",
+  "icon": "✏️",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "followupboss",
+    "crm",
+    "notes",
+    "real-estate",
+    "update"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Edit note content",
+    "Update note subject",
+    "Append information to notes",
+    "Correct note details"
+  ],
+  "requiredCredentials": [
+    "HTTP Basic Auth (API Key)"
+  ],
+  "platforms": {
+    "n8n": "./node.json"
+  },
+  "documentationUrl": "https://docs.followupboss.com/reference/notes-id-put"
+}

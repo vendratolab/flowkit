@@ -1,0 +1,34 @@
+{
+  "id": "shopify-update-customer",
+  "name": "Shopify - Update Customer",
+  "description": "Update an existing customer in your Shopify store. Modify name, email, tags, addresses, and marketing preferences.",
+  "category": "api-integration",
+  "app": "shopify",
+  "appName": "Shopify",
+  "icon": "🛍️",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "shopify",
+    "ecommerce",
+    "customers",
+    "update",
+    "edit"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Update customer information",
+    "Add tags for segmentation",
+    "Sync customer changes from CRM"
+  ],
+  "requiredCredentials": [
+    "Shopify Private App"
+  ],
+  "documentationUrl": "https://shopify.dev/docs/api/admin-rest/2024-01/resources/customer#put-customers-customer-id",
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  }
+}

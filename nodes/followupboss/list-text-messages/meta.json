@@ -1,0 +1,34 @@
+{
+  "id": "followupboss-list-text-messages",
+  "name": "List Text Messages",
+  "description": "Retrieve text messages from Follow Up Boss",
+  "category": "api-integration",
+  "app": "followupboss",
+  "appName": "Follow Up Boss",
+  "icon": "💬",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "followupboss",
+    "crm",
+    "sms",
+    "text-messages",
+    "real-estate",
+    "list"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Get conversation history",
+    "List messages for a contact",
+    "Build messaging dashboards",
+    "Export SMS logs"
+  ],
+  "requiredCredentials": [
+    "HTTP Basic Auth (API Key)"
+  ],
+  "platforms": {
+    "n8n": "./node.json"
+  },
+  "documentationUrl": "https://docs.followupboss.com/reference/textmessages-get"
+}

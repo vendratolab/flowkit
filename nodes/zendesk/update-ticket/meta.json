@@ -1,0 +1,24 @@
+{
+  "id": "zendesk-update-ticket",
+  "name": "Update Ticket in Zendesk",
+  "description": "Updates an existing ticket in Zendesk Support including status, priority, assignee, and custom fields.",
+  "category": "api-integration",
+  "app": "zendesk",
+  "appName": "Zendesk",
+  "icon": "🎫",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": ["zendesk", "ticket", "support", "helpdesk", "customer-service", "update"],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Update ticket status automatically",
+    "Assign tickets based on rules",
+    "Add tags or change priority"
+  ],
+  "requiredCredentials": ["HTTP Header Auth (API Token)"],
+  "documentationUrl": "https://developer.zendesk.com/api-reference/ticketing/tickets/tickets/#update-ticket",
+  "platforms": {
+    "n8n": "./node.json"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "id": "ghl-get-workflow",
+  "name": "Get Workflow",
+  "description": "Retrieves details of a specific workflow by its ID.",
+  "category": "automation",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "🔄",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "workflows",
+    "automation"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "View workflow details",
+    "Check workflow status"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel Private Token"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/workflows/get-workflow"
+}

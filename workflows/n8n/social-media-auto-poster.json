@@ -1,0 +1,69 @@
+{
+  "name": "Social Media Auto-Poster",
+  "nodes": [
+    {
+      "parameters": {
+        "url": "",
+        "pollTimes": { "item": [{ "mode": "everyHour" }] }
+      },
+      "id": "rss-1",
+      "name": "RSS Feed",
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1,
+      "position": [250, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "string": [{ "value1": "={{ $json.title }}", "operation": "isNotEmpty" }]
+        }
+      },
+      "id": "filter-1",
+      "name": "Filter New Posts",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 1,
+      "position": [470, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "const items = $input.all();\nreturn items.map(item => ({\n  json: {\n    title: item.json.title,\n    link: item.json.link,\n    summary: item.json.contentSnippet?.substring(0, 200) || '',\n    twitterPost: `📢 ${item.json.title}\\n\\n${item.json.link}`,\n    linkedinPost: `${item.json.title}\\n\\n${item.json.contentSnippet?.substring(0, 250) || ''}\\n\\nRead more: ${item.json.link}`,\n    hashtags: '#automation #workflow #n8n'\n  }\n}));"
+      },
+      "id": "code-1",
+      "name": "Format Posts",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [690, 300]
+    },
+    {
+      "parameters": {
+        "text": "={{ $json.twitterPost }}",
+        "additionalFields": {}
+      },
+      "id": "twitter-1",
+      "name": "Post to Twitter",
+      "type": "n8n-nodes-base.twitter",
+      "typeVersion": 2,
+      "position": [910, 200],
+      "credentials": { "twitterOAuth2Api": { "id": "", "name": "" } }
+    },
+    {
+      "parameters": {
+        "postAs": "person",
+        "text": "={{ $json.linkedinPost }}",
+        "additionalFields": {}
+      },
+      "id": "linkedin-1",
+      "name": "Post to LinkedIn",
+      "type": "n8n-nodes-base.linkedIn",
+      "typeVersion": 1,
+      "position": [910, 400],
+      "credentials": { "linkedInOAuth2Api": { "id": "", "name": "" } }
+    }
+  ],
+  "connections": {
+    "RSS Feed": { "main": [[{ "node": "Filter New Posts", "type": "main", "index": 0 }]] },
+    "Filter New Posts": { "main": [[{ "node": "Format Posts", "type": "main", "index": 0 }]] },
+    "Format Posts": { "main": [[{ "node": "Post to Twitter", "type": "main", "index": 0 }, { "node": "Post to LinkedIn", "type": "main", "index": 0 }]] }
+  },
+  "settings": { "executionOrder": "v1" }
+}

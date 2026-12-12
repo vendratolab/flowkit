@@ -1,0 +1,55 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 📝 Social Planner - Create Post\n\n**Usage:**\nCreates a new social media post for all supported platforms. You can create customized posts per channel by using the same platform account IDs and hitting the API multiple times with different content.\n\n**Required Input:**\n- `locationId`: Location ID\n- `accountIds`: Array of social media account IDs to post to\n- `summary`: Post content/caption\n\n**Optional Fields:**\n- `scheduledTime`: ISO timestamp for scheduling (omit for immediate post)\n- `mediaUrls`: Array of image/video URLs to attach\n- `tags`: Array of tag IDs\n- `categoryId`: Category ID for organization\n- `altText`: Alt text for images (accessibility)\n\n**Setup:**\n1. Configure HTTP Header Auth with GHL Private Token\n2. First connect social accounts using OAuth nodes\n3. Get account IDs using Get Accounts endpoint\n4. Pass required fields in incoming data\n5. Node creates and optionally schedules the post\n\n**Output:**\nReturns created post object with post ID, status, and scheduled time.\n\n**Credential Setup (HTTP Header Auth):**\n1. In n8n, go to Credentials → Add Credential\n2. Select \"Header Auth\"\n3. Set Name: `Authorization`\n4. Set Value: `Bearer YOUR_ACCESS_TOKEN`\n5. Get your token from GHL Settings → Integrations → Private Integrations",
+        "height": 238,
+        "width": 389,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        96,
+        332
+      ],
+      "typeVersion": 1,
+      "id": "sticky-ghl-social-planner-create-post",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://services.leadconnectorhq.com/social-media-posting/post",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Version",
+              "value": "2021-07-28"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"locationId\": \"{{ $json.locationId }}\",\n  \"accountIds\": {{ $json.accountIds ? JSON.stringify($json.accountIds) : '[]' }},\n  \"summary\": \"{{ $json.summary }}\",\n  \"scheduledTime\": \"{{ $json.scheduledTime }}\",\n  \"mediaUrls\": {{ $json.mediaUrls ? JSON.stringify($json.mediaUrls) : '[]' }},\n  \"tags\": {{ $json.tags ? JSON.stringify($json.tags) : '[]' }},\n  \"categoryId\": \"{{ $json.categoryId }}\",\n  \"altText\": \"{{ $json.altText }}\"\n}",
+        "options": {}
+      },
+      "id": "ghl-social-planner-create-post-001",
+      "name": "GHL Social Planner - Create Post",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        368,
+        400
+      ]
+    }
+  ],
+  "connections": {},
+  "pinData": {}
+}

@@ -1,0 +1,33 @@
+{
+  "id": "followupboss-register-webhook",
+  "name": "Register Webhook",
+  "description": "Register a webhook to receive Follow Up Boss events",
+  "category": "api-integration",
+  "app": "followupboss",
+  "appName": "Follow Up Boss",
+  "icon": "🔔",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "followupboss",
+    "crm",
+    "webhooks",
+    "events",
+    "real-estate"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Set up real-time notifications",
+    "Integrate with external systems",
+    "Trigger automations on events",
+    "Sync data changes"
+  ],
+  "requiredCredentials": [
+    "HTTP Basic Auth (API Key)"
+  ],
+  "platforms": {
+    "n8n": "./node.json"
+  },
+  "documentationUrl": "https://docs.followupboss.com/reference/webhooks-post"
+}

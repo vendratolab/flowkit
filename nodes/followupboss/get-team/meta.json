@@ -1,0 +1,33 @@
+{
+  "id": "followupboss-get-team",
+  "name": "Get Team",
+  "description": "Retrieve a specific team by ID from Follow Up Boss",
+  "category": "api-integration",
+  "app": "followupboss",
+  "appName": "Follow Up Boss",
+  "icon": "👥",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "followupboss",
+    "crm",
+    "teams",
+    "real-estate",
+    "get"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Get team details by ID",
+    "Retrieve team members",
+    "Check team leadership",
+    "Build team detail views"
+  ],
+  "requiredCredentials": [
+    "HTTP Basic Auth (API Key)"
+  ],
+  "platforms": {
+    "n8n": "./node.json"
+  },
+  "documentationUrl": "https://docs.followupboss.com/reference/teams-id-get"
+}

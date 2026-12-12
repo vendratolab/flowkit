@@ -1,0 +1,33 @@
+{
+  "id": "ghl-get-recording-by-message-id",
+  "name": "Get Recording by Message ID",
+  "description": "Retrieves call recording associated with a message.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "🎙️",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "recordings",
+    "calls",
+    "crm"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Access call recordings",
+    "Review customer calls",
+    "Download call audio"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2 API"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/phone-system/get-recording-by-message-id"
+}

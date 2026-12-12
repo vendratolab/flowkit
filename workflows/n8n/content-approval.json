@@ -1,0 +1,116 @@
+{
+  "name": "Content Approval Workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "content-submit",
+        "responseMode": "onReceived"
+      },
+      "id": "webhook-1",
+      "name": "Content Submission",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1.1,
+      "position": [250, 300]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": { "__rl": true, "mode": "list", "value": "" },
+        "sheetName": { "__rl": true, "mode": "list", "value": "" },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Content ID": "={{ 'CNT-' + $now.toMillis() }}",
+            "Title": "={{ $json.body.title }}",
+            "Author": "={{ $json.body.author }}",
+            "Type": "={{ $json.body.type }}",
+            "Status": "Pending Review",
+            "Submitted": "={{ $now.toISO() }}"
+          }
+        }
+      },
+      "id": "sheets-1",
+      "name": "Log Content",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.1,
+      "position": [470, 300],
+      "credentials": { "googleSheetsOAuth2Api": { "id": "", "name": "" } }
+    },
+    {
+      "parameters": {
+        "channel": "#content-review",
+        "text": "📝 *New Content for Review*\n• Title: {{ $('Content Submission').item.json.body.title }}\n• Author: {{ $('Content Submission').item.json.body.author }}\n• Type: {{ $('Content Submission').item.json.body.type }}\n\nPlease review and approve/reject via the review form.",
+        "otherOptions": {}
+      },
+      "id": "slack-1",
+      "name": "Notify Reviewers",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.1,
+      "position": [690, 300],
+      "credentials": { "slackOAuth2Api": { "id": "", "name": "" } }
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "content-review",
+        "responseMode": "onReceived"
+      },
+      "id": "webhook-2",
+      "name": "Review Decision",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1.1,
+      "position": [250, 550]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "string": [{ "value1": "={{ $json.body.decision }}", "value2": "approved" }]
+        }
+      },
+      "id": "if-1",
+      "name": "Approved?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [470, 550]
+    },
+    {
+      "parameters": {
+        "channel": "#content-published",
+        "text": "✅ *Content Approved & Published*\n• Title: {{ $json.body.title }}\n• Approved by: {{ $json.body.reviewer }}",
+        "otherOptions": {}
+      },
+      "id": "slack-2",
+      "name": "Announce Published",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.1,
+      "position": [690, 450],
+      "credentials": { "slackOAuth2Api": { "id": "", "name": "" } }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json.body.author_email }}",
+        "subject": "Content Rejected: {{ $json.body.title }}",
+        "message": "Your content \"{{ $json.body.title }}\" was not approved.\n\nFeedback: {{ $json.body.feedback }}\n\nPlease revise and resubmit."
+      },
+      "id": "email-1",
+      "name": "Rejection Email",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [690, 650],
+      "credentials": { "smtp": { "id": "", "name": "" } }
+    }
+  ],
+  "connections": {
+    "Content Submission": { "main": [[{ "node": "Log Content", "type": "main", "index": 0 }]] },
+    "Log Content": { "main": [[{ "node": "Notify Reviewers", "type": "main", "index": 0 }]] },
+    "Review Decision": { "main": [[{ "node": "Approved?", "type": "main", "index": 0 }]] },
+    "Approved?": {
+      "main": [
+        [{ "node": "Announce Published", "type": "main", "index": 0 }],
+        [{ "node": "Rejection Email", "type": "main", "index": 0 }]
+      ]
+    }
+  },
+  "settings": { "executionOrder": "v1" }
+}

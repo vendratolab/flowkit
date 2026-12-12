@@ -1,0 +1,34 @@
+{
+  "id": "ghl-upload-files-to-custom-fields",
+  "name": "Upload Files to Custom Fields",
+  "description": "Uploads files to custom fields. Supports PDF, images, documents, videos (50 MB limit).",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "📎",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "forms",
+    "upload",
+    "files",
+    "crm"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Attach files to custom fields",
+    "Upload form attachments",
+    "Store documents in CRM"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2 API"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/custom-fields/upload-files-to-custom-fields"
+}

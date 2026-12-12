@@ -1,0 +1,27 @@
+{
+  "id": "zoho-crm-get-notes",
+  "name": "Get Notes from Zoho CRM",
+  "description": "Retrieve notes associated with a specific record in Zoho CRM",
+  "category": "api-integration",
+  "app": "zoho-crm",
+  "appName": "Zoho CRM",
+  "icon": "📋",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": ["zoho", "crm", "note", "get", "list", "fetch", "comments"],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "View all notes on a contact",
+    "Retrieve lead conversation history",
+    "Export notes for reporting",
+    "Sync notes with external systems"
+  ],
+  "requiredCredentials": ["Zoho OAuth2 API"],
+  "documentationUrl": "https://www.zoho.com/crm/developer/docs/api/v8/get-notes.html",
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  }
+}

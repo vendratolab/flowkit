@@ -1,0 +1,48 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 🗑️ Delete Record from Zoho CRM\n\n**Usage:**\nDelete one or more records from any Zoho CRM module. Deleted records are moved to the recycle bin.\n\n**Required Input:**\n- `module`: Module API name (Leads, Contacts, Accounts, Deals, etc.)\n- `ids`: Comma-separated record IDs to delete\n\n**Example:**\n- Single: `\"3652397000009851001\"`\n- Multiple: `\"3652397000009851001,3652397000009851002\"`\n\n**Setup:**\n1. Configure Zoho OAuth2 credentials\n2. Set the module name\n3. Provide record ID(s) to delete\n\n**Warning:**\nDeleted records can be restored from recycle bin within 60 days.\n\n**Output:**\nReturns deletion confirmation for each record",
+        "height": 238,
+        "width": 389,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [96, 332],
+      "typeVersion": 1,
+      "id": "sticky-zoho-crm-delete-record",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "method": "DELETE",
+        "url": "=https://www.zohoapis.com/crm/v8/{{ $json.module }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "oAuth2Api",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "ids",
+              "value": "={{ $json.ids }}"
+            }
+          ]
+        },
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "node-zoho-crm-delete-record",
+      "name": "Delete Zoho CRM Record",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [368, 400]
+    }
+  ],
+  "connections": {},
+  "pinData": {}
+}

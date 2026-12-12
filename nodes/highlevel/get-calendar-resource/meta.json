@@ -1,0 +1,34 @@
+{
+  "id": "ghl-get-calendar-resource",
+  "name": "GoHighLevel - Get Calendar Resource",
+  "description": "Retrieve calendar resource details by resource ID. Access equipment, room, or resource information for advanced scheduling workflows.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "🔍",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "calendar",
+    "resources",
+    "equipment",
+    "lookup"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Retrieve resource details for booking workflows",
+    "Validate resource availability before scheduling",
+    "Fetch resource information for processing"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/calendars/get-calendar-resource"
+}

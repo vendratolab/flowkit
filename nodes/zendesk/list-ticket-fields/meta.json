@@ -1,0 +1,24 @@
+{
+  "id": "zendesk-list-ticket-fields",
+  "name": "List Ticket Fields in Zendesk",
+  "description": "Retrieves all system and custom ticket fields configured in your Zendesk account.",
+  "category": "api-integration",
+  "app": "zendesk",
+  "appName": "Zendesk",
+  "icon": "📝",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": ["zendesk", "ticket", "fields", "custom", "support", "helpdesk", "list"],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Get all available ticket fields",
+    "Build dynamic ticket forms",
+    "Audit custom field configurations"
+  ],
+  "requiredCredentials": ["HTTP Header Auth (API Token)"],
+  "documentationUrl": "https://developer.zendesk.com/api-reference/ticketing/tickets/ticket_fields/#list-ticket-fields",
+  "platforms": {
+    "n8n": "./node.json"
+  }
+}

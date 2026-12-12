@@ -1,0 +1,55 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 💰 Update Template Late Fees\n\n**Usage:**\nConfigures default late fee settings for invoice templates.\n\n**Required Input:**\n- `templateId`: Template ID\n- `lateFeeEnabled`: Boolean to enable/disable\n\n**Optional Fields:**\n- `lateFeeType`: \"percentage\" or \"fixed\"\n- `lateFeeAmount`: Default fee amount\n- `lateFeeGracePeriod`: Days before fee applies\n\n**Setup:**\n1. Configure GoHighLevel OAuth2 or HTTP Header Auth\n2. Pass template late fee configuration\n3. All new invoices from template will use these settings\n\n**Output:**\nReturns updated late fee configuration\n\n**Credential Setup (HTTP Header Auth):**\n1. In n8n, go to Credentials → Add Credential\n2. Select \"Header Auth\"\n3. Set Name: `Authorization`\n4. Set Value: `Bearer YOUR_ACCESS_TOKEN`\n5. Get your token from GHL Settings → Integrations → Private Integrations",
+        "height": 238,
+        "width": 389,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        96,
+        332
+      ],
+      "typeVersion": 1,
+      "id": "sticky-ghl-update-template-late-fees",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "method": "PATCH",
+        "url": "=https://services.leadconnectorhq.com/invoices/template/{{ $json.templateId }}/late-fees-configuration",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Version",
+              "value": "2021-07-28"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ $json.lateFeeConfig || $json }}",
+        "options": {}
+      },
+      "id": "ghl-api-update-template-late-fees-001",
+      "name": "GHL Update Template Late Fees",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        368,
+        400
+      ]
+    }
+  ],
+  "connections": {},
+  "pinData": {}
+}

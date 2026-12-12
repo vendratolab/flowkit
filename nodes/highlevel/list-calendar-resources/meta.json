@@ -1,0 +1,34 @@
+{
+  "id": "ghl-list-calendar-resources",
+  "name": "GoHighLevel - List Calendar Resources",
+  "description": "List all calendar resources filtered by type, location, or availability. Retrieve resources for booking interfaces and scheduling workflows.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "📋",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "calendar",
+    "resources",
+    "equipment",
+    "list"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Display available resources for booking",
+    "Filter resources by type or location",
+    "Build resource selection interfaces"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/calendars/list-calendar-resources"
+}

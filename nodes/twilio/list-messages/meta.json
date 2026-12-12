@@ -1,0 +1,36 @@
+{
+  "id": "twilio-list-messages",
+  "name": "List Messages with Twilio",
+  "description": "Retrieve a list of SMS messages sent or received on your Twilio account. Filter by recipient number and control page size.",
+  "category": "api-integration",
+  "app": "twilio",
+  "appName": "Twilio",
+  "icon": "📋",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "twilio",
+    "sms",
+    "messaging",
+    "list",
+    "history",
+    "communication"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "List recent SMS messages",
+    "Check message delivery status",
+    "Retrieve conversation history",
+    "Audit communication logs"
+  ],
+  "requiredCredentials": [
+    "HTTP Header Auth"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://www.twilio.com/docs/sms/api/message-resource#read-multiple-message-resources"
+}

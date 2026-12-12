@@ -1,0 +1,91 @@
+{
+  "name": "E-commerce Order Sync",
+  "nodes": [
+    {
+      "parameters": {
+        "topic": "orders/create"
+      },
+      "id": "shopify-trigger-1",
+      "name": "Shopify Order Created",
+      "type": "n8n-nodes-base.shopifyTrigger",
+      "typeVersion": 1,
+      "position": [250, 300],
+      "credentials": { "shopifyApi": { "id": "", "name": "" } }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": { "__rl": true, "mode": "list", "value": "" },
+        "sheetName": { "__rl": true, "mode": "list", "value": "" },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Order ID": "={{ $json.id }}",
+            "Customer": "={{ $json.customer?.first_name }} {{ $json.customer?.last_name }}",
+            "Email": "={{ $json.email }}",
+            "Total": "={{ $json.total_price }}",
+            "Items": "={{ $json.line_items?.map(i => i.title).join(', ') }}",
+            "Date": "={{ $json.created_at }}"
+          }
+        }
+      },
+      "id": "sheets-1",
+      "name": "Log Order to Sheets",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.1,
+      "position": [470, 200],
+      "credentials": { "googleSheetsOAuth2Api": { "id": "", "name": "" } }
+    },
+    {
+      "parameters": {
+        "jsCode": "const items = $input.all();\nconst results = [];\nfor (const item of items) {\n  const lineItems = item.json.line_items || [];\n  for (const li of lineItems) {\n    results.push({\n      json: {\n        sku: li.sku || li.variant_id,\n        title: li.title,\n        quantity: li.quantity,\n        orderId: item.json.id\n      }\n    });\n  }\n}\nreturn results;"
+      },
+      "id": "code-1",
+      "name": "Extract Line Items",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [470, 400]
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Shopify Order Created').item.json.email }}",
+        "subject": "Order Confirmed #{{ $('Shopify Order Created').item.json.order_number }}",
+        "message": "Thank you for your order!\n\nOrder #{{ $('Shopify Order Created').item.json.order_number }}\nTotal: ${{ $('Shopify Order Created').item.json.total_price }}\n\nWe'll send you tracking info once shipped."
+      },
+      "id": "email-1",
+      "name": "Order Confirmation Email",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [690, 200],
+      "credentials": { "smtp": { "id": "", "name": "" } }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": { "__rl": true, "mode": "list", "value": "" },
+        "sheetName": { "__rl": true, "mode": "list", "value": "Inventory" },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "SKU": "={{ $json.sku }}",
+            "Product": "={{ $json.title }}",
+            "Qty Sold": "={{ $json.quantity }}",
+            "Order ID": "={{ $json.orderId }}"
+          }
+        }
+      },
+      "id": "sheets-2",
+      "name": "Update Inventory Sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.1,
+      "position": [690, 400],
+      "credentials": { "googleSheetsOAuth2Api": { "id": "", "name": "" } }
+    }
+  ],
+  "connections": {
+    "Shopify Order Created": { "main": [[{ "node": "Log Order to Sheets", "type": "main", "index": 0 }, { "node": "Extract Line Items", "type": "main", "index": 0 }]] },
+    "Log Order to Sheets": { "main": [[{ "node": "Order Confirmation Email", "type": "main", "index": 0 }]] },
+    "Extract Line Items": { "main": [[{ "node": "Update Inventory Sheet", "type": "main", "index": 0 }]] }
+  },
+  "settings": { "executionOrder": "v1" }
+}

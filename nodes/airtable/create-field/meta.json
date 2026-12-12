@@ -1,0 +1,36 @@
+{
+  "id": "airtable-create-field",
+  "name": "Create Field in Airtable",
+  "description": "Create a new field (column) in an Airtable table. Supports all field types including text, numbers, selects, dates, and more.",
+  "category": "api-integration",
+  "app": "airtable",
+  "appName": "Airtable",
+  "icon": "➕",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "airtable",
+    "database",
+    "field",
+    "column",
+    "create",
+    "schema",
+    "api"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Add new fields to existing tables",
+    "Extend table structure dynamically",
+    "Create custom field configurations"
+  ],
+  "requiredCredentials": [
+    "HTTP Header Auth"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://airtable.com/developers/web/api/create-field"
+}

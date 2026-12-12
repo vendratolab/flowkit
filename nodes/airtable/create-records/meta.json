@@ -1,0 +1,34 @@
+{
+  "id": "airtable-create-records",
+  "name": "Create Records in Airtable",
+  "description": "Create one or multiple records in an Airtable table. Supports batch creation of up to 10 records per request.",
+  "category": "api-integration",
+  "app": "airtable",
+  "appName": "Airtable",
+  "icon": "➕",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "airtable",
+    "database",
+    "records",
+    "create",
+    "api"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Add new records to Airtable",
+    "Import data into Airtable",
+    "Create records from form submissions"
+  ],
+  "requiredCredentials": [
+    "HTTP Header Auth"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://airtable.com/developers/web/api/create-records"
+}

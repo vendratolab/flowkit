@@ -1,0 +1,33 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 🟠 List Companies in HubSpot\n\n**Usage:**\nRetrieve up to 100 companies from HubSpot CRM with name, domain, and industry properties.\n\n**Required Input:**\nNo body required. Uses query parameters:\n- `limit=100`: Max records to return\n- `properties=name,domain,industry`: Fields to include\n\n**Setup:**\n1. Create HTTP Header Auth credential\n2. Set Name: `Authorization`\n3. Set Value: `Bearer YOUR_HUBSPOT_ACCESS_TOKEN`\n\n**Output:**\nReturns array of company objects with requested properties and pagination cursor",
+        "height": 238,
+        "width": 389,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [96, 332],
+      "typeVersion": 1,
+      "id": "sticky-hubspot-list-companies",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "https://api.hubapi.com/crm/v3/objects/companies?limit=100&properties=name,domain,industry",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {}
+      },
+      "id": "hubspot-list-companies-node",
+      "name": "List HubSpot Companies",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [368, 400]
+    }
+  ],
+  "connections": {},
+  "pinData": {}
+}

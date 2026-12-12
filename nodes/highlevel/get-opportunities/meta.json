@@ -1,0 +1,35 @@
+{
+  "id": "get-opportunities",
+  "name": "Get Opportunities from HighLevel",
+  "description": "Retrieve opportunities from HighLevel CRM with filtering, sorting, and pagination. Perfect for syncing pipeline data and managing sales workflows.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "📊",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "crm",
+    "highlevel",
+    "opportunities",
+    "sales",
+    "api"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Sync CRM opportunities to your database",
+    "Monitor pipeline stages and revenue",
+    "Trigger workflows based on opportunity status"
+  ],
+  "requiredCredentials": [
+    "HighLevel OAuth2",
+    "HTTP Header Auth"
+  ],
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/opportunities/get-opportunity",
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  }
+}

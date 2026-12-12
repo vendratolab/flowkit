@@ -1,0 +1,55 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## ➕ Create Association\n\n**Usage:**\nCreates associations between contacts and custom objects.\n\n**Required Input:**\n- `locationId`: Location ID\n- `objectKey1`: First object key (e.g., contact)\n- `objectKey2`: Second object key (e.g., contact, custom object)\n- Association configuration\n\n**Supported Associations:**\ncontact-contact, contact-custom objects\n\n**Setup:**\n1. Configure GoHighLevel OAuth2 credentials\n2. Pass locationId and association details\n3. Node creates association and returns details\n\n**Credential Setup (HTTP Header Auth):**\n1. In n8n, go to Credentials → Add Credential\n2. Select \"Header Auth\"\n3. Set Name: `Authorization`\n4. Set Value: `Bearer YOUR_ACCESS_TOKEN`\n5. Get your token from GHL Settings → Integrations → Private Integrations",
+        "height": 238,
+        "width": 389,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        96,
+        332
+      ],
+      "typeVersion": 1,
+      "id": "sticky-ghl-create-association",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://services.leadconnectorhq.com/locations/{{ $json.locationId }}/associations",
+        "authentication": "genericCredentialType",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Version",
+              "value": "2021-07-28"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"objectKey1\": \"{{ $json.objectKey1 }}\",\n  \"objectKey2\": \"{{ $json.objectKey2 }}\",\n  \"key\": \"{{ $json.key }}\",\n  \"labels\": {{ $json.labels }}\n}",
+        "options": {},
+        "genericAuthType": "httpHeaderAuth"
+      },
+      "id": "ghl-create-association-001",
+      "name": "GHL Create Association",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        368,
+        400
+      ]
+    }
+  ],
+  "connections": {},
+  "pinData": {}
+}

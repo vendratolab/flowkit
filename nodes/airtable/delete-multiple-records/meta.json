@@ -1,0 +1,35 @@
+{
+  "id": "airtable-delete-multiple-records",
+  "name": "Delete Multiple Records from Airtable",
+  "description": "Delete multiple records from an Airtable table in a single request. Supports batch deletion of up to 10 records.",
+  "category": "api-integration",
+  "app": "airtable",
+  "appName": "Airtable",
+  "icon": "🗑️",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "airtable",
+    "database",
+    "records",
+    "delete",
+    "batch",
+    "api"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Bulk delete obsolete records",
+    "Clean up multiple test records",
+    "Remove records in batch"
+  ],
+  "requiredCredentials": [
+    "HTTP Header Auth"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://airtable.com/developers/web/api/delete-multiple-records"
+}

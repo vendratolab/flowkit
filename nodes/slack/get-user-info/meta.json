@@ -1,0 +1,34 @@
+{
+  "id": "slack-get-user-info",
+  "name": "Slack Get User Info",
+  "description": "Retrieve detailed information about a Slack user using the users.info API. Returns profile, status, and timezone data.",
+  "category": "api-integration",
+  "app": "slack",
+  "appName": "Slack",
+  "icon": "👤",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "slack",
+    "user",
+    "profile",
+    "info",
+    "lookup"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Look up user profile details",
+    "Get user email and display name",
+    "Check user status and timezone"
+  ],
+  "requiredCredentials": [
+    "Slack OAuth2 API"
+  ],
+  "documentationUrl": "https://api.slack.com/methods/users.info",
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  }
+}

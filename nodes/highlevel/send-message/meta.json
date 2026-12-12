@@ -1,0 +1,35 @@
+{
+  "id": "ghl-send-message",
+  "name": "Send Message",
+  "description": "Sends a new message via SMS, Email, GMB, Instagram, Facebook, or Live Chat.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "📨",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "messages",
+    "send",
+    "sms",
+    "email",
+    "crm"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Send SMS to contacts",
+    "Send automated emails",
+    "Multi-channel messaging"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2 API"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/conversations/send-message"
+}

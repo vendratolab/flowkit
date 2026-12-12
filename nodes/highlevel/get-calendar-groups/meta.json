@@ -1,0 +1,34 @@
+{
+  "id": "ghl-get-calendar-groups",
+  "name": "GoHighLevel - Get Calendar Groups",
+  "description": "Retrieve all calendar groups in a location. Access grouped calendars for team scheduling and calendar organization.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "📋",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "calendar",
+    "groups",
+    "list",
+    "organization"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "List all calendar groups in a location",
+    "Build calendar group selection interfaces",
+    "Sync calendar group configurations"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/calendars/get-calendar-groups"
+}

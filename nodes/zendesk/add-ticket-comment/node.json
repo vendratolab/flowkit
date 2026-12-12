@@ -1,0 +1,45 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 💬 Add Comment to Zendesk Ticket\n\n**Usage:**\nAdds a comment to an existing ticket in Zendesk.\n\n**Required Input:**\n- `ticketId`: The ID of the ticket\n- `body`: The comment text\n\n**Optional Input:**\n- `public`: true for public reply, false for internal note (default: true)\n- `authorId`: ID of the comment author\n\n**Setup:**\n1. Configure HTTP Header Auth credentials\n2. Replace `your-subdomain` with your Zendesk subdomain\n\n**Output:**\nReturns the updated ticket object with the new comment.",
+        "height": 238,
+        "width": 389,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [96, 332],
+      "typeVersion": 1,
+      "id": "zendesk-add-ticket-comment-sticky",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "method": "PUT",
+        "url": "=https://your-subdomain.zendesk.com/api/v2/tickets/{{ $json.ticketId }}.json",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"ticket\": {\n    \"comment\": {\n      \"body\": \"{{ $json.body }}\",\n      \"public\": {{ $json.public !== false }}\n    }\n  }\n}",
+        "options": {}
+      },
+      "id": "zendesk-add-ticket-comment-node",
+      "name": "Add Comment to Zendesk Ticket",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [368, 400]
+    }
+  ],
+  "connections": {},
+  "pinData": {}
+}

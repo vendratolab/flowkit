@@ -1,0 +1,55 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 🔐 Social Planner - Start Instagram OAuth\n\n**Usage:**\nInitiates OAuth flow for connecting an Instagram Professional account to GoHighLevel Social Planner.\n\n**Required Input:**\n- `locationId`: Location ID\n- `userId`: User ID\n\n**Optional Fields:**\n- `reconnect`: Set to true to reconnect existing account\n\n**Setup:**\n1. Configure HTTP Header Auth with GHL Private Token\n2. Pass locationId and userId in incoming data\n3. Open the returned URL in a browser window\n4. User logs into Instagram (via Facebook) and grants permissions\n5. Listen for OAuth callback\n6. Use Get Instagram Accounts to retrieve available professional accounts\n7. Use Attach Instagram Accounts to enable specific accounts\n\n**Note:**\nOnly Instagram Professional (Business/Creator) accounts are supported. Personal accounts cannot be connected.\n\n**Output:**\nReturns OAuth authorization URL and session information for completing the flow.\n\n**Credential Setup (HTTP Header Auth):**\n1. In n8n, go to Credentials → Add Credential\n2. Select \"Header Auth\"\n3. Set Name: `Authorization`\n4. Set Value: `Bearer YOUR_ACCESS_TOKEN`\n5. Get your token from GHL Settings → Integrations → Private Integrations",
+        "height": 238,
+        "width": 389,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        96,
+        332
+      ],
+      "typeVersion": 1,
+      "id": "sticky-ghl-social-planner-instagram-oauth",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://services.leadconnectorhq.com/social-media-posting/oauth/instagram/start",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Version",
+              "value": "2021-07-28"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"locationId\": \"{{ $json.locationId }}\",\n  \"userId\": \"{{ $json.userId }}\",\n  \"reconnect\": {{ $json.reconnect || false }}\n}",
+        "options": {}
+      },
+      "id": "ghl-social-planner-instagram-oauth-001",
+      "name": "GHL Social Planner - Start Instagram OAuth",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        368,
+        400
+      ]
+    }
+  ],
+  "connections": {},
+  "pinData": {}
+}

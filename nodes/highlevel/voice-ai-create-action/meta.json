@@ -1,0 +1,32 @@
+{
+  "id": "ghl-voice-ai-create-action",
+  "name": "Voice AI - Create Action",
+  "description": "Creates a new action for a voice AI agent defining specific behaviors during calls.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "⚡",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "voice-ai",
+    "action",
+    "create"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Add agent actions",
+    "Configure call behaviors"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel Private Token"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/voice-ai/voice-ai-create-action"
+}

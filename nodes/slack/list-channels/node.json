@@ -1,0 +1,46 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 📋 Slack List Channels\n\n**Usage:**\nList all channels in your Slack workspace using the conversations.list API.\n\n**Optional Input:**\n- `types`: Channel types (public_channel, private_channel, mpim, im)\n- `limit`: Number of results per page (default 100)\n- `cursor`: Pagination cursor for next page\n\n**Setup:**\n1. Configure Slack OAuth2 credentials with `channels:read` scope\n2. Optionally filter by channel types\n3. Use cursor for pagination\n\n**Output:**\nReturns array of channel objects with id, name, is_channel, is_private, etc.",
+        "height": 238,
+        "width": 389,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [96, 332],
+      "typeVersion": 1,
+      "id": "sticky-slack-list-channels-001",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "https://slack.com/api/conversations.list",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "oAuth2Api",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "types",
+              "value": "public_channel,private_channel"
+            },
+            {
+              "name": "limit",
+              "value": "100"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "slack-list-channels-001",
+      "name": "Slack List Channels",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [368, 400]
+    }
+  ],
+  "connections": {},
+  "pinData": {}
+}

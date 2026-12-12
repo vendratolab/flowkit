@@ -1,0 +1,34 @@
+{
+  "id": "ghl-create-coupon",
+  "name": "Create Coupon",
+  "description": "Creates a new promotional coupon with customizable parameters.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "🎟️",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "payments",
+    "coupons",
+    "promotions",
+    "crm"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Create discount codes",
+    "Set up promotional offers",
+    "Define coupon parameters"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2 API"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/products/create-coupon"
+}

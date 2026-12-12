@@ -1,0 +1,56 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 🗑️ Get Deleted Records from Zoho CRM\n\n**Usage:**\nRetrieve a list of deleted records from the recycle bin.\n\n**Required Input:**\n- `module`: Module API name (Leads, Contacts, Accounts, Deals, etc.)\n\n**Optional Fields:**\n- `type`: all (default), recycle, or permanent\n- `page`: Page number (default: 1)\n- `per_page`: Records per page (max: 200)\n\n**Type Options:**\n- `all`: Both recycle bin and permanently deleted\n- `recycle`: Only soft-deleted (recoverable)\n- `permanent`: Only permanently deleted\n\n**Setup:**\n1. Configure Zoho OAuth2 credentials\n2. Set the module name\n3. Choose deletion type filter\n\n**Output:**\nReturns array of deleted records with deletion info",
+        "height": 238,
+        "width": 389,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [96, 332],
+      "typeVersion": 1,
+      "id": "sticky-zoho-crm-get-deleted-records",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "=https://www.zohoapis.com/crm/v8/{{ $json.module }}/deleted",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "oAuth2Api",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "type",
+              "value": "={{ $json.type || 'all' }}"
+            },
+            {
+              "name": "page",
+              "value": "={{ $json.page || 1 }}"
+            },
+            {
+              "name": "per_page",
+              "value": "={{ $json.per_page || 200 }}"
+            }
+          ]
+        },
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "node-zoho-crm-get-deleted-records",
+      "name": "Get Deleted Zoho CRM Records",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [368, 400]
+    }
+  ],
+  "connections": {},
+  "pinData": {}
+}

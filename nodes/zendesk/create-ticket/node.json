@@ -1,0 +1,45 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 🎫 Create Ticket in Zendesk\n\n**Usage:**\nCreates a new support ticket in Zendesk.\n\n**Required Input:**\n- `subject`: The subject/title of the ticket\n- `body`: The description/comment body\n\n**Optional Input:**\n- `requesterEmail`: Email of the requester\n- `requesterName`: Name of the requester\n- `priority`: low, normal, high, urgent\n- `status`: new, open, pending, hold, solved, closed\n- `tags`: Array of tags\n\n**Setup:**\n1. Configure HTTP Header Auth credentials\n2. Replace `your-subdomain` with your Zendesk subdomain\n\n**Output:**\nReturns the created ticket object with ID.",
+        "height": 238,
+        "width": 389,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [96, 332],
+      "typeVersion": 1,
+      "id": "zendesk-create-ticket-sticky",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://your-subdomain.zendesk.com/api/v2/tickets.json",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"ticket\": {\n    \"subject\": \"{{ $json.subject }}\",\n    \"comment\": {\n      \"body\": \"{{ $json.body }}\"\n    },\n    \"priority\": \"{{ $json.priority || 'normal' }}\",\n    \"status\": \"{{ $json.status || 'new' }}\",\n    \"requester\": {\n      \"email\": \"{{ $json.requesterEmail }}\",\n      \"name\": \"{{ $json.requesterName || '' }}\"\n    }\n  }\n}",
+        "options": {}
+      },
+      "id": "zendesk-create-ticket-node",
+      "name": "Create Ticket in Zendesk",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [368, 400]
+    }
+  ],
+  "connections": {},
+  "pinData": {}
+}

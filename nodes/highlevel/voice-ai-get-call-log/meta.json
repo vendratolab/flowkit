@@ -1,0 +1,33 @@
+{
+  "id": "ghl-voice-ai-get-call-log",
+  "name": "Voice AI - Get Call Log",
+  "description": "Returns a specific call log by call ID with complete details including transcript and actions.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "📞",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "voice-ai",
+    "calls",
+    "details"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "View call details",
+    "Get call transcript",
+    "Check call outcome"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel Private Token"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/voice-ai/voice-ai-get-call-log"
+}

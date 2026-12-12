@@ -1,0 +1,34 @@
+{
+  "id": "ghl-create-invoice-from-estimate",
+  "name": "Create Invoice from Estimate",
+  "description": "Converts an accepted estimate into a billable invoice.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "📄",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "estimates",
+    "invoices",
+    "conversion",
+    "crm"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Convert quote to invoice",
+    "Bill accepted estimates",
+    "Automate estimate-to-invoice flow"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2 API"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/invoices/create-invoice-from-estimate"
+}

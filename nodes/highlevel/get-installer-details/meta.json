@@ -1,0 +1,34 @@
+{
+  "id": "ghl-get-installer-details",
+  "name": "Get Installer Details",
+  "description": "Fetches installer details for the authenticated user. Returns information about the company, location, user, and installation details associated with the current OAuth token.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "📋",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "apps",
+    "installer",
+    "oauth",
+    "crm"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Get current installation context",
+    "Retrieve company and location info",
+    "Fetch authenticated user details"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2 API"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/marketplace/get-installer-details"
+}

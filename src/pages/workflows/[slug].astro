@@ -1,0 +1,18 @@
+---
+import { workflows, items } from '../../lib/library';
+import Resource from '../../components/Resource.astro';
+export function getStaticPaths() {
+  return workflows.map(workflow => ({ params: {slug:workflow.id}, props: {workflow} }));
+}
+const { workflow } = Astro.props;
+const item = items.find(i => i.kind === 'workflow' && i.id === workflow.id)!;
+const files = Object.fromEntries(Object.entries(workflow.files).filter(([,file]) => file).map(([platform,path]) => [platform, '/' + path]));
+---
+<Resource item={item} files={files} description={workflow.description} source={Object.values(files)[0].slice(1)}
+  back="/workflows/" backLabel="Workflows">
+  <h2>What you’ll need</h2>
+  <ul>{workflow.prerequisites.map(p => <li>{p}</li>)}</ul>
+  <h2>Test the workflow</h2>
+  <p>Review the {workflow.platform} template, replace the placeholders and check every destination. Try a sample run in a test workspace before enabling any triggers.</p>
+  <ul>{workflow.useCases.map(use => <li>{use}</li>)}</ul>
+</Resource>

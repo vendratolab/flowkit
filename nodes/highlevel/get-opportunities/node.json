@@ -1,0 +1,55 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 📊 Get Opportunities from HighLevel\n\n**Usage:**\nSearch and retrieve opportunities from your CRM pipeline with advanced filtering.\n\n**Required Input:**\n- `locationId`: Your HighLevel location ID\n\n**Optional Filters:**\n- `pipeline_id`: Filter by specific pipeline\n- `status`: Filter by status (open, won, lost, abandoned)\n- `pipeline_stage_id`: Filter by pipeline stage\n- Pagination: `limit` (default 20), `page`\n- Sorting and aggregations supported\n\n**Setup:**\n1. Configure GoHighLevel OAuth2 or HTTP Header Auth\n2. Customize filters in jsonBody to match your needs\n3. Node returns array of opportunities with details\n\n**Credential Setup (HTTP Header Auth):**\n1. In n8n, go to Credentials → Add Credential\n2. Select \"Header Auth\"\n3. Set Name: `Authorization`\n4. Set Value: `Bearer YOUR_ACCESS_TOKEN`\n5. Get your token from GHL Settings → Integrations → Private Integrations",
+        "height": 238,
+        "width": 389,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        96,
+        236
+      ],
+      "typeVersion": 1,
+      "id": "sticky-get-opportunities",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://services.leadconnectorhq.com/opportunities/search",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Version",
+              "value": "2021-07-28"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n    \"sort\": [\n        {\n            \"field\": \"date_added\",\n            \"direction\": \"desc\"\n        }\n    ],\n    \"query\": \"\",\n    \"locationId\": \"YOUR_LOCATION_ID\",\n    \"additionalDetails\": {\n        \"notes\": true,\n        \"tasks\": true,\n        \"calendarEvents\": true,\n        \"unReadConversations\": true\n    },\n    \"filters\": [\n        {\n            \"field\": \"pipeline_id\",\n            \"operator\": \"eq\",\n            \"value\": \"YOUR_PIPELINE_ID\"\n        },\n        {\n            \"field\": \"status\",\n            \"operator\": \"eq\",\n            \"value\": [\n                \"open\"\n            ]\n        },\n        {\n            \"field\": \"pipeline_stage_id\",\n            \"operator\": \"eq\",\n            \"value\": \"YOUR_PIPELINE_STAGE_ID\"\n        }\n    ],\n    \"limit\": 20,\n    \"page\": 1,\n    \"aggregations\": [\n        {\n            \"name\": \"pipeline_stages\",\n            \"type\": \"terms\",\n            \"field\": \"pipeline_stage_id\",\n            \"size\": 100,\n            \"aggregations\": [\n                {\n                    \"name\": \"revenues\",\n                    \"type\": \"sum\",\n                    \"field\": \"monetary_value\"\n                }\n            ]\n        }\n    ],\n    \"includeTopRelations\": false\n}",
+        "options": {}
+      },
+      "id": "de30f30d-f42c-4d4d-8afd-fd5b9e62b793",
+      "name": "Get Opportunities",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        -496,
+        304
+      ]
+    }
+  ],
+  "connections": {},
+  "pinData": {}
+}

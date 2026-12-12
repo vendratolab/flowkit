@@ -1,0 +1,33 @@
+{
+  "id": "ghl-get-all-relations-by-record-id",
+  "name": "Get All Relations By Record ID",
+  "description": "Retrieves all relations for a specific record.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "📋",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "relations",
+    "records",
+    "crm"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "View record relationships",
+    "List all related entities",
+    "Analyze relationship network"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2 API"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/objects/get-all-relations-by-record-id"
+}

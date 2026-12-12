@@ -1,0 +1,34 @@
+{
+  "id": "ghl-update-estimate-last-visited",
+  "name": "Update Estimate Last Visited",
+  "description": "Updates the last visited timestamp for an estimate for tracking purposes.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "👁️",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "estimates",
+    "quotes",
+    "tracking",
+    "crm"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Track estimate views",
+    "Monitor customer engagement",
+    "Analytics tracking"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2 API"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/invoices/update-estimate-last-visited"
+}

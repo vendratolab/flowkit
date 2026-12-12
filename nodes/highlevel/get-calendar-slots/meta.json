@@ -1,0 +1,34 @@
+{
+  "id": "ghl-get-calendar-slots",
+  "name": "GoHighLevel - Get Available Calendar Slots",
+  "description": "Retrieve available time slots for a specific calendar with date range filtering. Perfect for booking workflows and calendar availability checks.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "📅",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "calendar",
+    "booking",
+    "appointments",
+    "availability"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Display available booking times to customers",
+    "Check calendar availability before creating appointments",
+    "Sync calendar slots to external scheduling systems"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/calendars/get-calendar-slots"
+}

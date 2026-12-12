@@ -1,0 +1,34 @@
+{
+  "id": "hubspot-create-contact",
+  "name": "Create Contact in HubSpot",
+  "description": "Create a new contact in HubSpot CRM with properties like name, email, phone, and company.",
+  "category": "api-integration",
+  "app": "hubspot",
+  "appName": "HubSpot",
+  "icon": "🟠",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "hubspot",
+    "crm",
+    "contact",
+    "create",
+    "api"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Create CRM contact from form submission",
+    "Add lead to HubSpot",
+    "Sync contact from another system"
+  ],
+  "requiredCredentials": [
+    "HTTP Header Auth"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://developers.hubspot.com/docs/api/crm/contacts"
+}

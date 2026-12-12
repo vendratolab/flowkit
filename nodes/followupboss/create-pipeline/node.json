@@ -1,0 +1,38 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## ➕ Create Pipeline\n\n**Usage:**\nCreate a new pipeline in Follow Up Boss.\n\n**Required Input:**\n- `name`: Pipeline name\n\n**Optional Fields:**\n- `description`: Pipeline description\n- `orderWeight`: Sort order\n- `stages`: Array of stage objects with name, description, orderWeight, color, closedStage\n\n**Setup:**\n1. Configure HTTP Basic Auth with your API key\n2. Pass pipeline configuration\n\n**Output:**\nReturns created pipeline with stages",
+        "height": 238,
+        "width": 389,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [96, 332],
+      "typeVersion": 1,
+      "id": "sticky-create-pipeline-001",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.followupboss.com/v1/pipelines",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBasicAuth",
+        "sendHeaders": true,
+        "headerParameters": {"parameters": [{"name": "Content-Type", "value": "application/json"}]},
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"name\": \"{{ $json.name }}\",\n  \"description\": \"{{ $json.description || '' }}\",\n  \"stages\": {{ JSON.stringify($json.stages || []) }}\n}",
+        "options": {}
+      },
+      "id": "node-create-pipeline-001",
+      "name": "Create Pipeline",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [368, 400]
+    }
+  ],
+  "connections": {},
+  "pinData": {}
+}

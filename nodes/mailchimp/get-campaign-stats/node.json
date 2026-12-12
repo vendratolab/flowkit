@@ -1,0 +1,42 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 🐵 Get Mailchimp Campaign Stats\n\n**Usage:**\nRetrieve performance statistics for a Mailchimp campaign, including open rates, click rates, and bounce data.\n\n**Required Input:**\n- `datacenter`: Your Mailchimp data center (e.g., `us1`, `us14`)\n- `campaignId`: The campaign ID (found in Campaign settings or URL)\n\n**Auth Setup:**\n1. Get your API key from Mailchimp Account > Extras > API Keys.\n2. Create HTTP Header Auth credential.\n3. Name: `Authorization`\n4. Value: `Basic BASE64(anystring:YOUR_API_KEY)`\n5. Encode at https://www.base64encode.org\n\n**Output:**\nReturns campaign report with `opens`, `clicks`, `bounces`, `unsubscribes`, and more.",
+        "height": 260,
+        "width": 389,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [96, 332],
+      "typeVersion": 1,
+      "id": "sticky-mailchimp-get-campaign-stats",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "=https://{{ $json.datacenter }}.api.mailchimp.com/3.0/reports/{{ $json.campaignId }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Basic {{ $json.mailchimpApiKeyBase64 }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "mailchimp-get-campaign-stats-node",
+      "name": "Get Mailchimp Campaign Stats",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [368, 400]
+    }
+  ],
+  "connections": {},
+  "pinData": {}
+}

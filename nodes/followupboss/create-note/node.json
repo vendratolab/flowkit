@@ -1,0 +1,51 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 📊 Create Note\n\n**Usage:**\nAdd a note to a contact's timeline in Follow Up Boss to track interactions and communications.\n\n**Required Input:**\n- `personId`: The ID of the contact to add the note to\n- `body`: The note content/text\n\n**Optional Fields:**\n- `subject`: Note subject line\n- `starred`: Mark note as important (true/false)\n\n**Setup:**\n1. Configure HTTP Basic Auth credentials with your Follow Up Boss API key as username (leave password blank)\n2. Pass personId and note content in incoming data\n3. Node creates the note on the contact's timeline\n\n**Output:**\nReturns the created note object with note ID and timestamp",
+        "height": 238,
+        "width": 389,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        96,
+        332
+      ],
+      "typeVersion": 1,
+      "id": "931e6838f0fbc42bb43538861a9c6745",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.followupboss.com/v1/notes",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBasicAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"personId\": \"{{ $json.personId }}\",\n  \"body\": \"{{ $json.body }}\",\n  \"subject\": \"{{ $json.subject }}\",\n  \"starred\": {{ $json.starred || false }}\n}",
+        "options": {}
+      },
+      "id": "8b250c67dab6a5027f3d0044ef664ef1",
+      "name": "Create Note",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        368,
+        400
+      ]
+    }
+  ],
+  "connections": {},
+  "pinData": {}
+}

@@ -1,0 +1,34 @@
+{
+  "id": "followupboss-create-deal",
+  "name": "Create Deal",
+  "description": "Create a new deal in Follow Up Boss pipeline",
+  "category": "api-integration",
+  "app": "followupboss",
+  "appName": "Follow Up Boss",
+  "icon": "➕",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "followupboss",
+    "crm",
+    "deals",
+    "real-estate",
+    "create",
+    "pipeline"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Create new deals from lead sources",
+    "Automate deal creation from forms",
+    "Import deals from external systems",
+    "Build deal creation workflows"
+  ],
+  "requiredCredentials": [
+    "HTTP Basic Auth (API Key)"
+  ],
+  "platforms": {
+    "n8n": "./node.json"
+  },
+  "documentationUrl": "https://docs.followupboss.com/reference/deals-post"
+}

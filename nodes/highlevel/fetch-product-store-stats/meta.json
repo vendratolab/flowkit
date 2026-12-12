@@ -1,0 +1,34 @@
+{
+  "id": "ghl-fetch-product-store-stats",
+  "name": "Fetch Product Store Stats",
+  "description": "Retrieves statistics about products in store (total, included, excluded).",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "📊",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "products",
+    "store",
+    "statistics",
+    "crm"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "View store statistics",
+    "Track product counts",
+    "Monitor store inventory"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2 API"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/products/fetch-product-store-stats"
+}

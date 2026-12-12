@@ -1,0 +1,45 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 📨 Slack Invite to Channel\n\n**Usage:**\nInvite one or more users to a Slack channel using the conversations.invite API.\n\n**Required Input:**\n- `channel`: Channel ID to invite users to\n- `users`: Comma-separated list of user IDs (e.g., U12345,U67890)\n\n**Setup:**\n1. Configure Slack OAuth2 credentials with `channels:manage` scope\n2. Pass the channel ID and user IDs\n3. Users must exist in the workspace\n\n**Output:**\nReturns channel object with updated member information",
+        "height": 238,
+        "width": 389,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [96, 332],
+      "typeVersion": 1,
+      "id": "sticky-slack-invite-to-channel-001",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://slack.com/api/conversations.invite",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "oAuth2Api",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"channel\": \"{{ $json.channel }}\",\n  \"users\": \"{{ $json.users }}\"\n}",
+        "options": {}
+      },
+      "id": "slack-invite-to-channel-001",
+      "name": "Slack Invite to Channel",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [368, 400]
+    }
+  ],
+  "connections": {},
+  "pinData": {}
+}

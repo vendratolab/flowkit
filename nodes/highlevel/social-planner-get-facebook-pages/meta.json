@@ -1,0 +1,34 @@
+{
+  "id": "ghl-social-planner-get-facebook-pages",
+  "name": "Social Planner - Get Facebook Pages",
+  "description": "Retrieves list of Facebook pages that the connected account has access to.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "📄",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "social-planner",
+    "facebook",
+    "pages",
+    "list"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "List Facebook pages",
+    "View available pages",
+    "Select pages for posting"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel Private Token"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/social-media-posting/social-planner-get-facebook-pages"
+}

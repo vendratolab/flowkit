@@ -1,0 +1,24 @@
+{
+  "id": "zendesk-delete-ticket",
+  "name": "Delete Ticket from Zendesk",
+  "description": "Permanently deletes a ticket from Zendesk Support. This action cannot be undone.",
+  "category": "api-integration",
+  "app": "zendesk",
+  "appName": "Zendesk",
+  "icon": "🎫",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": ["zendesk", "ticket", "support", "helpdesk", "customer-service", "delete"],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Clean up test tickets",
+    "Remove spam tickets automatically",
+    "Data retention compliance"
+  ],
+  "requiredCredentials": ["HTTP Header Auth (API Token)"],
+  "documentationUrl": "https://developer.zendesk.com/api-reference/ticketing/tickets/tickets/#delete-ticket",
+  "platforms": {
+    "n8n": "./node.json"
+  }
+}

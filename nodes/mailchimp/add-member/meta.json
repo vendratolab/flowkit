@@ -1,0 +1,34 @@
+{
+  "id": "mailchimp-add-member",
+  "name": "Add Member to Mailchimp List",
+  "description": "Subscribe a new email address to a Mailchimp audience list with first name, last name, and subscribed status.",
+  "category": "api-integration",
+  "app": "mailchimp",
+  "appName": "Mailchimp",
+  "icon": "🐵",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "mailchimp",
+    "email",
+    "marketing",
+    "subscriber",
+    "list"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Add subscriber to email list",
+    "Subscribe user on signup",
+    "Add contact to newsletter list"
+  ],
+  "requiredCredentials": [
+    "HTTP Header Auth"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://mailchimp.com/developer/marketing/api/list-members/add-member-to-list/"
+}

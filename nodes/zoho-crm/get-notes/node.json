@@ -1,0 +1,56 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 📋 Get Notes from Zoho CRM\n\n**Usage:**\nRetrieve notes associated with a specific record.\n\n**Required Input:**\n- `module`: Module API name (Leads, Contacts, Accounts, Deals, etc.)\n- `recordId`: ID of the record to get notes from\n\n**Optional Fields:**\n- `fields`: Comma-separated field names to return\n- `page`: Page number (default: 1)\n- `per_page`: Records per page (max: 200)\n\n**Common Fields:**\n- Note_Title, Note_Content, Owner\n- Created_Time, Modified_Time\n- Created_By, Modified_By\n\n**Setup:**\n1. Configure Zoho OAuth2 credentials\n2. Provide module name and record ID\n\n**Output:**\nReturns array of notes with content and metadata",
+        "height": 238,
+        "width": 389,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [96, 332],
+      "typeVersion": 1,
+      "id": "sticky-zoho-crm-get-notes",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "=https://www.zohoapis.com/crm/v8/{{ $json.module }}/{{ $json.recordId }}/Notes",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "oAuth2Api",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "fields",
+              "value": "={{ $json.fields || 'Note_Title,Note_Content,Owner,Created_Time,Modified_Time' }}"
+            },
+            {
+              "name": "page",
+              "value": "={{ $json.page || 1 }}"
+            },
+            {
+              "name": "per_page",
+              "value": "={{ $json.per_page || 200 }}"
+            }
+          ]
+        },
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "node-zoho-crm-get-notes",
+      "name": "Get Zoho CRM Notes",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [368, 400]
+    }
+  ],
+  "connections": {},
+  "pinData": {}
+}

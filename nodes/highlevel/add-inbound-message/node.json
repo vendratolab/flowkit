@@ -1,0 +1,69 @@
+{
+  "name": "GHL Add Inbound Message",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Add Inbound Message\n\nAdd an external inbound message to the system.\n\n### Required Parameters:\n- **conversationId** OR **contactId**: One is required\n- **type**: Message type (SMS, Email, GMB, IG, FB, Custom, Live_Chat, Webhook)\n- **message**: The message content\n\n### Optional Parameters:\n- **conversationProviderId**: External provider conversation ID\n- **attachments**: Array of file URLs\n- **emailMessageId**: Email message ID (for Email type)\n- **subject**: Email subject (for Email type)\n\n### Usage:\n1. Set Content-Type header to application/json\n2. Provide either conversationId or contactId\n3. Configure message details in request body\n\n### Response:\nReturns created message details.\n\n**Credential Setup (HTTP Header Auth):**\n1. In n8n, go to Credentials → Add Credential\n2. Select \"Header Auth\"\n3. Set Name: `Authorization`\n4. Set Value: `Bearer YOUR_ACCESS_TOKEN`\n5. Get your token from GHL Settings → Integrations → Private Integrations",
+        "height": 238,
+        "width": 389,
+        "color": 4
+      },
+      "id": "sticky-note-1",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        96,
+        332
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://services.leadconnectorhq.com/conversations/messages/inbound",
+        "authentication": "genericCredentialType",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Version",
+              "value": "2021-07-28"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "type",
+              "value": "SMS"
+            },
+            {
+              "name": "contactId",
+              "value": ""
+            },
+            {
+              "name": "message",
+              "value": ""
+            }
+          ]
+        },
+        "options": {},
+        "genericAuthType": "httpHeaderAuth"
+      },
+      "id": "http-request-1",
+      "name": "HTTP Request",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        368,
+        400
+      ],
+      "typeVersion": 4.1
+    }
+  ],
+  "connections": {}
+}

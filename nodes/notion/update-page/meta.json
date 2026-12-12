@@ -1,0 +1,25 @@
+{
+  "id": "notion-update-page",
+  "name": "Update Notion Page",
+  "description": "Update properties of an existing Notion page. Can also archive or restore pages.",
+  "category": "api-integration",
+  "app": "notion",
+  "appName": "Notion",
+  "icon": "📝",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": ["notion", "page", "update", "edit", "modify", "archive"],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Update task status in a database",
+    "Modify page properties like title or dates",
+    "Archive completed tasks",
+    "Restore pages from trash"
+  ],
+  "requiredCredentials": ["Notion API Key"],
+  "documentationUrl": "https://developers.notion.com/reference/patch-page",
+  "platforms": {
+    "n8n": "./node.json"
+  }
+}

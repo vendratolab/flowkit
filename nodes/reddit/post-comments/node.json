@@ -1,0 +1,70 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 📱 GET Reddit Post Comments\n\nFetches comments from any Reddit post.\n\n**Required Parameters:**\n- `postUrl`: Full Reddit post URL (e.g., https://reddit.com/r/n8n/comments/abc123/title)\n\n**Optional Parameters:**\n- `sort`: Sort by - best, top, new, controversial, old, qa (default: best)\n- `limit`: Number of comments to fetch (default: 100)\n\n**No Authentication Needed:**\nUses Reddit's public JSON API.\n\n**Output:**\nReturns flattened comment list with author, score, body text, and metadata.",
+        "height": 238,
+        "width": 389,
+        "color": 4
+      },
+      "id": "sticky-reddit-comments-001",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [96, 332]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $json.postUrl.replace(/\\/$/, '') }}.json?sort={{ $json.sort || 'best' }}&limit={{ $json.limit || 100 }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "User-Agent",
+              "value": "n8n-workflow-automation/1.0"
+            }
+          ]
+        },
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "json",
+              "fullResponse": false
+            }
+          }
+        }
+      },
+      "id": "reddit-comments-001",
+      "name": "Get Post Comments",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [368, 400]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "// Extract and flatten Reddit comments\nconst response = $input.item.json;\n\n// Reddit returns [post, comments] array\nconst postData = response[0]?.data?.children[0]?.data || {};\nconst commentsData = response[1]?.data?.children || [];\n\n// Flatten nested comments recursively\nfunction flattenComments(comments, depth = 0) {\n  let flat = [];\n  for (const comment of comments) {\n    if (comment.kind !== 't1') continue; // Skip non-comment items\n    const data = comment.data;\n    flat.push({\n      id: data.id,\n      author: data.author,\n      body: data.body,\n      score: data.score,\n      created: new Date(data.created_utc * 1000).toISOString(),\n      depth: depth,\n      isOP: data.is_submitter,\n      permalink: `https://reddit.com${data.permalink}`,\n      awards: data.total_awards_received || 0\n    });\n    // Process replies\n    if (data.replies && data.replies.data) {\n      flat = flat.concat(flattenComments(data.replies.data.children, depth + 1));\n    }\n  }\n  return flat;\n}\n\nconst comments = flattenComments(commentsData);\n\n// Return post info + comments\nreturn [{\n  json: {\n    post: {\n      title: postData.title,\n      author: postData.author,\n      score: postData.score,\n      numComments: postData.num_comments\n    },\n    comments: comments,\n    totalExtracted: comments.length\n  }\n}];"
+      },
+      "id": "reddit-comments-transform-001",
+      "name": "Transform Comments",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [550, 400]
+    }
+  ],
+  "connections": {
+    "Get Post Comments": {
+      "main": [
+        [
+          {
+            "node": "Transform Comments",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {}
+}

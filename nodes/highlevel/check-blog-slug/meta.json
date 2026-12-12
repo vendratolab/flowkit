@@ -1,0 +1,34 @@
+{
+  "id": "ghl-check-blog-slug",
+  "name": "Check Blog URL Slug",
+  "description": "Check URL slug validation which is needed before publishing any blog post. Ensures slug is available and valid.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "🔍",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "blogs",
+    "slug",
+    "validation",
+    "crm"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Validate blog post URL slug",
+    "Check slug availability",
+    "Ensure unique slugs"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2 API"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/blogs/check-blog-slug"
+}

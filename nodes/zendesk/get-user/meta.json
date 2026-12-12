@@ -1,0 +1,24 @@
+{
+  "id": "zendesk-get-user",
+  "name": "Get User from Zendesk",
+  "description": "Retrieves a specific user by ID from Zendesk Support including profile details, organization, and identities.",
+  "category": "api-integration",
+  "app": "zendesk",
+  "appName": "Zendesk",
+  "icon": "👤",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": ["zendesk", "user", "support", "helpdesk", "customer-service", "get"],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Retrieve customer details for personalization",
+    "Verify user information in workflows",
+    "Sync user data with CRM"
+  ],
+  "requiredCredentials": ["HTTP Header Auth (API Token)"],
+  "documentationUrl": "https://developer.zendesk.com/api-reference/ticketing/users/users/#show-user",
+  "platforms": {
+    "n8n": "./node.json"
+  }
+}

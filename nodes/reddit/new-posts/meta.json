@@ -1,0 +1,32 @@
+{
+  "id": "reddit-new-posts",
+  "name": "Reddit - Get New Posts",
+  "description": "Fetch newest posts from any subreddit using Reddit's JSON API (no authentication required). Monitor fresh content in real-time.",
+  "category": "data-processing",
+  "app": "reddit",
+  "appName": "Reddit",
+  "icon": "📱",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "reddit",
+    "social-media",
+    "monitoring",
+    "new-posts",
+    "json-api"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Monitor new posts in subreddits for quick responses",
+    "Track fresh content for content curation",
+    "Build real-time alerting for specific topics"
+  ],
+  "requiredCredentials": [],
+  "documentationUrl": "https://www.reddit.com/dev/api/",
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  }
+}

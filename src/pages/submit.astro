@@ -1,0 +1,21 @@
+---
+import { repo } from '../lib/library';
+import GuideLayout from '../layouts/GuideLayout.astro';
+---
+
+<GuideLayout title="Contribute to FlowKit" description="Share a skill, add a node or improve a workflow through a GitHub pull request.">
+  <h2>Choose the right format</h2>
+  <ul>
+    <li><strong>AI skill.</strong> Add a folder under <code>skills/</code> with a <code>SKILL.md</code> file. Use an existing skill as a guide for the metadata. Include an example and a way to check the result.</li>
+    <li><strong>Node.</strong> Put the metadata and platform JSON files under <code>nodes/</code>, alongside similar actions for the same app.</li>
+    <li><strong>Workflow.</strong> Add the template to its platform folder under <code>workflows/</code> and list it in <code>workflows.json</code>.</li>
+  </ul>
+  <h2>Prepare your pull request</h2>
+  <ol>
+    <li>Fork the <a href={repo}>repository</a> and create a branch for your change.</li>
+    <li>Use fictional data and placeholders. Remove tokens, webhook URLs tied to your account, credential references and customer details.</li>
+    <li>Run <code>npm ci</code> and <code>npm test</code>. Include your test input, expected result and anything you couldn’t verify in your pull request.</li>
+  </ol>
+  <p>Only submit material you can share under the project’s MIT license. For an idea or a bug report, <a href="/requests/">open an issue</a>.</p>
+  <a class="button" href={repo + '/blob/main/CONTRIBUTING.md'}>Read the contribution guide</a>
+</GuideLayout>

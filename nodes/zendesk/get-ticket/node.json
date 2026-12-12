@@ -1,0 +1,42 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 🎫 Get Ticket from Zendesk\n\n**Usage:**\nRetrieves a specific ticket by ID from Zendesk Support.\n\n**Required Input:**\n- `ticketId`: The ID of the ticket to retrieve\n\n**Setup:**\n1. Configure HTTP Header Auth with your Zendesk credentials\n2. Set Authorization header to: `Basic {base64(email/token:api_token)}`\n3. Replace `your-subdomain` in the URL with your Zendesk subdomain\n4. Pass the ticket ID in incoming data\n\n**Output:**\nReturns the complete ticket object including subject, description, status, priority, requester, assignee, and all metadata.",
+        "height": 238,
+        "width": 389,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [96, 332],
+      "typeVersion": 1,
+      "id": "zendesk-get-ticket-sticky",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "=https://your-subdomain.zendesk.com/api/v2/tickets/{{ $json.ticketId }}.json",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "zendesk-get-ticket-node",
+      "name": "Get Ticket from Zendesk",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [368, 400]
+    }
+  ],
+  "connections": {},
+  "pinData": {}
+}

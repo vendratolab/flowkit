@@ -1,0 +1,24 @@
+{
+  "id": "zendesk-create-user",
+  "name": "Create User in Zendesk",
+  "description": "Creates a new user in Zendesk Support with name, email, and optional role and organization.",
+  "category": "api-integration",
+  "app": "zendesk",
+  "appName": "Zendesk",
+  "icon": "👤",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": ["zendesk", "user", "support", "helpdesk", "customer-service", "create"],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Create users from signup forms",
+    "Sync users from other systems",
+    "Provision support users automatically"
+  ],
+  "requiredCredentials": ["HTTP Header Auth (API Token)"],
+  "documentationUrl": "https://developer.zendesk.com/api-reference/ticketing/users/users/#create-user",
+  "platforms": {
+    "n8n": "./node.json"
+  }
+}

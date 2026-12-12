@@ -1,0 +1,35 @@
+{
+  "id": "ghl-delete-file-or-folder",
+  "name": "Delete File or Folder",
+  "description": "Permanently deletes a specific file or folder from media storage.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "🗑️",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "media",
+    "files",
+    "delete",
+    "storage",
+    "crm"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Remove old files",
+    "Delete folders",
+    "Clean up media storage"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2 API"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/medias/delete-file-or-folder"
+}

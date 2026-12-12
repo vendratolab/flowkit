@@ -1,0 +1,741 @@
+{
+  "workflows": [
+    {
+      "id": "lead-capture-crm",
+      "name": "Lead Capture to CRM",
+      "description": "Capture leads via webhook, log them to Google Sheets, and send email notifications to your sales team automatically.",
+      "longDescription": "This workflow automates your entire lead capture pipeline. When a new lead submits a form, the webhook triggers instantly, logging all details to Google Sheets and firing off a notification email to your sales team so no lead slips through the cracks.",
+      "icon": "\ud83d\udccb",
+      "category": "crm",
+      "platform": "n8n",
+      "tags": [
+        "lead-gen",
+        "crm",
+        "google-sheets",
+        "email"
+      ],
+      "apps": [
+        "webhook",
+        "google-sheets",
+        "email"
+      ],
+      "nodeCount": 3,
+      "difficulty": "beginner",
+      "author": "FlowKit",
+      "createdAt": "2026-02-11",
+      "updatedAt": "2026-02-11",
+      "thumbnail": null,
+      "featured": false,
+      "downloads": 0,
+      "files": {
+        "n8n": "workflows/n8n/lead-capture-crm.json",
+        "make": null
+      },
+      "useCases": [
+        "Capture website form submissions into a CRM",
+        "Notify sales reps instantly when new leads arrive",
+        "Build a lead tracking spreadsheet automatically"
+      ],
+      "prerequisites": [
+        "Google Sheets account",
+        "SMTP email credentials"
+      ]
+    },
+    {
+      "id": "social-media-auto-poster",
+      "name": "Social Media Auto-Poster",
+      "description": "Automatically publish content from RSS feeds to Twitter and LinkedIn. Format posts per platform with hashtags.",
+      "longDescription": "Keep your social media presence active without lifting a finger. This workflow monitors RSS feeds for new content, formats posts with platform-specific hashtags and character limits, then publishes to both Twitter and LinkedIn automatically.",
+      "icon": "\ud83d\udcf1",
+      "category": "marketing",
+      "platform": "n8n",
+      "tags": [
+        "social-media",
+        "rss",
+        "twitter",
+        "linkedin",
+        "content"
+      ],
+      "apps": [
+        "rss",
+        "twitter",
+        "linkedin"
+      ],
+      "nodeCount": 4,
+      "difficulty": "intermediate",
+      "author": "FlowKit",
+      "createdAt": "2026-02-11",
+      "updatedAt": "2026-02-11",
+      "thumbnail": null,
+      "featured": true,
+      "downloads": 0,
+      "files": {
+        "n8n": "workflows/n8n/social-media-auto-poster.json",
+        "make": null
+      },
+      "useCases": [
+        "Auto-share blog posts across social platforms",
+        "Maintain consistent posting schedule from content feeds",
+        "Repurpose content with platform-specific formatting"
+      ],
+      "prerequisites": [
+        "Twitter API credentials",
+        "LinkedIn OAuth app",
+        "RSS feed URL"
+      ]
+    },
+    {
+      "id": "invoice-processor",
+      "name": "Invoice Processor",
+      "description": "Monitor email for invoices, extract key data (amount, date, sender), log to Google Sheets, and notify via Slack.",
+      "longDescription": "Automate your accounts payable workflow by monitoring your inbox for invoices. The workflow extracts key financial data like amounts, dates, and vendor info, logs everything to Google Sheets, and sends a Slack notification for approval.",
+      "icon": "\ud83e\uddfe",
+      "category": "data",
+      "platform": "n8n",
+      "tags": [
+        "invoice",
+        "email",
+        "google-sheets",
+        "slack",
+        "data-extraction"
+      ],
+      "apps": [
+        "email",
+        "google-sheets",
+        "slack"
+      ],
+      "nodeCount": 4,
+      "difficulty": "intermediate",
+      "author": "FlowKit",
+      "createdAt": "2026-02-11",
+      "updatedAt": "2026-02-11",
+      "thumbnail": null,
+      "featured": false,
+      "downloads": 0,
+      "files": {
+        "n8n": "workflows/n8n/invoice-processor.json",
+        "make": null
+      },
+      "useCases": [
+        "Automate invoice data entry from email",
+        "Track payables in a centralized spreadsheet",
+        "Alert finance team when new invoices arrive"
+      ],
+      "prerequisites": [
+        "IMAP email access",
+        "Google Sheets account",
+        "Slack workspace with webhook"
+      ]
+    },
+    {
+      "id": "customer-onboarding",
+      "name": "Customer Onboarding",
+      "description": "Complete onboarding flow: form submission \u2192 CRM entry \u2192 welcome email \u2192 Slack notification \u2192 3-day follow-up email.",
+      "longDescription": "Deliver a seamless onboarding experience with this multi-step workflow. From the moment a customer submits a form, they're added to your CRM, receive a welcome email, trigger a Slack notification to your team, and get an automatic follow-up email three days later.",
+      "icon": "\ud83e\udd1d",
+      "category": "crm",
+      "platform": "n8n",
+      "tags": [
+        "onboarding",
+        "crm",
+        "email-sequence",
+        "slack"
+      ],
+      "apps": [
+        "webhook",
+        "google-sheets",
+        "email",
+        "slack"
+      ],
+      "nodeCount": 5,
+      "difficulty": "intermediate",
+      "author": "FlowKit",
+      "createdAt": "2026-02-11",
+      "updatedAt": "2026-02-11",
+      "thumbnail": null,
+      "featured": true,
+      "downloads": 0,
+      "files": {
+        "n8n": "workflows/n8n/customer-onboarding.json",
+        "make": null
+      },
+      "useCases": [
+        "Automate new customer welcome sequences",
+        "Ensure consistent onboarding across all sign-ups",
+        "Reduce churn with timely follow-up emails"
+      ],
+      "prerequisites": [
+        "Google Sheets account",
+        "SMTP email credentials",
+        "Slack workspace"
+      ]
+    },
+    {
+      "id": "support-ticket-router",
+      "name": "Support Ticket Router",
+      "description": "Auto-classify support tickets by category and priority, route to the right Slack channel, and send confirmation emails.",
+      "longDescription": "Streamline your support operations by automatically classifying incoming tickets based on content and urgency. Tickets are routed to the appropriate Slack channel for fast response, and customers receive instant confirmation emails with ticket references.",
+      "icon": "\ud83c\udfab",
+      "category": "communication",
+      "platform": "n8n",
+      "tags": [
+        "support",
+        "ticket",
+        "routing",
+        "slack",
+        "classification"
+      ],
+      "apps": [
+        "webhook",
+        "google-sheets",
+        "slack",
+        "email"
+      ],
+      "nodeCount": 5,
+      "difficulty": "intermediate",
+      "author": "FlowKit",
+      "createdAt": "2026-02-11",
+      "updatedAt": "2026-02-11",
+      "thumbnail": null,
+      "featured": false,
+      "downloads": 0,
+      "files": {
+        "n8n": "workflows/n8n/support-ticket-router.json",
+        "make": null
+      },
+      "useCases": [
+        "Auto-route support tickets to the right team",
+        "Prioritize urgent issues automatically",
+        "Send instant confirmation to customers"
+      ],
+      "prerequisites": [
+        "Slack workspace with multiple channels",
+        "Google Sheets account",
+        "SMTP email credentials"
+      ]
+    },
+    {
+      "id": "ecommerce-order-sync",
+      "name": "E-commerce Order Sync",
+      "description": "Sync Shopify orders to Google Sheets, track inventory changes, and send order confirmation emails automatically.",
+      "longDescription": "Keep your order data perfectly synchronized across systems. This workflow listens for new Shopify orders, logs all order details to Google Sheets for tracking and reporting, monitors inventory levels, and sends branded confirmation emails to customers.",
+      "icon": "\ud83d\udecd\ufe0f",
+      "category": "ecommerce",
+      "platform": "n8n",
+      "tags": [
+        "shopify",
+        "orders",
+        "inventory",
+        "google-sheets",
+        "email"
+      ],
+      "apps": [
+        "shopify",
+        "google-sheets",
+        "email"
+      ],
+      "nodeCount": 4,
+      "difficulty": "intermediate",
+      "author": "FlowKit",
+      "createdAt": "2026-02-11",
+      "updatedAt": "2026-02-11",
+      "thumbnail": null,
+      "featured": false,
+      "downloads": 0,
+      "files": {
+        "n8n": "workflows/n8n/ecommerce-order-sync.json",
+        "make": null
+      },
+      "useCases": [
+        "Sync Shopify orders to a centralized spreadsheet",
+        "Track inventory changes in real time",
+        "Automate order confirmation emails"
+      ],
+      "prerequisites": [
+        "Shopify store with API access",
+        "Google Sheets account",
+        "SMTP email credentials"
+      ]
+    },
+    {
+      "id": "meeting-followup",
+      "name": "Meeting Scheduler Follow-up",
+      "description": "Automatically send follow-up emails to all attendees after a Google Calendar meeting ends.",
+      "longDescription": "Never forget to follow up after a meeting again. This workflow watches your Google Calendar for completed meetings, waits a configurable delay, then sends personalized follow-up emails to all attendees with meeting notes and action items.",
+      "icon": "\ud83d\udcc5",
+      "category": "productivity",
+      "platform": "n8n",
+      "tags": [
+        "calendar",
+        "meetings",
+        "follow-up",
+        "email",
+        "scheduling"
+      ],
+      "apps": [
+        "google-calendar",
+        "email"
+      ],
+      "nodeCount": 4,
+      "difficulty": "beginner",
+      "author": "FlowKit",
+      "createdAt": "2026-02-11",
+      "updatedAt": "2026-02-11",
+      "thumbnail": null,
+      "featured": false,
+      "downloads": 0,
+      "files": {
+        "n8n": "workflows/n8n/meeting-followup.json",
+        "make": null
+      },
+      "useCases": [
+        "Automate post-meeting follow-up emails",
+        "Share meeting notes with all attendees",
+        "Ensure action items are communicated promptly"
+      ],
+      "prerequisites": [
+        "Google Calendar API access",
+        "SMTP email credentials"
+      ]
+    },
+    {
+      "id": "content-approval",
+      "name": "Content Approval Workflow",
+      "description": "Submit content for review, notify reviewers on Slack, handle approve/reject decisions, and notify authors.",
+      "longDescription": "Implement a structured content review process with this approval workflow. Content submissions trigger reviewer notifications on Slack, reviewers can approve or reject with comments, and authors are automatically notified of the decision with feedback.",
+      "icon": "\u2705",
+      "category": "marketing",
+      "platform": "n8n",
+      "tags": [
+        "content",
+        "approval",
+        "review",
+        "slack",
+        "publishing"
+      ],
+      "apps": [
+        "webhook",
+        "google-sheets",
+        "slack",
+        "email"
+      ],
+      "nodeCount": 5,
+      "difficulty": "advanced",
+      "author": "FlowKit",
+      "createdAt": "2026-02-11",
+      "updatedAt": "2026-02-11",
+      "thumbnail": null,
+      "featured": false,
+      "downloads": 0,
+      "files": {
+        "n8n": "workflows/n8n/content-approval.json",
+        "make": null
+      },
+      "useCases": [
+        "Manage editorial review workflows",
+        "Enforce approval gates before publishing",
+        "Track content status across teams"
+      ],
+      "prerequisites": [
+        "Slack workspace",
+        "Google Sheets account",
+        "SMTP email credentials"
+      ]
+    },
+    {
+      "id": "daily-report-generator",
+      "name": "Daily Report Generator",
+      "description": "Scheduled workflow that pulls data from multiple APIs, merges and formats a daily report, then emails it to your team.",
+      "longDescription": "Get automated daily reports delivered to your inbox every morning. This workflow runs on a schedule, pulls data from multiple API sources, merges and formats the results into a clean report, and emails it to your entire team.",
+      "icon": "\ud83d\udcca",
+      "category": "data",
+      "platform": "n8n",
+      "tags": [
+        "reporting",
+        "scheduled",
+        "analytics",
+        "email",
+        "api"
+      ],
+      "apps": [
+        "http-request",
+        "email"
+      ],
+      "nodeCount": 5,
+      "difficulty": "intermediate",
+      "author": "FlowKit",
+      "createdAt": "2026-02-11",
+      "updatedAt": "2026-02-11",
+      "thumbnail": null,
+      "featured": false,
+      "downloads": 0,
+      "files": {
+        "n8n": "workflows/n8n/daily-report-generator.json",
+        "make": null
+      },
+      "useCases": [
+        "Generate automated daily business reports",
+        "Aggregate data from multiple API sources",
+        "Deliver formatted reports to stakeholders via email"
+      ],
+      "prerequisites": [
+        "API endpoints to pull data from",
+        "SMTP email credentials"
+      ]
+    },
+    {
+      "id": "ai-chatbot-backend",
+      "name": "AI Chatbot Backend",
+      "description": "Webhook-based chatbot using OpenAI GPT. Receives messages, generates AI responses, logs conversations to Google Sheets.",
+      "longDescription": "Build a production-ready AI chatbot backend powered by OpenAI GPT. Incoming messages are received via webhook, processed through GPT for intelligent responses, and all conversations are logged to Google Sheets for analysis and training data collection.",
+      "icon": "\ud83e\udd16",
+      "category": "ai",
+      "platform": "n8n",
+      "tags": [
+        "ai",
+        "chatbot",
+        "openai",
+        "gpt",
+        "google-sheets"
+      ],
+      "apps": [
+        "webhook",
+        "openai",
+        "google-sheets"
+      ],
+      "nodeCount": 4,
+      "difficulty": "intermediate",
+      "author": "FlowKit",
+      "createdAt": "2026-02-11",
+      "updatedAt": "2026-02-11",
+      "thumbnail": null,
+      "featured": true,
+      "downloads": 0,
+      "files": {
+        "n8n": "workflows/n8n/ai-chatbot-backend.json",
+        "make": null
+      },
+      "useCases": [
+        "Customer support chatbot",
+        "Internal knowledge assistant",
+        "Lead qualification via conversational AI"
+      ],
+      "prerequisites": [
+        "OpenAI API key",
+        "Google Sheets account"
+      ]
+    },
+    {
+      "id": "make-ghl-lead-nurture",
+      "name": "GHL Lead Nurture Pipeline",
+      "description": "Capture leads via webhook, create GHL contacts, add to campaigns, send SMS, and log everything to Google Sheets.",
+      "longDescription": "A complete lead nurture pipeline for GoHighLevel. When a new lead hits your webhook, this scenario creates the contact in GHL, adds them to a drip campaign, sends an immediate SMS follow-up, and logs the lead to Google Sheets for tracking.",
+      "icon": "\ud83c\udfaf",
+      "category": "crm",
+      "platform": "Make.com",
+      "tags": [
+        "ghl",
+        "lead-gen",
+        "sms",
+        "google-sheets",
+        "crm"
+      ],
+      "apps": [
+        "webhook",
+        "ghl",
+        "google-sheets",
+        "sms"
+      ],
+      "nodeCount": 5,
+      "difficulty": "intermediate",
+      "author": "FlowKit",
+      "createdAt": "2026-02-11",
+      "updatedAt": "2026-02-11",
+      "thumbnail": null,
+      "featured": true,
+      "downloads": 0,
+      "files": {
+        "n8n": null,
+        "make": "workflows/make/ghl-lead-nurture-pipeline.json"
+      },
+      "useCases": [
+        "Automate lead follow-up with SMS and email campaigns",
+        "Track all leads in a centralized spreadsheet",
+        "Nurture leads through GHL campaigns automatically"
+      ],
+      "prerequisites": [
+        "GoHighLevel API key",
+        "Google Sheets account",
+        "Make.com webhook"
+      ]
+    },
+    {
+      "id": "make-ecommerce-order-fulfillment",
+      "name": "E-commerce Order Fulfillment",
+      "description": "Process Shopify orders end-to-end: create GHL contacts, send confirmations, update sheets, and notify via Slack.",
+      "longDescription": "Automate your Shopify order pipeline. When a new order comes in, this scenario creates a contact in GHL, sends a branded confirmation email, logs the order to Google Sheets, and posts a notification to your Slack channel.",
+      "icon": "\ud83d\uded2",
+      "category": "ecommerce",
+      "platform": "Make.com",
+      "tags": [
+        "shopify",
+        "ghl",
+        "email",
+        "google-sheets",
+        "slack"
+      ],
+      "apps": [
+        "webhook",
+        "ghl",
+        "email",
+        "google-sheets",
+        "slack"
+      ],
+      "nodeCount": 5,
+      "difficulty": "intermediate",
+      "author": "FlowKit",
+      "createdAt": "2026-02-11",
+      "updatedAt": "2026-02-11",
+      "thumbnail": null,
+      "featured": true,
+      "downloads": 0,
+      "files": {
+        "n8n": null,
+        "make": "workflows/make/ecommerce-order-fulfillment.json"
+      },
+      "useCases": [
+        "Sync Shopify customers to GHL automatically",
+        "Send order confirmations without manual effort",
+        "Track all orders in Google Sheets"
+      ],
+      "prerequisites": [
+        "Shopify store",
+        "GoHighLevel API key",
+        "Slack workspace",
+        "SMTP email"
+      ]
+    },
+    {
+      "id": "make-social-media-monitor",
+      "name": "Social Media Monitor",
+      "description": "Monitor RSS feeds, filter new content, format rich embeds, post to Discord, and log to Google Sheets.",
+      "longDescription": "Stay on top of industry news and social mentions. This scenario monitors RSS feeds for new content, filters out empty entries, formats rich Discord embeds, and logs everything to Google Sheets for analysis.",
+      "icon": "\ud83d\udce1",
+      "category": "marketing",
+      "platform": "Make.com",
+      "tags": [
+        "rss",
+        "discord",
+        "google-sheets",
+        "social-media",
+        "monitoring"
+      ],
+      "apps": [
+        "rss",
+        "discord",
+        "google-sheets"
+      ],
+      "nodeCount": 5,
+      "difficulty": "beginner",
+      "author": "FlowKit",
+      "createdAt": "2026-02-11",
+      "updatedAt": "2026-02-11",
+      "thumbnail": null,
+      "featured": false,
+      "downloads": 0,
+      "files": {
+        "n8n": null,
+        "make": "workflows/make/social-media-monitor.json"
+      },
+      "useCases": [
+        "Monitor competitor blogs and news feeds",
+        "Auto-post curated content to Discord",
+        "Build a content tracking spreadsheet"
+      ],
+      "prerequisites": [
+        "RSS feed URL",
+        "Discord bot token",
+        "Google Sheets account"
+      ]
+    },
+    {
+      "id": "make-client-onboarding",
+      "name": "Client Onboarding Automation",
+      "description": "Onboard new clients: create GHL contacts, open opportunities, send welcome emails, and notify your team on Slack.",
+      "longDescription": "Streamline your client onboarding process. When a new client signs up, this scenario creates their GHL contact, opens a pipeline opportunity, sends a personalized welcome email, and alerts your team via Slack.",
+      "icon": "\ud83e\udd1d",
+      "category": "crm",
+      "platform": "Make.com",
+      "tags": [
+        "ghl",
+        "onboarding",
+        "email",
+        "slack",
+        "pipeline"
+      ],
+      "apps": [
+        "webhook",
+        "ghl",
+        "email",
+        "slack"
+      ],
+      "nodeCount": 5,
+      "difficulty": "intermediate",
+      "author": "FlowKit",
+      "createdAt": "2026-02-11",
+      "updatedAt": "2026-02-11",
+      "thumbnail": null,
+      "featured": false,
+      "downloads": 0,
+      "files": {
+        "n8n": null,
+        "make": "workflows/make/client-onboarding-automation.json"
+      },
+      "useCases": [
+        "Automate new client setup in GHL",
+        "Track deals in your sales pipeline",
+        "Send branded welcome emails automatically"
+      ],
+      "prerequisites": [
+        "GoHighLevel API key",
+        "SMTP email",
+        "Slack workspace"
+      ]
+    },
+    {
+      "id": "make-support-escalation",
+      "name": "Support Escalation Pipeline",
+      "description": "Route support tickets by priority: high-priority gets Slack alerts + email escalation, low-priority logs to sheets.",
+      "longDescription": "Never miss an urgent support ticket. This scenario receives tickets via webhook, routes them through a priority-based router \u2014 high-priority tickets trigger immediate Slack alerts and email escalations, while low-priority tickets are logged to Google Sheets for batch review.",
+      "icon": "\ud83d\udea8",
+      "category": "support",
+      "platform": "Make.com",
+      "tags": [
+        "support",
+        "slack",
+        "email",
+        "google-sheets",
+        "routing"
+      ],
+      "apps": [
+        "webhook",
+        "slack",
+        "email",
+        "google-sheets"
+      ],
+      "nodeCount": 5,
+      "difficulty": "advanced",
+      "author": "FlowKit",
+      "createdAt": "2026-02-11",
+      "updatedAt": "2026-02-11",
+      "thumbnail": null,
+      "featured": false,
+      "downloads": 0,
+      "files": {
+        "n8n": null,
+        "make": "workflows/make/support-escalation-pipeline.json"
+      },
+      "useCases": [
+        "Escalate urgent tickets to on-call staff",
+        "Route tickets based on priority level",
+        "Log all tickets for reporting"
+      ],
+      "prerequisites": [
+        "Slack workspace",
+        "SMTP email",
+        "Google Sheets account"
+      ]
+    },
+    {
+      "id": "make-invoice-followup",
+      "name": "Invoice Follow-up Automation",
+      "description": "Daily check for overdue invoices, send reminder emails, update status, and log all follow-ups to Google Sheets.",
+      "longDescription": "Automate your accounts receivable follow-ups. This scenario runs daily, checks for overdue invoices via API, filters results, sends polite reminder emails, updates invoice status, and logs all actions to Google Sheets.",
+      "icon": "\ud83d\udcb0",
+      "category": "finance",
+      "platform": "Make.com",
+      "tags": [
+        "invoice",
+        "email",
+        "google-sheets",
+        "scheduler",
+        "finance"
+      ],
+      "apps": [
+        "scheduler",
+        "http",
+        "email",
+        "google-sheets"
+      ],
+      "nodeCount": 6,
+      "difficulty": "intermediate",
+      "author": "FlowKit",
+      "createdAt": "2026-02-11",
+      "updatedAt": "2026-02-11",
+      "thumbnail": null,
+      "featured": false,
+      "downloads": 0,
+      "files": {
+        "n8n": null,
+        "make": "workflows/make/invoice-followup-automation.json"
+      },
+      "useCases": [
+        "Automate overdue invoice reminders",
+        "Track all follow-up actions in a spreadsheet",
+        "Reduce manual accounts receivable work"
+      ],
+      "prerequisites": [
+        "Invoice API endpoint",
+        "SMTP email",
+        "Google Sheets account"
+      ]
+    }
+  ],
+  "categories": [
+    {
+      "id": "ai",
+      "name": "AI & Machine Learning",
+      "icon": "\ud83e\udd16"
+    },
+    {
+      "id": "crm",
+      "name": "CRM & Sales",
+      "icon": "\ud83d\udcbc"
+    },
+    {
+      "id": "ecommerce",
+      "name": "E-Commerce",
+      "icon": "\ud83d\uded2"
+    },
+    {
+      "id": "marketing",
+      "name": "Marketing",
+      "icon": "\ud83d\udce3"
+    },
+    {
+      "id": "productivity",
+      "name": "Productivity",
+      "icon": "\u26a1"
+    },
+    {
+      "id": "data",
+      "name": "Data & Analytics",
+      "icon": "\ud83d\udcca"
+    },
+    {
+      "id": "communication",
+      "name": "Communication",
+      "icon": "\ud83d\udcac"
+    },
+    {
+      "id": "devops",
+      "name": "DevOps",
+      "icon": "\ud83d\udd27"
+    }
+  ],
+  "meta": {
+    "totalWorkflows": 16,
+    "lastUpdated": "2026-02-11",
+    "version": "2.0"
+  }
+}

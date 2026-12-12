@@ -1,0 +1,34 @@
+{
+  "id": "shopify-update-product",
+  "name": "Shopify - Update Product",
+  "description": "Update an existing product in your Shopify store. Modify title, description, pricing, status, and other product attributes.",
+  "category": "api-integration",
+  "app": "shopify",
+  "appName": "Shopify",
+  "icon": "🛍️",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "shopify",
+    "ecommerce",
+    "products",
+    "update",
+    "edit"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Bulk update product prices",
+    "Update product status (publish/archive)",
+    "Sync product changes from external systems"
+  ],
+  "requiredCredentials": [
+    "Shopify Private App"
+  ],
+  "documentationUrl": "https://shopify.dev/docs/api/admin-rest/2024-01/resources/product#put-products-product-id",
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  }
+}

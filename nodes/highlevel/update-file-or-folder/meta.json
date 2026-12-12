@@ -1,0 +1,35 @@
+{
+  "id": "ghl-update-file-or-folder",
+  "name": "Update File/Folder",
+  "description": "Updates metadata of a single file or folder including name, description, and tags.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "✏️",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "media",
+    "files",
+    "update",
+    "storage",
+    "crm"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Rename files",
+    "Move to folders",
+    "Update file metadata"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2 API"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/medias/update-file-or-folder"
+}

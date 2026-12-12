@@ -1,0 +1,64 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 📑 Get Records from Zoho CRM\n\n**Usage:**\nRetrieve a list of records from any Zoho CRM module with pagination and sorting.\n\n**Required Input:**\n- `module`: Module API name (Leads, Contacts, Accounts, Deals, etc.)\n- `fields`: Comma-separated field API names to return\n\n**Optional Fields:**\n- `page`: Page number (default: 1)\n- `per_page`: Records per page (max: 200)\n- `sort_by`: Field to sort by (id, Created_Time, Modified_Time)\n- `sort_order`: asc or desc\n\n**Setup:**\n1. Configure Zoho OAuth2 credentials\n2. Set the module name\n3. Specify fields to retrieve\n4. Configure pagination as needed\n\n**Output:**\nReturns array of records with pagination info",
+        "height": 238,
+        "width": 389,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [96, 332],
+      "typeVersion": 1,
+      "id": "sticky-zoho-crm-get-records",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "=https://www.zohoapis.com/crm/v8/{{ $json.module }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "oAuth2Api",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "fields",
+              "value": "={{ $json.fields }}"
+            },
+            {
+              "name": "page",
+              "value": "={{ $json.page || 1 }}"
+            },
+            {
+              "name": "per_page",
+              "value": "={{ $json.per_page || 200 }}"
+            },
+            {
+              "name": "sort_by",
+              "value": "={{ $json.sort_by || 'id' }}"
+            },
+            {
+              "name": "sort_order",
+              "value": "={{ $json.sort_order || 'desc' }}"
+            }
+          ]
+        },
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "node-zoho-crm-get-records",
+      "name": "Get Zoho CRM Records",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [368, 400]
+    }
+  ],
+  "connections": {},
+  "pinData": {}
+}

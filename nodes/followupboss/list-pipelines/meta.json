@@ -1,0 +1,33 @@
+{
+  "id": "followupboss-list-pipelines",
+  "name": "List Pipelines",
+  "description": "Retrieve all pipelines from Follow Up Boss",
+  "category": "api-integration",
+  "app": "followupboss",
+  "appName": "Follow Up Boss",
+  "icon": "📊",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "followupboss",
+    "crm",
+    "pipelines",
+    "real-estate",
+    "list"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Get all deal pipelines",
+    "List available stages",
+    "Build pipeline dashboards",
+    "Configure deal workflows"
+  ],
+  "requiredCredentials": [
+    "HTTP Basic Auth (API Key)"
+  ],
+  "platforms": {
+    "n8n": "./node.json"
+  },
+  "documentationUrl": "https://docs.followupboss.com/reference/pipelines-get"
+}

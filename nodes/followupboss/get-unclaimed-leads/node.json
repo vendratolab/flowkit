@@ -1,0 +1,55 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 📥 Get Unclaimed Leads\n\n**Usage:**\nRetrieve unclaimed leads available through the First To Claim system.\n\n**Optional Input:**\n- `limit`: Number of results (max 100)\n- `offset`: Skip N results for pagination\n\n**Setup:**\n1. Configure HTTP Basic Auth with your Follow Up Boss API key as username (leave password blank)\n2. Node returns leads available to claim for this API key owner\n\n**Note:**\nUnclaimed leads are auto-assigned to fallback agent after ~15 minutes, so list is usually short.\n\n**Output:**\nReturns `_metadata` and `people` array with unclaimed lead details",
+        "height": 238,
+        "width": 389,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [96, 332],
+      "typeVersion": 1,
+      "id": "sticky-get-unclaimed-leads-001",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "https://api.followupboss.com/v1/people/unclaimed",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBasicAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "limit",
+              "value": "={{ $json.limit || 100 }}"
+            },
+            {
+              "name": "offset",
+              "value": "={{ $json.offset || 0 }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "node-get-unclaimed-leads-001",
+      "name": "Get Unclaimed Leads",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [368, 400]
+    }
+  ],
+  "connections": {},
+  "pinData": {}
+}

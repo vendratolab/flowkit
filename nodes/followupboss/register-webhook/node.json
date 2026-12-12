@@ -1,0 +1,38 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 🔔 Register Webhook\n\n**Usage:**\nRegister a webhook to receive Follow Up Boss events.\n\n**Required Input:**\n- `event`: Event type (peopleCreated, peopleUpdated, etc.)\n- `url`: HTTPS callback URL\n\n**Supported Events:**\n- People: Created, Updated, Deleted, TagsCreated, StageUpdated\n- Notes: Created, Updated, Deleted\n- Tasks: Created, Updated, Deleted\n- Emails: Created, Updated, Deleted\n\n**Note:**\nRequires Owner permissions. X-System header needed.\n\n**Output:**\nReturns webhook object with id, status, event, url",
+        "height": 238,
+        "width": 389,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [96, 332],
+      "typeVersion": 1,
+      "id": "sticky-register-webhook-001",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.followupboss.com/v1/webhooks",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBasicAuth",
+        "sendHeaders": true,
+        "headerParameters": {"parameters": [{"name": "Content-Type", "value": "application/json"}, {"name": "X-System", "value": "={{ $json.systemName || 'n8n' }}"}]},
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"event\": \"{{ $json.event }}\",\n  \"url\": \"{{ $json.url }}\"\n}",
+        "options": {}
+      },
+      "id": "node-register-webhook-001",
+      "name": "Register Webhook",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [368, 400]
+    }
+  ],
+  "connections": {},
+  "pinData": {}
+}

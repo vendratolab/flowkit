@@ -1,0 +1,35 @@
+{
+  "id": "ghl-create-invoice-schedule",
+  "name": "Create Invoice Schedule",
+  "description": "Creates a recurring invoice schedule for automated billing.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "🔄",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "invoices",
+    "schedule",
+    "recurring",
+    "billing",
+    "crm"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Setup recurring billing",
+    "Automate invoice generation",
+    "Create subscription invoices"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2 API"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/invoices/create-invoice-schedule"
+}

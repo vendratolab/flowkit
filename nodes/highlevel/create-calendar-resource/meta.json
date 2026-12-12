@@ -1,0 +1,34 @@
+{
+  "id": "ghl-create-calendar-resource",
+  "name": "GoHighLevel - Create Calendar Resource",
+  "description": "Create new calendar resources such as equipment, rooms, or meeting spaces. Add resources to calendars for advanced scheduling and booking workflows.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "➕",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "calendar",
+    "resources",
+    "equipment",
+    "create"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Add new equipment or rooms to calendars",
+    "Create resources automatically from inventory",
+    "Set up meeting spaces for scheduling"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/calendars/create-calendar-resource"
+}

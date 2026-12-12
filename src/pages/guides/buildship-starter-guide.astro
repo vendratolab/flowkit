@@ -1,0 +1,240 @@
+---
+import GuideLayout from '../../layouts/GuideLayout.astro';
+
+export const guide = {
+  title: "Build a contact form API",
+  description: "Create a backend in BuildShip that saves a form submission and sends an email notification.",
+  topic: "BuildShip",
+  order: 5,
+};
+---
+
+<GuideLayout title={guide.title} description={guide.description} datePublished="2025-01-03">
+  <h2>What is BuildShip?</h2>
+
+  <p>
+    BuildShip is a visual development platform that enables you to build backend logic, APIs, and automated workflows using a drag-and-drop interface. Think of it as a visual programming environment where you connect nodes (blocks of logic) to create powerful applications.
+  </p>
+
+  <div class="highlight-box">
+    <strong>Key Features of BuildShip:</strong>
+    <ul>
+      <li>Visual workflow builder with drag-and-drop interface</li>
+      <li>Pre-built integrations for popular services</li>
+      <li>Instant API endpoint generation</li>
+      <li>Built-in database and storage</li>
+      <li>Real-time testing and debugging</li>
+      <li>No server management required</li>
+    </ul>
+  </div>
+
+  <h2>Getting Started with BuildShip</h2>
+
+  <h3>Step 1: Create Your Account</h3>
+
+  <p>
+    Visit <a href="https://buildship.com" target="_blank" rel="noopener">buildship.com</a> to create a test project.
+  </p>
+
+  <div class="step-box">
+    <strong>Quick Setup:</strong>
+    <ol>
+      <li>Go to buildship.com and click "Get Started"</li>
+      <li>Sign up with Google or email</li>
+      <li>Complete the onboarding tutorial</li>
+      <li>Create your first project</li>
+    </ol>
+  </div>
+
+  <h3>Step 2: Understanding the Interface</h3>
+
+  <p>
+    BuildShip's interface consists of several key areas:
+  </p>
+
+  <ul>
+    <li><strong>Canvas:</strong> The main workspace where you build your workflows</li>
+    <li><strong>Node Library:</strong> Collection of pre-built nodes you can drag onto the canvas</li>
+    <li><strong>Properties Panel:</strong> Configure settings for selected nodes</li>
+    <li><strong>Test Panel:</strong> Run and debug your workflows</li>
+    <li><strong>Deploy Panel:</strong> Publish your workflows as live APIs</li>
+  </ul>
+
+  <h3>Step 3: Your First Workflow</h3>
+
+  <p>
+    Let's build a simple API endpoint that receives data and returns a response:
+  </p>
+
+  <div class="step-box">
+    <strong>Building a "Hello World" API:</strong>
+    <ol>
+      <li>Create a new workflow</li>
+      <li>Add a "REST API Trigger" node - this creates your endpoint</li>
+      <li>Add a "Return" node and connect it to the trigger</li>
+      <li>Configure the return node to send: <code class="inline">{`{"message": "Hello, World!"}`}</code></li>
+      <li>Click "Deploy" to make your API live</li>
+      <li>Copy the generated URL and test it in your browser</li>
+    </ol>
+  </div>
+
+  <h2>Core Concepts</h2>
+
+  <h3>Triggers</h3>
+
+  <p>
+    Triggers are what start your workflow. BuildShip supports several trigger types:
+  </p>
+
+  <ul>
+    <li><strong>REST API Trigger:</strong> Starts when your endpoint receives an HTTP request</li>
+    <li><strong>Scheduled Trigger:</strong> Runs on a schedule (cron jobs)</li>
+    <li><strong>Database Trigger:</strong> Fires when data changes in your database</li>
+    <li><strong>Webhook Trigger:</strong> Receives webhooks from external services</li>
+  </ul>
+
+  <h3>Nodes</h3>
+
+  <p>
+    Nodes are the building blocks of your workflow. Each node performs a specific action:
+  </p>
+
+  <ul>
+    <li><strong>Integration Nodes:</strong> Connect to external services (Stripe, SendGrid, OpenAI, etc.)</li>
+    <li><strong>Logic Nodes:</strong> Conditionals, loops, and data transformations</li>
+    <li><strong>Database Nodes:</strong> Read and write data to BuildShip's built-in database</li>
+    <li><strong>HTTP Nodes:</strong> Make requests to any API</li>
+    <li><strong>AI Nodes:</strong> Use OpenAI, Claude, and other AI models</li>
+  </ul>
+
+  <h3>Data Flow</h3>
+
+  <p>
+    Data flows from one node to the next through connections. Each node can:
+  </p>
+
+  <ul>
+    <li>Receive input from previous nodes</li>
+    <li>Process or transform the data</li>
+    <li>Output data to the next node</li>
+  </ul>
+
+  <div class="highlight-box">
+    <strong>Pro Tip:</strong> Use the test panel to see exactly what data flows through each node. This makes debugging much easier!
+  </div>
+
+  <h2>Building a Real-World Example</h2>
+
+  <p>
+    Let's build a practical example: a contact form API that saves submissions and sends email notifications.
+  </p>
+
+  <h3>Step 1: Set Up the Trigger</h3>
+
+  <div class="step-box">
+    <ol>
+      <li>Add a REST API Trigger node</li>
+      <li>Set the method to POST</li>
+      <li>Define expected input fields: name, email, message</li>
+    </ol>
+  </div>
+
+  <h3>Step 2: Validate the Input</h3>
+
+  <div class="step-box">
+    <ol>
+      <li>Add a "Condition" node</li>
+      <li>Check if all required fields are present</li>
+      <li>If validation fails, return an error response</li>
+    </ol>
+  </div>
+
+  <h3>Step 3: Save to Database</h3>
+
+  <div class="step-box">
+    <ol>
+      <li>Add a "Create Document" node</li>
+      <li>Select or create a "contacts" collection</li>
+      <li>Map the input fields to document fields</li>
+      <li>Add a timestamp field</li>
+    </ol>
+  </div>
+
+  <h3>Step 4: Send Email Notification</h3>
+
+  <div class="step-box">
+    <ol>
+      <li>Add a SendGrid or email node</li>
+      <li>Configure your email template</li>
+      <li>Use the form data in the email body</li>
+    </ol>
+  </div>
+
+  <h3>Step 5: Return Success Response</h3>
+
+  <div class="step-box">
+    <ol>
+      <li>Add a Return node</li>
+      <li>Send a success message with the saved document ID</li>
+    </ol>
+  </div>
+
+  <h2>Best Practices</h2>
+
+  <h3>1. Use Descriptive Names</h3>
+
+  <p>
+    Name your nodes and workflows clearly. "Process Contact Form" is better than "Workflow 1". This makes your projects easier to maintain.
+  </p>
+
+  <h3>2. Handle Errors Gracefully</h3>
+
+  <p>
+    Always add error handling to your workflows. Use try-catch nodes to handle failures and return meaningful error messages.
+  </p>
+
+  <h3>3. Test Before Deploying</h3>
+
+  <p>
+    Use BuildShip's test panel extensively. Test with different inputs, including edge cases and invalid data.
+  </p>
+
+  <h3>4. Keep Workflows Modular</h3>
+
+  <p>
+    Break complex logic into smaller, reusable workflows. You can call one workflow from another, keeping your code organized.
+  </p>
+
+  <h3>5. Secure Your APIs</h3>
+
+  <p>
+    Add authentication to your endpoints when needed. BuildShip supports API keys, JWT tokens, and other auth methods.
+  </p>
+
+  <h2>Common Use Cases</h2>
+
+  <p>
+    BuildShip excels at many automation scenarios:
+  </p>
+
+  <ul>
+    <li><strong>Form Processing:</strong> Handle form submissions from your website</li>
+    <li><strong>Webhook Handlers:</strong> Process webhooks from Stripe, GitHub, etc.</li>
+    <li><strong>AI Applications:</strong> Build chatbots and AI-powered features</li>
+    <li><strong>Data Pipelines:</strong> Transform and sync data between services</li>
+    <li><strong>Scheduled Tasks:</strong> Run periodic jobs like reports or cleanups</li>
+    <li><strong>Mobile Backends:</strong> Create APIs for mobile apps</li>
+  </ul>
+
+  <h2>Using a FlowKit node with BuildShip</h2>
+  <ol>
+    <li>Find the action you need and choose BuildShip on the node page.</li>
+    <li>Check the JSON against the current API documentation and map the sample fields to your own inputs.</li>
+    <li>Import the template where supported or use it as a reference to set up the action manually.</li>
+    <li>Connect a test account and check a sample result before using real data.</li>
+  </ol>
+
+  <div class="cta-center">
+    <a href="/nodes/?platform=buildship" class="button">Browse BuildShip Nodes</a>
+  </div>
+</GuideLayout>

@@ -1,0 +1,48 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 💳 List Transactions\n\n**Usage:**\nRetrieves a paginated list of payment transactions with advanced filtering.\n\n**Required Input:**\n- `altId`: Location identifier\n- `altType`: 'location'\n\n**Optional Fields:**\n- `locationId`: Sub-account ID\n- `paymentMode`: Payment method filter\n- `startAt`, `endAt`: Date range filters\n- `entitySourceType`, `entitySourceSubType`: Source type filters\n- `search`: Search term\n- `subscriptionId`: Filter by subscription\n- `entityId`: Filter by entity\n- `contactId`: Filter by contact\n- `limit` (default: 10), `offset` (default: 0)\n\n**Setup:**\n1. Configure GoHighLevel OAuth2 API credentials\n2. Pass required fields and optional filters\n3. Node returns paginated transaction list\n\n**Output:**\nPaginated list of transactions with payment details, status, and metadata\n\n**Credential Setup (HTTP Header Auth):**\n1. In n8n, go to Credentials → Add Credential\n2. Select \"Header Auth\"\n3. Set Name: `Authorization`\n4. Set Value: `Bearer YOUR_ACCESS_TOKEN`\n5. Get your token from GHL Settings → Integrations → Private Integrations",
+        "height": 238,
+        "width": 389,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        96,
+        332
+      ],
+      "typeVersion": 1,
+      "id": "sticky-list-transactions",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "=https://services.leadconnectorhq.com/payments/transactions?altId={{ $json.altId }}&altType={{ $json.altType }}{{ $json.locationId ? '&locationId=' + $json.locationId : '' }}{{ $json.paymentMode ? '&paymentMode=' + $json.paymentMode : '' }}{{ $json.startAt ? '&startAt=' + $json.startAt : '' }}{{ $json.endAt ? '&endAt=' + $json.endAt : '' }}{{ $json.entitySourceType ? '&entitySourceType=' + $json.entitySourceType : '' }}{{ $json.entitySourceSubType ? '&entitySourceSubType=' + $json.entitySourceSubType : '' }}{{ $json.search ? '&search=' + $json.search : '' }}{{ $json.subscriptionId ? '&subscriptionId=' + $json.subscriptionId : '' }}{{ $json.entityId ? '&entityId=' + $json.entityId : '' }}{{ $json.contactId ? '&contactId=' + $json.contactId : '' }}{{ $json.limit ? '&limit=' + $json.limit : '&limit=10' }}{{ $json.offset ? '&offset=' + $json.offset : '' }}",
+        "authentication": "genericCredentialType",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Version",
+              "value": "2021-07-28"
+            }
+          ]
+        },
+        "options": {},
+        "genericAuthType": "httpHeaderAuth"
+      },
+      "id": "list-transactions-node",
+      "name": "List Transactions",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        368,
+        400
+      ]
+    }
+  ],
+  "connections": {},
+  "pinData": {}
+}

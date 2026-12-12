@@ -1,0 +1,33 @@
+{
+  "id": "discord-rich-embed",
+  "name": "Discord - Send Rich Embed Message",
+  "description": "Send richly formatted Discord messages with embeds, fields, and thumbnails using Discord webhook API. Better formatting than standard Discord node.",
+  "category": "automation",
+  "app": "discord",
+  "appName": "Discord",
+  "icon": "🎮",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "discord",
+    "webhook",
+    "notifications",
+    "gaming",
+    "community"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Send server status updates with formatted embeds",
+    "Post automated announcements to Discord channels",
+    "Create custom bot notifications with rich content"
+  ],
+  "requiredCredentials": [
+    "Discord Webhook URL"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  }
+}

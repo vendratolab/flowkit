@@ -1,0 +1,42 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 📚 List Bases from Airtable\n\n**Usage:**\nRetrieve all bases accessible with your token (up to 1000 per request).\n\n**No Required Input:**\nThis endpoint doesn't require any input parameters.\n\n**Optional Parameters:**\n- `offset`: Pagination offset for next page\n\n**Setup:**\n1. Create HTTP Header Auth credential\n2. Set Name: `Authorization`\n3. Set Value: `Bearer YOUR_PERSONAL_ACCESS_TOKEN`\n4. Get token from airtable.com/create/tokens\n5. Ensure token has `schema.bases:read` scope\n\n**Output:**\nReturns array of bases:\n```json\n{\n  \"bases\": [\n    {\n      \"id\": \"appXXX\",\n      \"name\": \"My Base\",\n      \"permissionLevel\": \"create\"\n    }\n  ],\n  \"offset\": \"...\"\n}\n```\n\n**Permission Levels:**\nnone, read, comment, edit, create",
+        "height": 238,
+        "width": 389,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [96, 332],
+      "typeVersion": 1,
+      "id": "sticky-airtable-list-bases",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "https://api.airtable.com/v0/meta/bases",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "airtable-list-bases-node",
+      "name": "List Airtable Bases",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [368, 400]
+    }
+  ],
+  "connections": {},
+  "pinData": {}
+}

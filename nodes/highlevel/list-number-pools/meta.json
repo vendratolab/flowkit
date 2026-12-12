@@ -1,0 +1,33 @@
+{
+  "id": "ghl-list-number-pools",
+  "name": "Number Pools - List Number Pools",
+  "description": "Get a list of number pools for managing phone number assignments with usage statistics.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "🎱",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "phone-numbers",
+    "number-pools",
+    "list"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "List number pools",
+    "View pool assignments",
+    "Manage number pools"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/phone-system/list-number-pools"
+}

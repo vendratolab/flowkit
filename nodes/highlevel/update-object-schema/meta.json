@@ -1,0 +1,34 @@
+{
+  "id": "ghl-update-object-schema",
+  "name": "Update Object Schema By Key/ID",
+  "description": "Updates custom object schema or standard object searchable fields. Modify object structure and field definitions.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "✏️",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "objects",
+    "schema",
+    "custom-objects",
+    "crm"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Update object schema definitions",
+    "Modify searchable fields",
+    "Reconfigure custom objects"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2 API"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/objects/update-object-schema"
+}

@@ -1,0 +1,33 @@
+{
+  "id": "ghl-send-document",
+  "name": "Documents - Send Document",
+  "description": "Send a document to a client/contact in GoHighLevel with custom email messaging.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "📤",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "documents",
+    "contracts",
+    "send"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Send contracts to clients",
+    "Share documents via email",
+    "Automate document delivery"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/invoices/send-document"
+}

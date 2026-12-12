@@ -1,0 +1,70 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 📱 GET Reddit User Profile\n\nFetches public profile information for any Reddit user.\n\n**Required Parameters:**\n- `username`: Reddit username (without u/ prefix)\n\n**No Authentication Needed:**\nUses Reddit's public JSON API.\n\n**Output:**\nReturns user details including:\n- Post karma and comment karma\n- Account creation date\n- Premium status\n- Verified status\n- Profile description",
+        "height": 238,
+        "width": 389,
+        "color": 4
+      },
+      "id": "sticky-reddit-user-001",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [96, 332]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "=https://www.reddit.com/user/{{ $json.username }}/about.json",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "User-Agent",
+              "value": "n8n-workflow-automation/1.0"
+            }
+          ]
+        },
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "json",
+              "fullResponse": false
+            }
+          }
+        }
+      },
+      "id": "reddit-user-001",
+      "name": "Get User Profile",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [368, 400]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "// Extract and format user profile information\nconst data = $input.item.json.data;\n\nconst formatted = {\n  username: data.name,\n  postKarma: data.link_karma,\n  commentKarma: data.comment_karma,\n  totalKarma: data.total_karma || (data.link_karma + data.comment_karma),\n  created: new Date(data.created_utc * 1000).toISOString(),\n  accountAge: Math.floor((Date.now() - data.created_utc * 1000) / (1000 * 60 * 60 * 24)) + ' days',\n  isPremium: data.is_gold || false,\n  isVerified: data.verified || false,\n  hasVerifiedEmail: data.has_verified_email || false,\n  profileUrl: `https://reddit.com/user/${data.name}`,\n  icon: data.icon_img || data.snoovatar_img || '',\n  description: data.subreddit?.public_description || ''\n};\n\nreturn [{ json: formatted }];"
+      },
+      "id": "reddit-user-transform-001",
+      "name": "Transform User Data",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [550, 400]
+    }
+  ],
+  "connections": {
+    "Get User Profile": {
+      "main": [
+        [
+          {
+            "node": "Transform User Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {}
+}

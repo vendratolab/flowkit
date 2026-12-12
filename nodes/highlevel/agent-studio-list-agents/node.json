@@ -1,0 +1,65 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 🤖 Agent Studio - List Agents\n\n**Usage:**\nList all active agents for a specific location with pagination support.\n\n**Required Input:**\n- `locationId`: The location ID (required for optimal performance)\n\n**Optional Fields:**\n- `limit`: Number of agents to return per page\n- `offset`: Offset for pagination\n\n**Setup:**\n1. Configure GoHighLevel OAuth2 credentials\n2. Pass locationId in incoming data\n3. Optionally include pagination parameters\n4. Node returns array of active agents\n\n**Note:**\nOnly agents with active status are returned.\n\n**Output:**\nReturns paginated list of active agents with IDs, names, types, configurations, and performance metrics\n\n**Credential Setup (HTTP Header Auth):**\n1. In n8n, go to Credentials → Add Credential\n2. Select \"Header Auth\"\n3. Set Name: `Authorization`\n4. Set Value: `Bearer YOUR_ACCESS_TOKEN`\n5. Get your token from GHL Settings → Integrations → Private Integrations",
+        "height": 238,
+        "width": 389,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        96,
+        332
+      ],
+      "typeVersion": 1,
+      "id": "sticky-ghl-agent-studio-list-agents",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "=https://services.leadconnectorhq.com/agent-studio/agents",
+        "authentication": "genericCredentialType",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Version",
+              "value": "2021-07-28"
+            }
+          ]
+        },
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "locationId",
+              "value": "={{ $json.locationId }}"
+            },
+            {
+              "name": "limit",
+              "value": "={{ $json.limit || '' }}"
+            },
+            {
+              "name": "offset",
+              "value": "={{ $json.offset || '' }}"
+            }
+          ]
+        },
+        "options": {},
+        "genericAuthType": "httpHeaderAuth"
+      },
+      "id": "ghl-agent-studio-list-agents-001",
+      "name": "GHL Agent Studio - List Agents",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        368,
+        400
+      ]
+    }
+  ],
+  "connections": {},
+  "pinData": {}
+}

@@ -1,0 +1,24 @@
+{
+  "id": "zendesk-close-ticket",
+  "name": "Close Ticket in Zendesk",
+  "description": "Closes a ticket in Zendesk by setting its status to 'closed'. Optionally adds a closing comment.",
+  "category": "api-integration",
+  "app": "zendesk",
+  "appName": "Zendesk",
+  "icon": "🎫",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": ["zendesk", "ticket", "close", "status", "support", "helpdesk"],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Automatically close resolved tickets",
+    "Close tickets after inactivity period",
+    "Bulk close old tickets"
+  ],
+  "requiredCredentials": ["HTTP Header Auth (API Token)"],
+  "documentationUrl": "https://developer.zendesk.com/api-reference/ticketing/tickets/tickets/#update-ticket",
+  "platforms": {
+    "n8n": "./node.json"
+  }
+}

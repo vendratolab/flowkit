@@ -1,0 +1,34 @@
+{
+  "id": "airtable-list-webhooks",
+  "name": "List Webhooks from Airtable",
+  "description": "Retrieve all webhooks configured for an Airtable base. Returns webhook IDs, URLs, and configurations.",
+  "category": "api-integration",
+  "app": "airtable",
+  "appName": "Airtable",
+  "icon": "🔔",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "airtable",
+    "database",
+    "webhooks",
+    "list",
+    "api"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Audit existing webhooks",
+    "Manage webhook configurations",
+    "Monitor webhook status"
+  ],
+  "requiredCredentials": [
+    "HTTP Header Auth"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://airtable.com/developers/web/api/list-webhooks"
+}

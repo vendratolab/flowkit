@@ -1,0 +1,24 @@
+{
+  "id": "zendesk-list-organizations",
+  "name": "List Organizations from Zendesk",
+  "description": "Retrieves a list of all organizations from Zendesk Support with pagination support.",
+  "category": "api-integration",
+  "app": "zendesk",
+  "appName": "Zendesk",
+  "icon": "🏢",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": ["zendesk", "organizations", "support", "helpdesk", "customer-service", "list"],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Export organizations for reporting",
+    "Sync organizations with CRM",
+    "Build organization directories"
+  ],
+  "requiredCredentials": ["HTTP Header Auth (API Token)"],
+  "documentationUrl": "https://developer.zendesk.com/api-reference/ticketing/organizations/organizations/#list-organizations",
+  "platforms": {
+    "n8n": "./node.json"
+  }
+}

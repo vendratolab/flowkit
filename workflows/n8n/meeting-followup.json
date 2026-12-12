@@ -1,0 +1,57 @@
+{
+  "name": "Meeting Scheduler Follow-up",
+  "nodes": [
+    {
+      "parameters": {
+        "triggerOn": "eventCreated",
+        "calendarId": ""
+      },
+      "id": "cal-trigger-1",
+      "name": "Calendar Event Created",
+      "type": "n8n-nodes-base.googleCalendarTrigger",
+      "typeVersion": 1,
+      "position": [250, 300],
+      "credentials": { "googleCalendarOAuth2Api": { "id": "", "name": "" } }
+    },
+    {
+      "parameters": {
+        "jsCode": "const items = $input.all();\nreturn items.map(item => {\n  const attendees = item.json.attendees || [];\n  const emails = attendees.map(a => a.email).filter(e => e);\n  return {\n    json: {\n      eventTitle: item.json.summary || 'Meeting',\n      startTime: item.json.start?.dateTime || item.json.start?.date,\n      endTime: item.json.end?.dateTime || item.json.end?.date,\n      attendeeEmails: emails,\n      organizer: item.json.organizer?.email || '',\n      description: item.json.description || ''\n    }\n  };\n});"
+      },
+      "id": "code-1",
+      "name": "Extract Meeting Details",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [470, 300]
+    },
+    {
+      "parameters": {
+        "resume": "specificTime",
+        "dateTime": "={{ DateTime.fromISO($json.endTime).plus({ hours: 1 }).toISO() }}"
+      },
+      "id": "wait-1",
+      "name": "Wait Until After Meeting",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [690, 300]
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Extract Meeting Details').item.json.attendeeEmails.join(', ') }}",
+        "subject": "Follow-up: {{ $('Extract Meeting Details').item.json.eventTitle }}",
+        "message": "Hi,\n\nThank you for attending \"{{ $('Extract Meeting Details').item.json.eventTitle }}\".\n\nPlease find below any action items from our meeting. Let me know if you have questions.\n\nBest regards"
+      },
+      "id": "email-1",
+      "name": "Send Follow-up Email",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [910, 300],
+      "credentials": { "smtp": { "id": "", "name": "" } }
+    }
+  ],
+  "connections": {
+    "Calendar Event Created": { "main": [[{ "node": "Extract Meeting Details", "type": "main", "index": 0 }]] },
+    "Extract Meeting Details": { "main": [[{ "node": "Wait Until After Meeting", "type": "main", "index": 0 }]] },
+    "Wait Until After Meeting": { "main": [[{ "node": "Send Follow-up Email", "type": "main", "index": 0 }]] }
+  },
+  "settings": { "executionOrder": "v1" }
+}

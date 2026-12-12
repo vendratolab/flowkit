@@ -1,0 +1,55 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 👥 List Teams\n\n**Usage:**\nRetrieve a list of teams from Follow Up Boss.\n\n**Optional Input:**\n- `limit`: Number of results (max 100)\n- `offset`: Skip N results for pagination\n\n**Note:**\nTeams feature may not be available on all plans. Returns empty list if not available. Company Team (ID 1) includes all users.\n\n**Setup:**\n1. Configure HTTP Basic Auth with your API key\n2. Optionally pass pagination parameters\n\n**Output:**\nReturns `_metadata` and `teams` array with id, name, userIds, and leaderIds",
+        "height": 238,
+        "width": 389,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [96, 332],
+      "typeVersion": 1,
+      "id": "sticky-list-teams-001",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "https://api.followupboss.com/v1/teams",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBasicAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "limit",
+              "value": "={{ $json.limit || 100 }}"
+            },
+            {
+              "name": "offset",
+              "value": "={{ $json.offset || 0 }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "node-list-teams-001",
+      "name": "List Teams",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [368, 400]
+    }
+  ],
+  "connections": {},
+  "pinData": {}
+}

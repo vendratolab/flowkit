@@ -1,0 +1,35 @@
+{
+  "id": "ghl-social-planner-start-google-oauth",
+  "name": "Social Planner - Start Google OAuth",
+  "description": "Initiates OAuth flow for connecting a Google account to GoHighLevel Social Planner for posting to Google Business.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "🔐",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "social-planner",
+    "google",
+    "oauth",
+    "authentication",
+    "google-business"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Connect Google Business account",
+    "Initialize OAuth for social posting",
+    "Set up Google integration"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel Private Token"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/social-media-posting/social-planner-start-google-oauth"
+}

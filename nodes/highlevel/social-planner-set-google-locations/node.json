@@ -1,0 +1,55 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 📍 Social Planner - Set Google Business Locations\n\n**Usage:**\nSets/configures Google Business locations for social posting in GoHighLevel.\n\n**Required Input:**\n- `locationId`: Location ID\n- `googleLocations`: Array of Google Business location IDs to enable\n\n**Optional Fields:**\n- None\n\n**Setup:**\n1. Configure HTTP Header Auth with GHL Private Token\n2. First use Get Google Locations to see available locations\n3. Pass locationId and array of googleLocations in incoming data\n4. Node configures the selected locations for posting\n\n**Output:**\nReturns confirmation of configured Google Business locations.\n\n**Credential Setup (HTTP Header Auth):**\n1. In n8n, go to Credentials → Add Credential\n2. Select \"Header Auth\"\n3. Set Name: `Authorization`\n4. Set Value: `Bearer YOUR_ACCESS_TOKEN`\n5. Get your token from GHL Settings → Integrations → Private Integrations",
+        "height": 238,
+        "width": 389,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        96,
+        332
+      ],
+      "typeVersion": 1,
+      "id": "sticky-ghl-social-planner-set-google-locations",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://services.leadconnectorhq.com/social-media-posting/google/locations",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Version",
+              "value": "2021-07-28"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"locationId\": \"{{ $json.locationId }}\",\n  \"googleLocations\": {{ $json.googleLocations ? JSON.stringify($json.googleLocations) : '[]' }}\n}",
+        "options": {}
+      },
+      "id": "ghl-social-planner-set-google-locations-001",
+      "name": "GHL Social Planner - Set Google Locations",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        368,
+        400
+      ]
+    }
+  ],
+  "connections": {},
+  "pinData": {}
+}

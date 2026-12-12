@@ -1,0 +1,33 @@
+{
+  "id": "followupboss-create-contact",
+  "name": "Create Contact",
+  "description": "Create a new contact (person) directly in Follow Up Boss CRM",
+  "category": "api-integration",
+  "app": "followupboss",
+  "appName": "Follow Up Boss",
+  "icon": "📊",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "followupboss",
+    "crm",
+    "contacts",
+    "people",
+    "real-estate"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Directly create new contacts in CRM",
+    "Import contact lists from external sources",
+    "Add contacts with custom fields",
+    "Bulk contact creation workflows"
+  ],
+  "requiredCredentials": [
+    "HTTP Basic Auth (API Key)"
+  ],
+  "platforms": {
+    "n8n": "./node.json"
+  },
+  "documentationUrl": "https://docs.followupboss.com/reference/people-post"
+}

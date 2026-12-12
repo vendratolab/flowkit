@@ -1,0 +1,33 @@
+{
+  "id": "ghl-get-association-key-by-name",
+  "name": "Get Association Key by Key Name",
+  "description": "Retrieves standard or user-defined association by key name.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "🔑",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "associations",
+    "relationships",
+    "crm"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Retrieve association definitions",
+    "View standard associations",
+    "Access user-defined associations"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2 API"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/associations/get-association-key-by-name"
+}

@@ -1,0 +1,88 @@
+---
+import { Bookmark, Search, SlidersHorizontal, LayoutGrid, List, X, ArrowUpRight, Download, ChevronDown } from '@lucide/astro';
+import AppIcon from './AppIcon.astro';
+import { items, kinds, platforms, type Item, type Kind } from '../lib/library';
+import { apps } from '../lib/nodes';
+import '../styles/library.css';
+interface Props {
+  title?: string; intro?: string; kind?: Kind; collection?: boolean; subset?: Item[];
+}
+const { title, intro, kind, collection = false, subset } = Astro.props;
+const catalog = subset || (kind ? items.filter(item => item.kind === kind) : items);
+const home = !title;
+const types = { all: 'All', ...kinds };
+const icons = [...new Set(catalog.map(i => i.icon))];
+const labels = { skill: 'AI skill', node: 'Node', workflow: 'Workflow' };
+const topics = [...new Set(catalog.filter(i => i.kind === 'skill').map(i => i.topic))].sort();
+const placeholder = home ? 'Search skills, nodes and workflows…' : 'Search ' + (kind ? kinds[kind] : 'this library') + '…';
+---
+<div class:list={['library', { collection }]} data-initial={kind || 'all'}>
+  <section class:list={['intro', { hero: home }]}>
+    <div class="wrap">
+      <div class="hero-copy">
+        {home ? <h1>AI skills &amp;<br/>workflow nodes<span>.</span></h1> : <h1>{title}</h1>}
+        <p>{intro || 'An open-source library of AI agent skills and automation templates for n8n, Make and BuildShip.'}</p>
+        <div class="search-bar">
+          <label class="search"><Search size={23}/><input type="search" id="search" placeholder={placeholder} aria-label={placeholder.replace('…','')} autocomplete="off" spellcheck="false" /><kbd>/</kbd></label>
+          {kind === 'skill' && <a class="button" href="/skills/all.zip" download><Download size={18}/>Download all skills</a>}
+          {collection && <button class="button secondary" id="export" disabled><Download size={18}/>Export saved list</button>}
+        </div>
+      </div>
+      {home && <img class="layers" src="/layers.svg" width="680" height="420" alt="" fetchpriority="high"/>}
+    </div>
+  </section>
+  <section class="results wrap" aria-label="Library results">
+    <div class="tools">
+      {(!kind && !subset) ? <div class="types" role="group" aria-label="Resource type">
+        {Object.entries(types).map(([key,label]) =>
+          <button data-kind={key} aria-pressed={key === 'all' ? 'true' : 'false'}>{label}<span>{key === 'all' ? catalog.length : catalog.filter(item => item.kind === key).length}</span></button>
+        )}
+      </div> : <a class="inline-link" href="/">All resources <ArrowUpRight size={17}/></a>}
+      <div class="views">
+        <button class="filters" aria-expanded="false" aria-controls="filter-options"><SlidersHorizontal size={17}/>Filters<span></span></button>
+        <div class="switch" role="group" aria-label="Appearance">
+          <button aria-label="Grid view" data-view="grid" aria-pressed="true"><LayoutGrid size={18}/></button>
+          <button aria-label="List view" data-view="list" aria-pressed="false"><List size={20}/></button>
+        </div>
+      </div>
+    </div>
+    <div hidden id="filter-options">
+      {kind !== 'skill' && <label>Platform<div><select id="platform">
+        <option value="">All platforms</option>{Object.entries(platforms).map(([value, name]) => <option value={value}>{name}</option>)}
+      </select><ChevronDown size={16}/></div></label>}
+      {(!kind || kind === 'node') && !subset && <label>App<div><select id="app">
+        <option value="">All apps</option>{apps.map(app => <option value={app.app}>{app.appName}</option>)}
+      </select><ChevronDown size={16}/></div></label>}
+      {topics.length > 0 && <label>Skill category<div><select id="topic">
+        <option value="">All categories</option>{topics.map(t => <option>{t}</option>)}
+      </select><ChevronDown size={16}/></div></label>}
+      <label>Sort by<div><select id="sort"><option value="">Featured</option><option value="name">Name (A–Z)</option></select><ChevronDown size={16}/></div></label>
+      <button class="inline-link" data-clear><X size={16}/>Reset</button>
+    </div>
+    <script id="index" type="application/json" is:inline set:html={JSON.stringify({catalog,labels,platforms}).replaceAll('<', '\\u003c')} />
+    {icons.map(icon => <template data-icon={icon}><AppIcon name={icon} size={36}/></template>)}
+    <p id="feedback" class="sr-only" role="status"></p>
+    <div id="cards">
+      {catalog.slice(0,12).map(item => <article class="resource" hidden={collection}>
+          <div class="resource-top">
+            <span class="icon-slot"><AppIcon name={item.icon} size={36}/></span>
+            <div class="resource-tag">{labels[item.kind]}</div>
+            <button class="bookmark" data-save={item.url} data-title={item.title} aria-label={'Save ' + item.title}><Bookmark size={20}/></button>
+          </div>
+          <div class="resource-text">
+            <h2><a href={item.url}>{item.title}</a></h2>
+            <p>{item.summary}</p>
+          </div>
+          <div class="resource-bottom">
+            <span>{item.kind === 'node' ? item.formats.map(k => platforms[k]).join('  ·  ') : item.topic}</span>
+            <ArrowUpRight size={19}/>
+          </div>
+      </article>)}
+    </div>
+    <section id="empty" hidden><h2>No matches</h2><p>Try a different search or clear your filters.</p><button class="button" data-clear>Clear search and filters</button></section>
+    {collection && <section id="not-saved" hidden><h2>Your saved library is empty.</h2><p>Use a bookmark to keep a skill, node or workflow in this browser.</p><a href="/" class="button">Browse the library</a></section>}
+    <div class="more" hidden={catalog.length <= 12 || collection}><button class="button secondary" id="show-more">Show more <ChevronDown size={17}/></button><span></span></div>
+    <noscript>Enable JavaScript to search, filter, save and load more results.</noscript>
+  </section>
+</div>
+<script src="../scripts/library.ts"></script>

@@ -1,0 +1,32 @@
+---
+import { readFileSync } from 'node:fs';
+import MarkdownIt from 'markdown-it';
+import { skills, items } from '../../lib/library';
+import Resource from '../../components/Resource.astro';
+export function getStaticPaths() {
+  return skills.map(skill => ({ params: {slug:skill.name}, props: {skill} }));
+}
+const { skill } = Astro.props;
+const item = items.find(i => i.url === skill.url)!;
+const raw = readFileSync('public' + skill.file, 'utf8');
+const body = raw.replace(/^---\r?\n[\s\S]*?\r?\n---\s*#[^\n]+\n/, '');
+const markdown = new MarkdownIt({ html: false }).disable('image');
+const preview = markdown.render(body);
+---
+<Resource item={item} description={skill.description} files={{ markdown: skill.file }} source={'skills/' + skill.name} back="/skills/" backLabel="AI skills">
+  <div slot="preview" class="prose skill" set:html={preview}/>
+  <h2>Use this skill</h2>
+  <ol>
+    <li>Download and unzip the skill. Keep <code>SKILL.md</code> in the <code>{skill.name}</code> folder.</li>
+    <li>Add the folder to your agent’s skills directory or import the ZIP if your agent supports it.</li>
+    <li>Ask your agent to use “{skill.title}” with sample input and check the result.</li>
+  </ol>
+  <p>For one conversation, <a href="#source">copy the Markdown</a> and paste it into your chat with the task.</p>
+  <p>MIT license · {skill.category}</p>
+</Resource>
+<style>
+  .skill { padding-bottom: 32px }
+  .skill :global(table) { display: block; overflow: auto; border-collapse: collapse; font-size: 15px; margin-bottom: 20px }
+  .skill :global(:is(th,td)) { text-align: left; border: 1px solid var(--line); padding: 8px 12px; min-width: 115px }
+  .skill :global(th) { background: #edece6 }
+</style>

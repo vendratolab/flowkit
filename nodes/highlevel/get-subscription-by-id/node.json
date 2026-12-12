@@ -1,0 +1,48 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 📅 Get Subscription by ID\n\n**Usage:**\nRetrieves detailed information for a specific subscription.\n\n**Required Input:**\n- `subscriptionId`: Unique subscription identifier\n- `altId`: Location identifier\n- `altType`: 'location'\n\n**Setup:**\n1. Configure GoHighLevel OAuth2 API credentials\n2. Pass subscriptionId, altId, and altType\n3. Node returns complete subscription details\n\n**Output:**\nComplete subscription object with billing schedule, payment details, status, and related information\n\n**Credential Setup (HTTP Header Auth):**\n1. In n8n, go to Credentials → Add Credential\n2. Select \"Header Auth\"\n3. Set Name: `Authorization`\n4. Set Value: `Bearer YOUR_ACCESS_TOKEN`\n5. Get your token from GHL Settings → Integrations → Private Integrations",
+        "height": 238,
+        "width": 389,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        96,
+        332
+      ],
+      "typeVersion": 1,
+      "id": "sticky-get-subscription",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "=https://services.leadconnectorhq.com/payments/subscriptions/{{ $json.subscriptionId }}?altId={{ $json.altId }}&altType={{ $json.altType }}",
+        "authentication": "genericCredentialType",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Version",
+              "value": "2021-07-28"
+            }
+          ]
+        },
+        "options": {},
+        "genericAuthType": "httpHeaderAuth"
+      },
+      "id": "get-subscription-node",
+      "name": "Get Subscription by ID",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        368,
+        400
+      ]
+    }
+  ],
+  "connections": {},
+  "pinData": {}
+}

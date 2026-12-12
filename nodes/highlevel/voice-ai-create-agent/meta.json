@@ -1,0 +1,33 @@
+{
+  "id": "ghl-voice-ai-create-agent",
+  "name": "Voice AI - Create Agent",
+  "description": "Creates a new voice AI agent with configuration and settings for handling calls.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "🤖",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "voice-ai",
+    "agent",
+    "create"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Create voice agents",
+    "Configure AI assistants",
+    "Set up call handling"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel Private Token"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/voice-ai/voice-ai-create-agent"
+}

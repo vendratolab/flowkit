@@ -1,0 +1,34 @@
+{
+  "id": "ghl-update-block-slot",
+  "name": "GoHighLevel - Update Block Slot",
+  "description": "Update existing blocked calendar slots. Modify blocked time periods, durations, or reasons for calendar availability management.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "🔧",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "calendar",
+    "calendar-events",
+    "blocked-slots",
+    "update"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Modify blocked time periods dynamically",
+    "Update unavailable slots based on conditions",
+    "Adjust blocked slot durations or reasons"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/calendars/update-block-slot"
+}

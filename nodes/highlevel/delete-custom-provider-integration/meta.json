@@ -1,0 +1,34 @@
+{
+  "id": "ghl-delete-custom-provider-integration",
+  "name": "Delete Custom Provider Integration",
+  "description": "Deletes custom payment provider integration for a location.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "🔌",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "payments",
+    "custom-provider",
+    "integration",
+    "crm"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Remove payment integrations",
+    "Disconnect providers",
+    "Clean up configurations"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2 API"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/custom-menus/delete-custom-provider-integration"
+}

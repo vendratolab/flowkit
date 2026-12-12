@@ -1,0 +1,55 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 🛍️ Create Shopify Product\n\nCreates a new product in your Shopify store.\n\n**Required Input:**\n- `shopDomain`: Your Shopify store domain\n- `title`: Product title\n\n**Optional Fields:**\n- `body_html`: Product description (HTML)\n- `vendor`: Product vendor\n- `product_type`: Product type/category\n- `status`: draft, active, archived\n- `tags`: Comma-separated tags\n- `variants`: Array of variant objects\n- `images`: Array of image objects\n\n**Setup:**\n1. Create HTTP Header Auth credential\n2. Set header name: X-Shopify-Access-Token\n3. Set header value: Your Shopify access token\n\n**Output:**\nCreated product object with generated ID",
+        "height": 238,
+        "width": 389,
+        "color": 4
+      },
+      "id": "sticky-shopify-create-product-001",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [96, 332]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://{{ $json.shopDomain }}/admin/api/2024-01/products.json",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Shopify-Access-Token",
+              "value": "={{ $credentials.accessToken }}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"product\": {\n    \"title\": \"{{ $json.title }}\",\n    \"body_html\": \"{{ $json.body_html || '' }}\",\n    \"vendor\": \"{{ $json.vendor || '' }}\",\n    \"product_type\": \"{{ $json.product_type || '' }}\",\n    \"status\": \"{{ $json.status || 'draft' }}\",\n    \"tags\": \"{{ $json.tags || '' }}\"\n  }\n}",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "shopify-create-product-001",
+      "name": "Create Product",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [368, 400]
+    }
+  ],
+  "connections": {},
+  "pinData": {}
+}

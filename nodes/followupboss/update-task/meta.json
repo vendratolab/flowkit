@@ -1,0 +1,33 @@
+{
+  "id": "followupboss-update-task",
+  "name": "Update Task",
+  "description": "Update an existing task in Follow Up Boss",
+  "category": "api-integration",
+  "app": "followupboss",
+  "appName": "Follow Up Boss",
+  "icon": "✏️",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "followupboss",
+    "crm",
+    "tasks",
+    "real-estate",
+    "update"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Mark tasks as completed",
+    "Reassign tasks to different agents",
+    "Update task due dates",
+    "Change task types or names"
+  ],
+  "requiredCredentials": [
+    "HTTP Basic Auth (API Key)"
+  ],
+  "platforms": {
+    "n8n": "./node.json"
+  },
+  "documentationUrl": "https://docs.followupboss.com/reference/tasks-id-put"
+}

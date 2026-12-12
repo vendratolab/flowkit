@@ -1,0 +1,55 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 💳 List Customers in Stripe\n\n**Endpoint:** `GET https://api.stripe.com/v1/customers`\n\n**Required Input:**\n- `stripeSecretKey`: Your Stripe secret key\n\n**Optional Input:**\n- `email`: Filter customers by email address\n- `limit`: Number of customers to return (default: 100, max: 100)\n\n**Setup:**\n1. Go to Stripe Dashboard > Developers > API keys\n2. Copy your Secret key (starts with `sk_live_` or `sk_test_`)\n3. Create HTTP Header Auth credential\n4. Set Name: `Authorization`\n5. Set Value: `Bearer YOUR_STRIPE_SECRET_KEY`\n\n**Output:**\nReturns a list object with `data` array of customer objects. Each customer includes `id`, `email`, `name`, and `created` timestamp.",
+        "height": 280,
+        "width": 400,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [96, 332],
+      "typeVersion": 1,
+      "id": "sticky-stripe-list-customers",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "https://api.stripe.com/v1/customers",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $json.stripeSecretKey }}"
+            }
+          ]
+        },
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "limit",
+              "value": "100"
+            },
+            {
+              "name": "email",
+              "value": "={{ $json.email }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "stripe-list-customers-node",
+      "name": "List Stripe Customers",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [368, 400]
+    }
+  ],
+  "connections": {},
+  "pinData": {}
+}

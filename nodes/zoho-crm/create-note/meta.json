@@ -1,0 +1,27 @@
+{
+  "id": "zoho-crm-create-note",
+  "name": "Create Note in Zoho CRM",
+  "description": "Add a note to any record in Zoho CRM modules",
+  "category": "api-integration",
+  "app": "zoho-crm",
+  "appName": "Zoho CRM",
+  "icon": "📝",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": ["zoho", "crm", "note", "create", "comment", "annotation"],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Log call notes on contacts",
+    "Add follow-up notes to leads",
+    "Document deal conversations",
+    "Record meeting summaries"
+  ],
+  "requiredCredentials": ["Zoho OAuth2 API"],
+  "documentationUrl": "https://www.zoho.com/crm/developer/docs/api/v8/create-notes.html",
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  }
+}

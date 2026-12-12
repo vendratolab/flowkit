@@ -1,0 +1,34 @@
+{
+  "id": "slack-list-channels",
+  "name": "Slack List Channels",
+  "description": "List all channels in a Slack workspace using the conversations.list API. Supports filtering by channel type and pagination.",
+  "category": "api-integration",
+  "app": "slack",
+  "appName": "Slack",
+  "icon": "📋",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "slack",
+    "channels",
+    "list",
+    "conversations",
+    "workspace"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Get all available channels in workspace",
+    "Find channel IDs for messaging",
+    "Audit workspace channels"
+  ],
+  "requiredCredentials": [
+    "Slack OAuth2 API"
+  ],
+  "documentationUrl": "https://api.slack.com/methods/conversations.list",
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  }
+}

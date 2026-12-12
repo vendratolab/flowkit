@@ -1,0 +1,27 @@
+{
+  "id": "zoho-crm-get-records",
+  "name": "Get Records from Zoho CRM",
+  "description": "Retrieve a list of records from any Zoho CRM module with pagination and sorting options",
+  "category": "api-integration",
+  "app": "zoho-crm",
+  "appName": "Zoho CRM",
+  "icon": "📑",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": ["zoho", "crm", "records", "list", "fetch", "bulk"],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "List all contacts in CRM",
+    "Export leads for marketing campaigns",
+    "Retrieve deals for pipeline analysis",
+    "Sync accounts with external systems"
+  ],
+  "requiredCredentials": ["Zoho OAuth2 API"],
+  "documentationUrl": "https://www.zoho.com/crm/developer/docs/api/v8/get-records.html",
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  }
+}

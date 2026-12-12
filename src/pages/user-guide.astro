@@ -1,0 +1,19 @@
+---
+import GuideLayout from '../layouts/GuideLayout.astro';
+---
+
+<GuideLayout title="How to use FlowKit" description="Choose a skill for an AI agent, a workflow for a sequence of steps or a node for one action.">
+  <h2>Give an agent a skill</h2>
+  <ol>
+    <li>Open an <a href="/skills/">AI skill</a> and read its instructions and example.</li>
+    <li>For a one-off task, paste the instructions into a conversation with your sample input. For repeat use, follow your agent’s skill installation process and keep the skill folder and its <code>SKILL.md</code> file together.</li>
+    <li>Try the example and compare the result with the checks in the skill. Review the output before applying it to your own work.</li>
+  </ol>
+  <h2>Adapt a workflow</h2>
+  <p>Pick a <a href="/workflows/">workflow template</a> for your platform. Download the JSON and inspect its triggers, destinations and data mappings. Open a test workspace and keep the workflow disabled while you configure it.</p>
+  <h2>Use a single node</h2>
+  <p>Browse by <a href="/apps/">app</a> or search the <a href="/nodes/">node library</a> for an action. Select the platform you use and review the JSON. Import it where supported or use the settings as a reference to configure the action manually.</p>
+  <h2>Check the result</h2>
+  <p>Replace placeholders and connect a test account through your platform’s credential manager. Run one fictional example, then try a duplicate and a missing field. Confirm which records changed and where notifications went before you connect real accounts.</p>
+  <a class="button" href="/blog/">Read the automation guides</a>
+</GuideLayout>

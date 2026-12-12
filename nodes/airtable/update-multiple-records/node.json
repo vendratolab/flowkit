@@ -1,0 +1,45 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 📝 Update Multiple Records in Airtable\n\n**Usage:**\nUpdate up to 10 records in a single request.\n\n**Required Input:**\n- `baseId`: Your Airtable base ID (starts with 'app')\n- `tableIdOrName`: Table ID or name\n- `records`: Array of records with IDs and fields\n\n**Request Body Format:**\n```json\n{\n  \"records\": [\n    {\n      \"id\": \"recXXX\",\n      \"fields\": { \"Status\": \"Done\" }\n    },\n    {\n      \"id\": \"recYYY\",\n      \"fields\": { \"Status\": \"Pending\" }\n    }\n  ]\n}\n```\n\n**Optional Parameters:**\n- `typecast`: Enable auto data conversion\n- `returnFieldsByFieldId`: Return field IDs instead of names\n\n**Setup:**\n1. Create HTTP Header Auth credential\n2. Set Name: `Authorization`\n3. Set Value: `Bearer YOUR_PERSONAL_ACCESS_TOKEN`\n\n**Output:**\nReturns array of updated records",
+        "height": 238,
+        "width": 389,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [96, 332],
+      "typeVersion": 1,
+      "id": "sticky-airtable-update-multiple",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "method": "PATCH",
+        "url": "=https://api.airtable.com/v0/{{ $json.baseId }}/{{ $json.tableIdOrName }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"records\": [\n    {\n      \"id\": \"{{ $json.recordId1 }}\",\n      \"fields\": {\n        \"Status\": \"{{ $json.status1 }}\"\n      }\n    },\n    {\n      \"id\": \"{{ $json.recordId2 }}\",\n      \"fields\": {\n        \"Status\": \"{{ $json.status2 }}\"\n      }\n    }\n  ],\n  \"typecast\": true\n}",
+        "options": {}
+      },
+      "id": "airtable-update-multiple-node",
+      "name": "Update Multiple Airtable Records",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [368, 400]
+    }
+  ],
+  "connections": {},
+  "pinData": {}
+}

@@ -1,0 +1,34 @@
+{
+  "id": "ghl-get-appointment-notes",
+  "name": "GoHighLevel - Get Appointment Notes",
+  "description": "Retrieve all notes associated with an appointment. Access appointment notes for context, history, and follow-up workflows.",
+  "category": "api-integration",
+  "app": "highlevel",
+  "appName": "GoHighLevel",
+  "icon": "📋",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": [
+    "gohighlevel",
+    "appointments",
+    "notes",
+    "documentation",
+    "history"
+  ],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Retrieve appointment notes for reporting",
+    "Fetch meeting notes for follow-up workflows",
+    "Access appointment history and documentation"
+  ],
+  "requiredCredentials": [
+    "GoHighLevel OAuth2"
+  ],
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  },
+  "documentationUrl": "https://marketplace.gohighlevel.com/docs/ghl/calendars/get-appointment-notes"
+}

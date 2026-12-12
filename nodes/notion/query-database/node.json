@@ -1,0 +1,49 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 📝 Query Notion Database\n\n**Usage:**\nQuery pages from a Notion database with optional filters and sorting.\n\n**Required Input:**\n- `database_id`: The ID of the Notion database to query\n\n**Optional Fields:**\n- `filter`: Filter object to narrow results\n- `sorts`: Array of sort criteria\n- `page_size`: Number of results (max 100)\n- `start_cursor`: Pagination cursor\n\n**Setup:**\n1. Create a Notion integration at notion.so/my-integrations\n2. Share your database with the integration\n3. Configure HTTP Header Auth with your API key\n4. Pass the database ID in the URL\n\n**Output:**\nReturns a list of pages matching the query with their properties.",
+        "height": 238,
+        "width": 389,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [96, 332],
+      "typeVersion": 1,
+      "id": "notion-query-db-sticky",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://api.notion.com/v1/databases/{{ $json.database_id }}/query",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Notion-Version",
+              "value": "2022-06-28"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"page_size\": {{ $json.page_size || 100 }}\n  {{ $json.filter ? ', \"filter\": ' + JSON.stringify($json.filter) : '' }}\n  {{ $json.sorts ? ', \"sorts\": ' + JSON.stringify($json.sorts) : '' }}\n  {{ $json.start_cursor ? ', \"start_cursor\": \"' + $json.start_cursor + '\"' : '' }}\n}",
+        "options": {}
+      },
+      "id": "notion-query-db-node",
+      "name": "Query Notion Database",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [368, 400]
+    }
+  ],
+  "connections": {},
+  "pinData": {}
+}

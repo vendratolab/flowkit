@@ -1,0 +1,13 @@
+---
+import { repo } from '../lib/library';
+import GuideLayout from '../layouts/GuideLayout.astro';
+---
+
+<GuideLayout title="FlowKit roadmap" description="Follow requests, fixes and proposed additions in the public repository.">
+  <h2>What’s being worked on?</h2>
+  <p><a href={repo + '/issues'}>Open issues</a> list requests and reported problems. <a href={repo + '/pulls'}>Pull requests</a> show proposed changes and review discussions.</p>
+  <p>Check the <a href={repo + '/commits/main/'}>commit history</a> for merged changes. The <a href="/">library</a> shows what’s available to download today.</p>
+  <h2>Help shape the library</h2>
+  <p>Tell us which step takes the most time in your workflow or <a href="/submit/">contribute a template</a> you’ve already tested.</p>
+  <a class="button" href="/requests/">Suggest a resource</a>
+</GuideLayout>

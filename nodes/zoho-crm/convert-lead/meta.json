@@ -1,0 +1,27 @@
+{
+  "id": "zoho-crm-convert-lead",
+  "name": "Convert Lead in Zoho CRM",
+  "description": "Convert a lead into a contact, account, and optionally a deal in Zoho CRM",
+  "category": "api-integration",
+  "app": "zoho-crm",
+  "appName": "Zoho CRM",
+  "icon": "🔄",
+  "version": "1.0.0",
+  "compatibility": "n8n 1.0+",
+  "tags": ["zoho", "crm", "lead", "convert", "contact", "account", "deal"],
+  "nodeType": "n8n-nodes-base.httpRequest",
+  "author": "Community",
+  "useCases": [
+    "Convert qualified leads to contacts",
+    "Create accounts from lead companies",
+    "Generate deals from converted leads",
+    "Automate lead qualification workflow"
+  ],
+  "requiredCredentials": ["Zoho OAuth2 API"],
+  "documentationUrl": "https://www.zoho.com/crm/developer/docs/api/v8/convert-lead.html",
+  "platforms": {
+    "n8n": "./node.json",
+    "buildship": "./buildship.json",
+    "make": "./make.json"
+  }
+}
