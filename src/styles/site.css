@@ -104,5 +104,10 @@ pre { max-width: 100%; overflow: auto; padding: 24px; color: var(--paper); backg
   .footer-top .button { padding: 10px 14px }
   .prose { font-size: 16px }
 }
+@media(max-width:414px) {
+  .bar, .brand { gap: 6px }
+  .actions { gap: 3px }
+  .github { padding-inline: 8px }
+}
 @media(max-width:380px) { .brand .by { display: none } .wrap { width: calc(100% - 32px) } }
 @media(prefers-reduced-motion:reduce) { *,*::after,*::before { transition: none !important; animation: none !important; scroll-behavior: auto !important } }
