@@ -1,5 +1,6 @@
 ---
 import { Workflow, FileCheck2, ClipboardList, Sheet, Megaphone, ScanSearch, Webhook, MessagesSquare, Bug, FileCode2, Blocks, ChartNoAxesCombined, PhoneCall, Building2 } from '@lucide/astro';
+import { Clapperboard, WandSparkles, Speech, Captions, AudioLines, Camera, Scissors, GalleryHorizontalEnd, ImagePlus, ChartLine, FilePenLine, ListVideo } from '@lucide/astro';
 import { siAirtable, siDiscord, siGooglesheets, siHubspot, siMailchimp, siMake, siN8n, siNotion, siReddit, siShopify, siStripe, siTelegram, siWoocommerce, siZendesk, siZoho } from 'simple-icons';
 const { name, size = 36 } = Astro.props;
 const logos = {
@@ -9,6 +10,9 @@ const logos = {
 };
 const logo = logos[name];
 const marks = { 'workflow-blueprint': Workflow, 'csv-cleanup': Sheet, 'meeting-notes-to-tasks': ClipboardList, 'release-notes': FileCheck2,
+  'ai-video-editor': Clapperboard, 'ai-video-prompts': WandSparkles, 'audio-description': Speech, 'caption-editor': Captions,
+  'podcast-editor': AudioLines, 'product-photo-editor': Camera, 'short-form-clipper': Scissors, 'storyboard-planner': GalleryHorizontalEnd,
+  'thumbnail-designer': ImagePlus, 'video-analytics-review': ChartLine, 'video-script-writer': FilePenLine, 'youtube-chapters': ListVideo,
   'bug-reproduction': Bug, 'campaign-brief': Megaphone, 'webhook-mapper': Webhook, 'automation-audit': ScanSearch, 'customer-voice': MessagesSquare,
   highlevel: ChartNoAxesCombined, twilio: PhoneCall, 'followupboss': Building2, general: Blocks };
 const Mark = marks[name] || FileCode2;

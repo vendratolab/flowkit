@@ -30,7 +30,7 @@ For “Rae will share the draft. We could publish Friday,” list one action for
 Compare each claimed decision and assignment with the source. Flag missing deadlines.
 ```
 
-Use a unique name other than `all`. Keep the name under 65 characters, description under 1,025 and summary under 141. Common categories are Automation, Operations, Marketing and Development. The build creates the preview, raw Markdown, individual ZIP, combined ZIP and JSON index.
+Use a unique name other than `all`. Keep the name under 65 characters, description under 1,025 and summary under 141. Common categories are Automation, Operations, Marketing, Media and Development. The build creates the preview, raw Markdown, individual ZIP, combined ZIP and JSON index.
 
 ## Add a node or workflow
 

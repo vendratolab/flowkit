@@ -16,6 +16,27 @@ Each directory under [skills](skills/) contains a standalone `SKILL.md` with ins
 
 The expected result includes one task for Sam. The printing idea remains a suggestion.
 
+### Video, audio and images
+
+These skills guide your agent. Rendering or editing files requires access to the source media and a compatible tool. For example, try the video editor with a timed transcript for a cut list, or give an agent with FFmpeg a copy of the recording to export a new file.
+
+| Skill | What you get |
+| --- | --- |
+| [AI video editor](skills/ai-video-editor/SKILL.md) | An edited video or a cut list with source and output times |
+| [Short-form clipper](skills/short-form-clipper/SKILL.md) | Standalone highlights for Shorts, Reels or TikTok |
+| [Caption editor](skills/caption-editor/SKILL.md) | An SRT or WebVTT caption track for the final cut |
+| [Podcast editor](skills/podcast-editor/SKILL.md) | A dialogue edit with listening and loudness checks |
+| [Video script writer](skills/video-script-writer/SKILL.md) | A timed script and clean narration copy |
+| [Storyboard planner](skills/storyboard-planner/SKILL.md) | A shot-by-shot plan and a filming order |
+| [AI video prompts](skills/ai-video-prompts/SKILL.md) | Prompts for generating individual shots from text or stills |
+| [Audio description](skills/audio-description/SKILL.md) | Narration cues for important visual details |
+| [Thumbnail designer](skills/thumbnail-designer/SKILL.md) | A cover image or layout with a small-screen check |
+| [Product photo editor](skills/product-photo-editor/SKILL.md) | Consistent listing images or an edit sheet by variant |
+| [YouTube chapters](skills/youtube-chapters/SKILL.md) | A timestamped chapter list for the video description |
+| [Video analytics review](skills/video-analytics-review/SKILL.md) | One edit to test against audience retention data |
+
+### Automation, operations, marketing and development
+
 | Skill | What you get |
 | --- | --- |
 | [Workflow blueprint](skills/workflow-blueprint/SKILL.md) | A plan with triggers, field mappings and failure paths |

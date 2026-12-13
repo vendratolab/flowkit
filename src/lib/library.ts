@@ -17,10 +17,11 @@ export interface Item {
   icon: string; topic: string; formats: string[]; tags: string[];
 }
 const featured = [
-  'workflow-blueprint', 'slack-post-message', 'lead-capture-crm',
+  'ai-video-editor', 'slack-post-message', 'lead-capture-crm',
   'google-sheets-append', 'meeting-notes-to-tasks', 'notion-create-page',
-  'stripe-create-customer', 'csv-cleanup', 'make-ecommerce-order-fulfillment',
-  'webhook-mapper', 'hubspot-create-contact', 'release-notes',
+  'stripe-create-customer', 'workflow-blueprint', 'make-ecommerce-order-fulfillment',
+  'caption-editor', 'hubspot-create-contact', 'csv-cleanup',
+  'short-form-clipper', 'webhook-mapper', 'release-notes',
 ];
 const summaries: Record<string,string> = {
   'slack-post-message': 'Send a message to a Slack channel or person with optional formatting and attachments.',
